@@ -1,0 +1,2 @@
+O "TaNaHora" é um sistema que auxilia pacientes na gestão e acompanhamento do uso de medicamentos.
+O sistema busca reduzir esquecimentos e melhorar a adesão ao tratamento médico por meio de notificações e controle organizado dos medicamentos.
