@@ -1,5 +1,5 @@
 # HdU1 — Cadastro de usuário
-Como usuário quero cadastrar um usuário no sistema para poder acessar e utilizar as funcionalidades de gerenciamento de medicamentos do paciente.
+**Como** usuário do sistema **quero** cadastrar um usuário no sistema **para** poder acessar e utilizar as funcionalidades de gerenciamento de medicamentos do paciente.
 
 ### Cenário 1: Cadastro realizado com sucesso
 
@@ -52,4 +52,15 @@ DADO	que existe um medicamento cadastrado com intervalo de dosagem
 QUANDO     chegar o horário programado
 ENTÃO	o sistema envia uma notificação ao usuário
 informando que está na hora de administrar o medicamento
+
+# HdU3 — Receber notificação de medicamento
+**Como** um usuário do sistema **quero** receber notificações quando chegar o horário de administração de um medicamento **para** não esquecer de administrá-lo ao paciente no momento correto.
+
+### Cenário 1: Notificação exibida no horário correto
+
+DADO que existe um medicamento cadastrado no sistema E que há um horário de administração definido QUANDO o horário programado é alcançado ENTÃO o sistema exibe uma notificação com o nome do medicamento juntamente a um alarme sonoro E informa a dosagem que deve ser administrada  E apresenta a opção de marcar como "Tomado" ou "Pular".
+
+### Cenário 2: Opção de registro de situação de administração não informada
+
+DADO que existe um medicamento cadastrado E que chegou o horário programado QUANDO a notificação é exibida E o usuário  não registrou a administração por meio das opções no tempo estipulado ENTÃO o sistema registra automaticamente a dose como a opção "Pular". 
 
