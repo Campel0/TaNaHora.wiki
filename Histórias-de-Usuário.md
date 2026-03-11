@@ -64,3 +64,23 @@ DADO que existe um medicamento cadastrado no sistema E que há um horário de ad
 
 DADO que existe um medicamento cadastrado E que chegou o horário programado QUANDO a notificação é exibida E o usuário  não registrou a administração por meio das opções no tempo estipulado ENTÃO o sistema registra automaticamente a dose como a opção "Pular". 
 
+# HdU3 — Consulta ao histórico de administração
+**Como** usuário do sistema **quero** consultar o histórico de administração de medicamentos **para** acompanhar se as doses foram tomadas corretamente ao longo do tempo.
+
+### Cenário 1: Consulta ao histórico de medicamentos
+
+DADO que existem medicamentos cadastrados no sistema E que já houve registros de administração QUANDO o usuário acessa a opção de histórico ENTÃO o sistema apresenta uma lista com os medicamentos E mostra a data, horário e situação da administração (Tomado ou Pulado).
+
+### Cenário 2: Histórico sem registros
+
+DADO que existem medicamentos cadastrados
+E que ainda não houve registro de administração
+QUANDO o usuário acessa a opção de histórico
+ENTÃO o sistema apresenta a mensagem "Nenhum registro de administração encontrado".
+
+### Cenário 3: Consulta detalhada de um medicamento
+
+DADO que existem registros de administração no sistema
+QUANDO o usuário seleciona um medicamento específico no histórico
+ENTÃO o sistema apresenta os registros de administração relacionados a esse medicamento
+E informa data, horário e situação da dose registrada.
