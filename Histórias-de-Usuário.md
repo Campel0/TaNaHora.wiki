@@ -37,7 +37,14 @@ QUANDO     ele informa o nome do medicamento
 E	informa o intervalo de dosagem
 E         confirma o cadastro	
 ENTÃO	o sistema registra o medicamento e apresenta a mensagem: “medicamento cadastrado com sucesso”
-E         programa os alertas nos horários correspondentes
+E         programa os alertas nos horários correspondentes.
+
+
+###  Cenário	2:	Cadastro de medicamento com dados incompletos	
+DADO que o usuário está na tela de cadastro de medicamento
+QUANDO ele não informa o nome do medicamento		
+E tenta confirmar o cadastro	
+ENTÂO o sistema deve exibir uma mensagem informando: "o nome do medicamento é obrigatório".
 
 
 ### Cenário	2:	Exibir alerta no horário programado	
