@@ -2,7 +2,7 @@
 O usuário deve ser notificado no horário configurado para tomar o medicamento.
 
 ## RdN2 
-Cada medicamento deve possuir uma dosagem associada.
+Cada medicamento pode possuir uma dosagem associada.
 
 ## RdN3 
 Um medicamento pode possuir mais de um horário de administração no mesmo dia.
