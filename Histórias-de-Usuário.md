@@ -47,12 +47,6 @@ E tenta confirmar o cadastro
 ENTÂO o sistema deve exibir uma mensagem informando: "o nome do medicamento é obrigatório".
 
 
-### Cenário	2:	Exibir alerta no horário programado	
-DADO	que existe um medicamento cadastrado com intervalo de dosagem
-QUANDO     chegar o horário programado
-ENTÃO	o sistema envia uma notificação ao usuário
-informando que está na hora de administrar o medicamento
-
 # HdU3 — Receber notificação de medicamento
 **Como** um usuário do sistema **quero** receber notificações quando chegar o horário de administração de um medicamento **para** não esquecer de administrá-lo ao paciente no momento correto.
 
