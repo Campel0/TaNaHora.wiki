@@ -26,7 +26,7 @@ ENTÃO o sistema apresenta a mensagem “Este e-mail já está cadastrado”
 E o cadastro não é realizado
 
 
-# HdU2 — Cadastrar medicamento
+# HdU2 — Cadastro de medicamento
 **Sendo** um usuário do aplicativo	**posso**	cadastrar o remédio informando o intervalo de dosagem	
 **para** ser alertado sobre o horário que preciso administrar o medicamento.
 
