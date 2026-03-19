@@ -23,7 +23,7 @@
 * **Referência de HdU**: 
 
 ### RF5
-* **Definição**: Recuperar senha.
+* **Definição**: Enviar notificação.
 * **Descrição**: O sistema deve enviar notificações nos horários definidos para o uso do medicamento.
 * **Referência de RdN**:[RdN1](https://github.com/Campel0/TaNaHora/wiki/Regras-de-Neg%C3%B3cio#rdn1)
 * **Referência de HdU**:[HdU3 — Receber notificação de medicamento](https://github.com/Campel0/TaNaHora/wiki/Hist%C3%B3rias-de-Usu%C3%A1rio#hdu3--receber-notifica%C3%A7%C3%A3o-de-medicamento) 
