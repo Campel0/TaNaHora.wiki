@@ -34,7 +34,6 @@
 * **Referência de RdN**:[RdN5](https://github.com/Campel0/TaNaHora/wiki/Regras-de-Neg%C3%B3cio#rdn5)
 * **Referência de HdU**:[HdU4 — Consulta ao histórico de administração](https://github.com/Campel0/TaNaHora/wiki/Hist%C3%B3rias-de-Usu%C3%A1rio#hdu4--consulta-ao-hist%C3%B3rico-de-administra%C3%A7%C3%A3o) 
 
-O sistema deve gerar um relatório de uso de medicamentos por período.
 
 
 
