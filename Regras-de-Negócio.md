@@ -14,4 +14,4 @@ O usuário deve ser informado qual medicamento deve ser tomado e qual a dosagem 
 O usuário poderá saber posteriormente se ingeriu ou não o medicamento previsto
 
 ## RdN6
-O usuário poderá cadastrar um medicamento.
+Um medicamento só pode ser cadastrado se possuir nome, dosagem e intervalo válidos.
