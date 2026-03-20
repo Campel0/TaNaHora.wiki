@@ -12,3 +12,6 @@ O usuário deve ser informado qual medicamento deve ser tomado e qual a dosagem 
 
 ## RdN5 
 O usuário poderá saber posteriormente se ingeriu ou não o medicamento previsto
+
+## RdN6
+O usuário poderá cadastrar um medicamento.
