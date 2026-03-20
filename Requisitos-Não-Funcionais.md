@@ -4,6 +4,12 @@
 
 ### RFN2
 * **Definição**: Usabilidade.
-* **Descrição**: O sistema deve responder às requisições em até 5 segundos.
+* **Descrição**: O sistema deve responder às requisições do usuário em até 5 segundos.
+
+### RFN3
+* **Definição**: Usabilidade.
+* **Descrição**: A interface dos sistema deve ser intuitiva e de fácil navegação.
+
+
 
 
