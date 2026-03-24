@@ -15,3 +15,6 @@ O usuário poderá saber posteriormente se ingeriu ou não o medicamento previst
 
 ## RdN6
 Um medicamento só pode ser cadastrado se possuir nome, dosagem e intervalo válidos.
+
+## RdN7  
+Os dados pessoais do usuário devem ser coletados, armazenados e utilizados em conformidade com a Lei Geral de Proteção de Dados (LGPD).
