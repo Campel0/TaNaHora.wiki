@@ -14,7 +14,7 @@ O usuário deve ser informado qual medicamento deve ser tomado e qual a dosagem 
 O usuário poderá saber posteriormente se ingeriu ou não o medicamento previsto
 
 ## RdN6
-Um medicamento só pode ser cadastrado se possuir nome, dosagem e intervalo válidos.
+Para que um medicamento seja cadastrado, devem ser informados nome, dosagem e intervalo de administração.
 
 ## RdN7  
 Os dados pessoais do usuário devem ser coletados, armazenados e utilizados em conformidade com a Lei Geral de Proteção de Dados (LGPD).
