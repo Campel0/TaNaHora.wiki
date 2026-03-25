@@ -68,7 +68,7 @@ E o cadastro não é realizado
 # RF5 — Notificar usuário em relação a ingestão do medicamento
 * **Classificação**: Funcional.
 * **Descrição**: O sistema deve notificar o usuário por meio de artificio visual e/ou sonoro no horário programado, informando o medicamento e a dosagem.
-* **Referência de RdN**:[RdN4](https://github.com/Campel0/TaNaHora/wiki/Regras-de-Neg%C3%B3cio#rdn4)[RdN1](https://github.com/Campel0/TaNaHora/wiki/Regras-de-Neg%C3%B3cio#rdn1)
+* **Referência de RdN**:[RdN4](https://github.com/Campel0/TaNaHora/wiki/Regras-de-Neg%C3%B3cio#rdn4), [RdN1](https://github.com/Campel0/TaNaHora/wiki/Regras-de-Neg%C3%B3cio#rdn1)
 * **Referência de HdU**:[HdU3 — Receber notificação de medicamento](https://github.com/Campel0/TaNaHora/wiki/Hist%C3%B3rias-de-Usu%C3%A1rio#hdu3--receber-notifica%C3%A7%C3%A3o-de-medicamento)
 
 ## Critérios de Aceitação:
