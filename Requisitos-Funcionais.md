@@ -84,40 +84,8 @@ E deixa o e-mail ou a senha em branco
 QUANDO solicita entrar na conta
 ENTÃO o sistema exibe a mensagem: “E-mail e senha são obrigatórios”
 E não realiza a autenticação.
- 
-# RF4 — Recuperar senha
-* **Classificação**: Funcional.
-* **Descrição**: O sistema deve permitir que o usuário recupere sua senha por meio de envio de link ou código de redefinição para o e-mail cadastrado.
-* **Referência de RdN**: [RdN7](https://github.com/Campel0/TaNaHora/wiki/Regras-de-Neg%C3%B3cio#rdn7), [RdN8](https://github.com/Campel0/TaNaHora/wiki/Regras-de-Neg%C3%B3cio#rdn8), [RdN9](https://github.com/Campel0/TaNaHora/wiki/Regras-de-Neg%C3%B3cio#rdn9)
-* **Referência de HdU**: [HdU6 — Recuperar senha](https://github.com/Campel0/TaNaHora/wiki/Hist%C3%B3rias-de-Usu%C3%A1rio#hdu6--recuperar-senha)
 
-## Critérios de Aceitação:
-
-### Cenário 1: Login realizado com sucesso
-
-DADO que o usuário está na tela de login
-E informa um e-mail cadastrado e uma senha válida
-QUANDO solicita entrar na conta
-ENTÃO o sistema autentica o usuário
-E permite o acesso às funcionalidades do sistema
-
-### Cenário 2: Credenciais inválidas
-
-DADO que o usuário está na tela de login
-E informa um e-mail ou senha incorretos
-QUANDO solicita entrar na conta
-ENTÃO o sistema exibe a mensagem: “E-mail ou senha inválidos”
-E não permite o acesso ao sistema.
-
-### Cenário 3: Campos obrigatórios não preenchidos
-
-DADO que o usuário está na tela de login
-E deixa o e-mail ou a senha em branco
-QUANDO solicita entrar na conta
-ENTÃO o sistema exibe a mensagem: “E-mail e senha são obrigatórios”
-E não realiza a autenticação.
-
-# RF5 — Notificar usuário em relação a ingestão do medicamento
+# RF4 — Notificar usuário em relação a ingestão do medicamento
 * **Classificação**: Funcional.
 * **Descrição**: O sistema deve notificar o usuário por meio de artificio visual e/ou sonoro no horário programado, informando o medicamento e a dosagem.
 * **Referência de RdN**:[RdN4](https://github.com/Campel0/TaNaHora/wiki/Regras-de-Neg%C3%B3cio#rdn4), [RdN1](https://github.com/Campel0/TaNaHora/wiki/Regras-de-Neg%C3%B3cio#rdn1)
@@ -129,7 +97,7 @@ E não realiza a autenticação.
 
 DADO que existe um medicamento cadastrado no sistema E que há um horário de administração definido QUANDO o horário programado é alcançado ENTÃO o sistema exibe uma notificação com o nome do medicamento juntamente a um alarme sonoro E informa a dosagem que deve ser administrada  E apresenta a opção de marcar como "OK" ou "Pular".
 
-# RF6 — Consultar o histórico de administração de medicamento
+# RF5 — Consultar o histórico de administração de medicamento
 * **Classificação**: Funcional.
 * **Descrição**: O sistema deve permitir a consulta ao histórico de administração de medicamentos.
 * **Referência de RdN**:[RdN5](https://github.com/Campel0/TaNaHora/wiki/Regras-de-Neg%C3%B3cio#rdn5)
