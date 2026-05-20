@@ -82,6 +82,4 @@ E informa data, horário e situação da dose registrada.
 # HdU5 — Entrar na conta
 **Como** usuário do sistema **quero** entrar em minha conta previamente cadastrada **para** acessar as funcionalidades do sistema.
 
-# HdU6 — Recuperar senha
-**Como** usuário do sistema **quero** recuperar minha senha **Quando** tiver esquecido ou desejo modificar **para** restabelecer o acesso ao sistema por meio de autenticação
 
