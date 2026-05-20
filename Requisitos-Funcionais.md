@@ -97,6 +97,10 @@ E não realiza a autenticação.
 
 DADO que existe um medicamento cadastrado no sistema E que há um horário de administração definido QUANDO o horário programado é alcançado ENTÃO o sistema exibe uma notificação com o nome do medicamento juntamente a um alarme sonoro E informa a dosagem que deve ser administrada  E apresenta a opção de marcar como "OK" ou "Pular".
 
+### Cenário 2: Opção de registro de situação de administração não informada
+
+DADO que existe um medicamento cadastrado E que chegou o horário programado QUANDO a notificação é exibida E o usuário  não registrou a administração por meio das opções no tempo estipulado ENTÃO o sistema registra automaticamente a dose como a opção "Pular". 
+
 # RF5 — Consultar o histórico de administração de medicamento
 * **Classificação**: Funcional.
 * **Descrição**: O sistema deve permitir a consulta ao histórico de administração de medicamentos.
