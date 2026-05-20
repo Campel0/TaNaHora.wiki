@@ -78,3 +78,7 @@ DADO que existem registros de administração no sistema
 QUANDO o usuário seleciona um medicamento específico no histórico
 ENTÃO o sistema apresenta os registros de administração relacionados a esse medicamento
 E informa data, horário e situação da dose registrada.
+
+# HdU5 — Entrar na conta
+**Como** usuário do sistema **quero** entrar em minha conta previamente cadastrada **para** acessar as funcionalidades do sistema.
+
