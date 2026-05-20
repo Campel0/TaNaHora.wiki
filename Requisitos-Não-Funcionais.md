@@ -6,11 +6,7 @@
 * **Definição**: Usabilidade.
 * **Descrição**: O sistema deve responder às requisições em até 5 segundos.
 
-### RFN3
-* **Definição**: Usabilidade.
-* **Descrição**: O sistema deve responder às requisições em até 5 segundos.
-
-### RNF4
+### RNF3
 * **Definição**: Compatibilidade.
 * **Descrição**:  O sistema deve funcionar nos dispositivos android.
  
