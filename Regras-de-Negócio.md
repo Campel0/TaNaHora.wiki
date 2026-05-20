@@ -21,3 +21,6 @@ Os dados pessoais do usuário devem ser coletados, armazenados e utilizados em c
 
 ## RdN8  
 O usuário deve ter acesso a plataforma de gerenciamento de medicamento por meio de autenticação. 
+
+## RdN9  
+O usuário deve ter a disponibilidade à plataforma garantida por meio de recuperação de variáveis para autenticação. 
