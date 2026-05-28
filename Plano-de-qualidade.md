@@ -1,4 +1,4 @@
-### Índice pretendido para os atributos de qualidade relevantes
+## Índice pretendido para os atributos de qualidade relevantes
 
 O software TaNaHora é uma aplicação voltada para a organização e agendamento de horários de medicamentos, necessitando de atributos de qualidade relacionados à confiabilidade, eficiência de desempenho, segurança e compatibilidade. O plano de qualidade foi elaborado com base na norma ISO 25010, que define características para avaliação da qualidade de software.<br>
 
@@ -21,11 +21,49 @@ Meta: Restaurar funcionamento do sistema rapidamente após erro.<br>
 Critério mensurável: Após uma falha, a funcionalidade do sistema dever ser restaurada em até 30 minutos.<br><br>
 
 
-Eficiência de desempenho, considerando as subcaracterísticas:<br>
+### Eficiência de desempenho:<br>
 
-Comportamento temporal: Grau em que o tempo de resposta e as taxas de throughput de um produto ou sistema, ao executar suas funções, atendem aos requisitos.<br>
-Meta: Reduzir tempo de carregamento das páginas.<br>
-Critério mensurável: Tempo médio de resposta inferior a 2 segundos.<br>
+Justificativa: O sistema deve responder rapidamente às ações do usuário, principalmente durante operações de login, cadastro e atualização de medicamentos.<br>
+
+Comportamento temporal: Grau em que o tempo de resposta e as taxas de throughput de um produto ou sistema, ao executar suas funções, atendem aos requisitos (ISO 25010).<br>
+
+Metas quantitativas:<br> 
+* Login realizado em até 2000 milisegundos;
+* Cadastro de medicamento em até 3000 milisegundos;
+* Suporte mínimo de 50 usuários simultâneos sem erro.<br>
+
+Métricas utilizadas:<br>
+
+* Tempo médio de resposta em milisegundos (ms);
+* Taxa de erros (em porcentagem);
+* Tempo máximo de resposta.<br>
+
+Ferramentas de medição:<br>
+
+* Apache JMeter<br>
+
+Metodologia de Validação<br>
+
+Serão realizados testes de carga utilizando o Apache JMeter, simulando múltiplos usuários realizando login, cadastro e atualização de medicamentos simultaneamente. Serão coletados o tempo de amostra e verificado 
+
+
+
+
+
+
+
+
+
+
+
+
+
+Critério mensurável: Tempo médio de resposta inferior a 2000 milisegundos (ms).<br>
+Metodologia para validação do índice obtido: Será utilizada a ferramenta Apache JMeter para calcular os dados necessários para os testes. O tempo de amostra representa o tempo total necessário para execução de uma requisição no sistema, sendo utilizado para validar o desempenho da aplicação.
+<br>Passo a passo do teste:
+
+
+
 
 Utilização de recursos - Grau em que as quantidades e tipos de recursos usados por um produto ou sistema, ao executar suas funções, atendem aos requisitos.<br>
 Meta: Evitar consumo excessivo de memória RAM.<br>
