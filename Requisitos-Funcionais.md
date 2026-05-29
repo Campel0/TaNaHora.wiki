@@ -1,6 +1,6 @@
 # RF1 — Cadastrar medicamento
 * **Classificação**: Funcional.
-* **Descrição**: O sistema deve permitir o cadastro de medicamentos com nome, dosagem e intervalo de administração.
+* **Descrição**: O sistema deve permitir o cadastro de medicamentos com nome, dosagem, intervalo de administração e horário da primeira dosagem.
 * **Referência de RdN**: [RdN2](https://github.com/Campel0/TaNaHora/wiki/Regras-de-Neg%C3%B3cio#rdn2), [RdN3](https://github.com/Campel0/TaNaHora/wiki/Regras-de-Neg%C3%B3cio#rdn3), [RdN6](https://github.com/Campel0/TaNaHora/wiki/Regras-de-Neg%C3%B3cio#rdn6)
 * **Referência de HdU**: [HdU2 — Cadastrar medicamento](https://github.com/Campel0/TaNaHora/wiki/Hist%C3%B3rias-de-Usu%C3%A1rio#hdu2--cadastrar-medicamento)
 
@@ -10,6 +10,7 @@
 DADO	o usuário que está na tela de cadastro de medicamento
 QUANDO     ele informa o nome do medicamento	
 E	informa o intervalo de dosagem
+E       informa o horário da primeira dosagem
 E         confirma o cadastro	
 ENTÃO	o sistema registra o medicamento e apresenta a mensagem: “medicamento cadastrado com sucesso”
 E         programa os alertas nos horários correspondentes.
@@ -17,9 +18,9 @@ E         programa os alertas nos horários correspondentes.
 
 ###  Cenário	2:	Cadastro de medicamento com dados incompletos	
 DADO que o usuário está na tela de cadastro de medicamento
-QUANDO ele não informa o nome do medicamento		
+QUANDO ele não informa ao menos um dos seguintes campos: nome, dosagem, intervalo de administração e horário da primeira dosagem		
 E tenta confirmar o cadastro	
-ENTÂO o sistema deve exibir uma mensagem informando: "o nome do medicamento é obrigatório".
+ENTÂO o sistema deve exibir uma mensagem informando: "Todos os campos, incluindo a hora de início, são obrigatórios".
 
 # RF2 — Cadastrar usuário
 * **Classificação**: Funcional.
