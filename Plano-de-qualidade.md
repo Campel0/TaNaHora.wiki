@@ -30,8 +30,7 @@ Comportamento temporal: Grau em que o tempo de resposta e as taxas de throughput
 Metas quantitativas:<br> 
 * Login realizado em até 2000 milisegundos;
 * Cadastro de medicamento em até 3000 milisegundos;
-* Suporte mínimo de 50 usuários simultâneos sem erro.<br>
-* Suporte de até 100 usuários simultâneos sem degradação crítica de desempenho.
+* Suporte de até 100 usuários simultâneos sem degradação crítica de desempenho.<br>
 
 Métricas utilizadas:<br>
 
@@ -45,34 +44,7 @@ Ferramentas de medição:<br>
 
 Metodologia de Validação<br>
 
-Serão realizados testes de carga utilizando o Apache JMeter, simulando múltiplos usuários realizando login, cadastro e atualização de medicamentos simultaneamente. Serão coletados dados como tempo de resposta e estado do testes, que serão suficientes para a extração das métricas necessárias.
-
-
-
-
-
-
-
-
-
-
-
-
-
-Critério mensurável: Tempo médio de resposta inferior a 2000 milisegundos (ms).<br>
-Metodologia para validação do índice obtido: Será utilizada a ferramenta Apache JMeter para calcular os dados necessários para os testes. O tempo de amostra representa o tempo total necessário para execução de uma requisição no sistema, sendo utilizado para validar o desempenho da aplicação.
-<br>Passo a passo do teste:
-
-
-
-
-Utilização de recursos - Grau em que as quantidades e tipos de recursos usados por um produto ou sistema, ao executar suas funções, atendem aos requisitos.<br>
-Meta: Evitar consumo excessivo de memória RAM.<br>
-Critério mensurável: Uso médio de CPU inferior a 80%.<br>
-
-Capacidade - Grau em que os limites máximos de um produto ou parâmetro do sistema atendem aos requisitos.<br>
-Meta: Suportar múltiplos usuários simultaneamente.<br>
-Critério mensurável: Suportar pelo menos 30 usuários simultâneos.<br><br>
+Serão realizados testes de carga utilizando o Apache JMeter, simulando múltiplos usuários realizando login, cadastro e atualização de medicamentos simultaneamente. Serão coletados dados como tempo de resposta e estado do testes, que serão suficientes para a extração das métricas necessárias.<br>
 
 
 Segurança, considerando as subcaracterísticas:<br>
