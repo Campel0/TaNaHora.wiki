@@ -31,6 +31,7 @@ Metas quantitativas:<br>
 * Login realizado em até 2000 milisegundos;
 * Cadastro de medicamento em até 3000 milisegundos;
 * Suporte mínimo de 50 usuários simultâneos sem erro.<br>
+* Suporte de até 100 usuários simultâneos sem degradação crítica de desempenho.
 
 Métricas utilizadas:<br>
 
@@ -44,7 +45,7 @@ Ferramentas de medição:<br>
 
 Metodologia de Validação<br>
 
-Serão realizados testes de carga utilizando o Apache JMeter, simulando múltiplos usuários realizando login, cadastro e atualização de medicamentos simultaneamente. Serão coletados o tempo de amostra e verificado 
+Serão realizados testes de carga utilizando o Apache JMeter, simulando múltiplos usuários realizando login, cadastro e atualização de medicamentos simultaneamente. Serão coletados dados como tempo de resposta e estado do testes, que serão suficientes para a extração das métricas necessárias.
 
 
 
