@@ -10,3 +10,6 @@
 * **Definição**: Compatibilidade.
 * **Descrição**:  O sistema deve funcionar nos dispositivos android.
  
+### RNF4
+* **Definição**: Desempenho.
+* **Descrição**: O sistema deverá suportar até 100 usuários simultâneos sem degradação crítica de desempenho.
