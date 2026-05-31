@@ -41,7 +41,11 @@ Teste de falhas:
 * TF8 - Teste de Isolamento de Dados do Histórico
 
 
-Segue abaixo a tabela com os critérios:
+Segue abaixo a tabela com a matriz de rastreabilidade implementada:
+
+[Tabela - Matriz de rastreabilidade](https://docs.google.com/spreadsheets/d/13A9q6TO_gYqGK5vtbLCLoZhljz5d4qIZxsy0J1ogqGg/edit?usp=sharing)
+
+
 
 
 
