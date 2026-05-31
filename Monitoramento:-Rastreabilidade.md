@@ -19,6 +19,27 @@ Modo de falha:
 * f7 - Histórico não é exibido
 * f8 - Histórico de outro usuário é exibido
 
+Já os testes serão divididos em teste de aceite e teste de controle de falha:
+
+Teste de aceite:
+
+* T1 - Cadastro de medicamento com dados válidos
+* T2 - Cadastro de usuário com dados válidos
+* T3 - Login com credenciais válidas
+* T4 - Recebimento de notificação de medicamento
+* T5 - Consulta do histórico de administração
+
+Teste de falhas:
+
+* TF1 - Validação do Cadastro de Medicamento
+* TF2 - Validação do Cadastro de Usuário
+* TF3 - Validação de Credencial
+* TF4 - Teste de Login sem credenciais válidas
+* TF5 - Teste de Notificação em horário correto
+* TF6 = Teste de Exibição da Notificação Após Cadastro
+* TF7 - Teste de Consulta de Histórico
+* TF8 - Teste de Isolamento de Dados do Histórico
+
 
 
 
