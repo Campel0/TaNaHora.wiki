@@ -30,10 +30,11 @@ Cada requisição será executada com dados válidos, verificando se o sistema r
 Também poderá ser utilizado o Robot Framework para automatizar a execução dos mesmos fluxos e registrar quais testes passaram ou falharam.<br>
 
 ### Disponibilidade (Availability)
+
 Grau em que o sistema permanece operacional e acessível quando necessário para uso.<br>
 **Meta**: Garantir que o sistema esteja disponível para utilização durante os períodos de teste.<br>
 **Critério mensurável**: Em uma janela contínua de 30 minutos de teste, a rota GET / e as rotas principais da API devem responder com sucesso em pelo menos 95% das verificações realizadas.<br>
---
+
 **Descrição das métricas utilizadas:**<br>
 A métrica utilizada será a taxa de disponibilidade das rotas durante o período de teste.<br>
 Será calculada da seguinte forma:<br>
@@ -48,12 +49,12 @@ GET /notificacoes
 GET /historico<br>
 As verificações devem confirmar se a API está acessível, se retorna resposta válida e se não apresenta erro interno do servidor.<br>
 Também pode ser utilizado o Apache JMeter para automatizar requisições repetidas durante o intervalo de 30 minutos e calcular a porcentagem de respostas bem-sucedidas.<br>
---
+
 ### Tolerância a Falhas (Fault Tolerance)
 Grau em que o sistema continua operando adequadamente mesmo diante de falhas ou entradas inválidas.<br>
 **Meta**: Minimizar interrupções causadas por erros de operação ou dados incorretos.<br>
 **Critério mensurável**: 100% dos cenários de erro previstos devem ser tratados com resposta controlada e sem derrubar o servidor, incluindo: POST /usuarios com campos vazios, POST /login com campos vazios, POST /medicamentos sem nome, dosagem, intervalo ou horaInicio, POST /notificacoes/status com status inválido e acessos às rotas protegidas sem token válido.<br>
---
+
 Descrição das métricas utilizadas:<br>
 A métrica utilizada será a taxa de tratamento controlado de erros previstos.<br>
 Será calculada da seguinte forma:<br>
@@ -76,7 +77,7 @@ GET /historico sem token válido<br>
 As verificações devem confirmar se o sistema retorna mensagens e códigos de erro adequados, como erro de validação ou acesso negado, sem apresentar erro interno inesperado ou derrubar o servidor.<br>
 
 Também pode ser utilizado o Robot Framework para automatizar esses cenários de erro e registrar quais validações foram tratadas corretamente.<br>
---
+
 ### Recuperabilidade (Recoverability)
 Grau em que o sistema consegue recuperar seu estado após uma falha ou interrupção.<br>
 **Meta**: Garantir a recuperação adequada dos dados e da operação após falhas.<br>
