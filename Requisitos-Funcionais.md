@@ -13,7 +13,7 @@ E	informa o intervalo de dosagem
 E       informa o horário da primeira dosagem
 E         confirma o cadastro	
 ENTÃO	o sistema registra o medicamento e apresenta a mensagem: “medicamento cadastrado com sucesso”
-E         programa os alertas nos horários correspondentes.
+
 
 
 ###  Cenário	2:	Cadastro de medicamento com dados incompletos	
