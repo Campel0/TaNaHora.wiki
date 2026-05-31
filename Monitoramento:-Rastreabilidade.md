@@ -41,6 +41,9 @@ Teste de falhas:
 * TF8 - Teste de Isolamento de Dados do Histórico
 
 
+Segue abaixo a tabela com os critérios:
+
+
 
 
 
