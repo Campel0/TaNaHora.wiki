@@ -8,7 +8,7 @@ A confiabilidade é um atributo essencial para o TaNaHora, pois o sistema tem co
 Consideram-se as seguintes subcaracterísticas da ISO 25010:
 
 ### Falta de Falhas (Faultlessness)
-Grau em que o sistema executa suas funções especificadas sem apresentar falhas durante a operação normal.
+Grau em que o sistema executa suas funções especificadas sem apresentar falhas durante a operação normal.<br>
 **Meta**: Garantir o funcionamento correto das funcionalidades essenciais do sistema.<br>
 **Critério mensurável**: Pelo menos 95% dos casos de teste dos fluxos principais devem passar sem erro nas rotas POST /usuarios, POST /login, POST /medicamentos, GET /medicamentos, GET /notificacoes, POST /notificacoes/status, GET /historico e GET /historico/:medicamentoId.<br>
 **Descrição das métricas utilizadas:**<br>
@@ -34,7 +34,6 @@ Também poderá ser utilizado o Robot Framework para automatizar a execução do
 Grau em que o sistema permanece operacional e acessível quando necessário para uso.<br>
 **Meta**: Garantir que o sistema esteja disponível para utilização durante os períodos de teste.<br>
 **Critério mensurável**: Em uma janela contínua de 30 minutos de teste, a rota GET / e as rotas principais da API devem responder com sucesso em pelo menos 95% das verificações realizadas.<br>
-
 **Descrição das métricas utilizadas:**<br>
 A métrica utilizada será a taxa de disponibilidade das rotas durante o período de teste.<br>
 Será calculada da seguinte forma:<br>
