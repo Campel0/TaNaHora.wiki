@@ -1,1 +1,25 @@
-k
+Para a matriz de rastreabilidade, serão considerados os seguintes requisitos e modo de falhas:<br
+
+Requisitos: 
+
+* R1 - Cadastrar medicamento;
+* R2 - Cadastrar usuário;
+* R3 - Entrar na conta;
+* R4 - Notificar usuário em relação a ingestão do medicamento;
+* R5 - Consultar o histórico de administração de medicamento.
+
+Modo de falha:
+
+f1 - usuário não consegue concluir o cadastro do medicamento
+f2 - usuário não consegue realizar o cadastro de login
+f3 - Usuário não consegue autenticar as credenciais
+f4 - usuário acessa dado sem credenciais 
+f5 - Alerta exibido em horário incorreto.
+f6 = Alerta não é exibido
+f7 - Histórico não é exibido
+f8 - Histórico de outro usuário é exibido
+
+
+
+
+
