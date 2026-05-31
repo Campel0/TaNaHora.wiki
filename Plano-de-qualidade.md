@@ -52,19 +52,14 @@ Também pode ser utilizado o Apache JMeter para automatizar requisições repeti
 ### Tolerância a Falhas (Fault Tolerance)
 Grau em que o sistema continua operando adequadamente mesmo diante de falhas ou entradas inválidas.<br>
 **Meta**: Minimizar interrupções causadas por erros de operação ou dados incorretos.<br>
-**Critério mensurável**: 100% dos cenários de erro previstos devem ser tratados com resposta controlada e sem derrubar o servidor, incluindo: POST /usuarios com campos vazios, POST /login com campos vazios, POST /medicamentos sem nome, dosagem, intervalo ou horaInicio, POST /notificacoes/status com status inválido e acessos às rotas protegidas sem token válido.<br>
-
+**Critério mensurável**: 100% dos cenários de erro previstos devem ser tratados com resposta controlada e sem derrubar o servidor, incluindo: POST /usuarios com campos vazios, POST /login com campos vazios, POST /medicamentos sem nome, dosagem, intervalo ou horaInicio, POST /notificacoes/status com status inválido e acessos às rotas protegidas sem token válido.
 Descrição das métricas utilizadas:<br>
 A métrica utilizada será a taxa de tratamento controlado de erros previstos.<br>
 Será calculada da seguinte forma:<br>
-
 Taxa de tratamento de erros = (cenários de erro tratados corretamente / total de cenários de erro executados) × 100<br>
-
 O sistema será considerado satisfatório nesse atributo se 100% dos cenários de erro previstos forem tratados com resposta controlada, sem encerramento inesperado da aplicação ou queda do servidor.<br>
-
 Ferramentas ou procedimentos de medição:<br>
 Será utilizado o Postman para enviar requisições com dados inválidos ou incompletos às rotas da API, incluindo:<br>
-
 POST /usuarios com campos vazios<br>
 POST /login com campos vazios<br>
 POST /medicamentos sem nome, dosagem, intervalo ou horaInicio<br>
@@ -72,9 +67,7 @@ POST /notificacoes/status com status inválido<br>
 GET /medicamentos sem token válido<br>
 GET /notificacoes sem token válido<br>
 GET /historico sem token válido<br>
-
 As verificações devem confirmar se o sistema retorna mensagens e códigos de erro adequados, como erro de validação ou acesso negado, sem apresentar erro interno inesperado ou derrubar o servidor.<br>
-
 Também pode ser utilizado o Robot Framework para automatizar esses cenários de erro e registrar quais validações foram tratadas corretamente.<br>
 
 ### Recuperabilidade (Recoverability)
