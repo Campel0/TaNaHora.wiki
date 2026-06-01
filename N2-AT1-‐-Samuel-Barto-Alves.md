@@ -977,3 +977,171 @@ pm.test("Não deve retornar dados do usuário para credenciais inválidas", func
 ### 3.1 Relatório de Execução - Teste de Cadastro de Usuário
 
 #### Informações Gerais
+
+| Informação | Valor |
+|------------|-------|
+| **Projeto** | TaNaHora - Sistema de Gerenciamento de Horários de Medicamentos |
+| **Endpoint Testado** | POST /usuarios |
+| **Objetivo do Teste** | Validar funcionalidade de cadastro de usuário |
+| **Data de Execução** | 31 de Maio de 2026 |
+| **Ambiente** | Desenvolvimento Local (localhost:3000) |
+| **Versão do Node.js** | v16.0.0 ou superior |
+
+---
+
+#### Casos de Teste Executados
+
+| CT ID | Descrição | Status | Duração | Observações |
+|-------|-----------|--------|---------|-------------|
+| CT-CAD-001 | Cadastro bem-sucedido com dados completos | ✅ APROVADO | 245ms | Usuário criado com sucesso, senha criptografada |
+| CT-CAD-002 | Rejeição com campo nome vazio | ✅ APROVADO | 7ms | Erro 400 retornado corretamente |
+| CT-CAD-003 | Rejeição com campo email vazio | ✅ APROVADO | 9ms | Erro 400 retornado corretamente |
+| CT-CAD-004 | Rejeição com campo senha vazio | ✅ APROVADO | 7ms | Erro 400 retornado corretamente |
+| CT-CAD-005 | Rejeição com email duplicado | ✅ APROVADO | 554ms | Erro 409 retornado corretamente |
+
+---
+
+#### Resultados Detalhados
+
+##### CT-CAD-001: Cadastro bem-sucedido com dados completos
+
+**Status:** ✅ APROVADO
+
+**Dados Enviados:**
+```json
+{
+  "nome": "Samuel Barto",
+  "email": "barto@gmail.com",
+  "senha": "123456"
+}
+```
+
+**Resultado Obtido:**
+```json
+{
+    "mensagem": "Cadastro realizado com sucesso",
+    "usuario": {
+        "id": 4,
+        "nome": "Samuel Barto",
+        "email": "barto@gmail.com"
+    }
+}
+```
+
+---
+
+##### CT-CAD-002: Rejeição com campo nome vazio
+
+**Status:** ✅ APROVADO
+
+**Dados Enviados:**
+```json
+{
+  "nome": "",
+  "email": "alves@gmail.com",
+  "senha": "123456"
+}
+```
+
+**Resultado Obtido:**
+```json
+{
+  "mensagem": "Todos os campos obrigatórios devem ser preenchidos"
+}
+```
+
+---
+
+##### CT-CAD-003: Rejeição com campo email vazio
+
+**Status:** ✅ APROVADO
+
+**Dados Enviados:**
+```json
+{
+  "nome": "Barto",
+  "email": "",
+  "senha": "123456"
+}
+```
+
+**Resultado Obtido:**
+```json
+{
+  "mensagem": "Todos os campos obrigatórios devem ser preenchidos"
+}
+```
+
+---
+
+##### CT-CAD-004: Rejeição com campo senha vazio
+
+**Status:** ✅ APROVADO
+
+**Dados Enviados:**
+```json
+{
+  "nome": "Alves",
+  "email": "alves@gmail.com",
+  "senha": ""
+}
+```
+
+**Resultado Obtido:**
+```json
+{
+  "mensagem": "Todos os campos obrigatórios devem ser preenchidos"
+}
+```
+
+---
+
+##### CT-CAD-005: Rejeição com email duplicado
+
+**Status:** ✅ APROVADO
+
+**Precondições Atendidas:**
+- ✅ Usuário "barto@gmail.com" pré-cadastrado no banco
+
+**Dados Enviados:**
+```json
+{
+  "nome": "barto",
+  "email": "barto@gmail.com",
+  "senha": "123456"
+}
+```
+
+**Resultado Obtido:**
+```json
+{
+  "mensagem": "Este e-mail já está cadastrado"
+}
+```
+
+---
+
+#### Resumo dos Resultados - Cadastro
+
+| Métrica | Valor |
+|---------|-------|
+| **Total de Casos Testados** | 5 |
+| **Casos Aprovados** | 5 |
+| **Casos Reprovados** | 0 |
+| **Taxa de Sucesso** | 100% |
+| **Tempo Total de Execução** | 882ms |
+| **Tempo Médio por Teste** | 164.4ms |
+
+---
+
+#### Conclusão - Teste de Cadastro
+
+✅ **TESTE APROVADO**
+
+O endpoint POST /usuarios está funcionando corretamente. Todos os 5 casos de teste foram executados com sucesso, validando:
+
+1. ✅ Cadastro bem-sucedido com dados válidos
+2. ✅ Validação de campos obrigatórios (nome, email, senha)
+3. ✅ Proteção contra duplicação de email
+4. ✅ Segurança da senha (criptografia e não retorno)
+5. ✅ Tratamento adequado de erros com status HTTP corretos
