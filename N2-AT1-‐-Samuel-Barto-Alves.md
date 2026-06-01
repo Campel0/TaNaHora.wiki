@@ -814,3 +814,166 @@ http://localhost:3000/auth/login
 ```
 
 **Método:** `POST`
+
+#### Body - Raw JSON
+
+```json
+{
+  "email": "barto@gmail.com",
+  "senha": "123456"
+}
+```
+
+#### Scripts de Teste (Tests Tab - JavaScript)
+
+```javascript
+// Validação 1: Verificar status da resposta
+pm.test("Status da resposta deve ser 200", function () {
+    pm.response.to.have.status(200);
+});
+
+// Validação 2: Verificar se response é JSON
+pm.test("Response deve ser JSON válido", function () {
+    pm.response.to.be.json;
+});
+
+// Validação 3: Validar estrutura da resposta
+pm.test("Response contém campos obrigatórios", function () {
+    var jsonData = pm.response.json();
+    pm.expect(jsonData).to.have.property('mensagem');
+    pm.expect(jsonData).to.have.property('token');
+    pm.expect(jsonData).to.have.property('usuario');
+});
+
+// Validação 4: Validar mensagem de sucesso
+pm.test("Mensagem deve indicar sucesso", function () {
+    var jsonData = pm.response.json();
+    pm.expect(jsonData.mensagem).to.eql("Login realizado com sucesso");
+});
+
+// Validação 5: Validar token JWT
+pm.test("Token deve ser uma string não vazia", function () {
+    var jsonData = pm.response.json();
+    pm.expect(jsonData.token).to.be.a('string');
+    pm.expect(jsonData.token.length).to.be.greaterThan(0);
+});
+
+// Validação 6: Validar estrutura do token JWT
+pm.test("Token deve ser um JWT válido (contém 3 partes separadas por ponto)", function () {
+    var jsonData = pm.response.json();
+    var tokenParts = jsonData.token.split('.');
+    pm.expect(tokenParts.length).to.eql(3);
+});
+
+// Validação 7: Validar dados do usuário retornado
+pm.test("Usuário retornado deve ter id, nome e email", function () {
+    var jsonData = pm.response.json();
+    pm.expect(jsonData.usuario).to.have.property('id');
+    pm.expect(jsonData.usuario).to.have.property('nome');
+    pm.expect(jsonData.usuario).to.have.property('email');
+    pm.expect(jsonData.usuario).to.not.have.property('senha');
+});
+
+// Validação 8: Validar email retornado
+pm.test("Email do usuário deve corresponder ao email de login", function () {
+    var jsonData = pm.response.json();
+    pm.expect(jsonData.usuario.email).to.eql("barto@gmail.com");
+});
+
+// Validação 9: Validar tipo de dados
+pm.test("ID do usuário deve ser um número", function () {
+    var jsonData = pm.response.json();
+    pm.expect(jsonData.usuario.id).to.be.a('number');
+});
+
+// Validação 10: Armazenar token para próximos testes
+pm.environment.set("auth_token", pm.response.json().token);
+pm.environment.set("usuario_id", pm.response.json().usuario.id);
+
+// Resumo dos testes
+console.log("✓ Login bem-sucedido - Token armazenado para próximos testes");
+```
+
+#### Exemplos de Teste - Caso de Erro (Email Vazio)
+
+**URL:**
+```
+http://localhost:3000/auth/login
+```
+
+**Body:**
+```json
+{
+  "email": "",
+  "senha": "123456"
+}
+```
+
+**Scripts de Teste para Erro:**
+```javascript
+// Validação: Deve retornar 400
+pm.test("Status deve ser 400 para email vazio", function () {
+    pm.response.to.have.status(400);
+});
+
+// Validação: Mensagem apropriada
+pm.test("Deve informar que campos são obrigatórios", function () {
+    var jsonData = pm.response.json();
+    pm.expect(jsonData.mensagem).to.include("obrigatórios");
+});
+
+// Validação: Não deve retornar token
+pm.test("Não deve retornar token em caso de erro", function () {
+    var jsonData = pm.response.json();
+    pm.expect(jsonData).to.not.have.property('token');
+});
+```
+
+#### Exemplos de Teste - Caso de Erro (Credenciais Inválidas)
+
+**URL:**
+```
+http://localhost:3000/auth/login
+```
+
+**Body:**
+```json
+{
+  "email": "barto@gmail.com",
+  "senha": "QualquerSenha123"
+}
+```
+
+**Scripts de Teste para Credenciais Inválidas:**
+```javascript
+// Validação: Deve retornar 401 Unauthorized
+pm.test("Status deve ser 401 para credenciais inválidas", function () {
+    pm.response.to.have.status(401);
+});
+
+// Validação: Mensagem apropriada
+pm.test("Deve informar que usuário ou senha são inválidos", function () {
+    var jsonData = pm.response.json();
+    pm.expect(jsonData.mensagem).to.include("inválidos");
+});
+
+// Validação: Não deve retornar token
+pm.test("Não deve retornar token para credenciais inválidas", function () {
+    var jsonData = pm.response.json();
+    pm.expect(jsonData).to.not.have.property('token');
+});
+
+// Validação: Não deve retornar dados do usuário
+pm.test("Não deve retornar dados do usuário para credenciais inválidas", function () {
+    var jsonData = pm.response.json();
+    pm.expect(jsonData).to.not.have.property('usuario');
+});
+```
+
+---
+
+## RELATÓRIOS DE EXECUÇÃO
+
+### 3.1 Relatório de Execução - Teste de Cadastro de Usuário
+
+#### Informações Gerais
