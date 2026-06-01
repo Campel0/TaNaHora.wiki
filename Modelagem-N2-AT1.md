@@ -197,3 +197,159 @@ Esta rota é protegida por autenticação. Para utilizá-la, é necessário envi
 ## Observação
 
 Os exemplos de resposta representam o formato esperado conforme o comportamento atual da API. Como o projeto ainda está em desenvolvimento, os valores de `id`, `usuario_id`, `medicamento_id`, `data`, `hora` e `medicamento` podem variar conforme os dados cadastrados no banco de testes.
+
+# Implementação no Postman
+
+## POST http://localhost:3000/notificacoes/status
+
+## Configuração padrão da requisição
+
+### Headers
+
+| Key | Value |
+|---|---|
+| Content-Type | application/json |
+| Authorization | Bearer token_jwt |
+
+## Autenticação
+
+Aplicável. Esta rota exige autenticação por Bearer Token.
+
+Para obter o token, deve ser realizada uma requisição prévia para:
+
+POST http://localhost:3000/login
+
+Após o login, o token retornado deve ser copiado e informado no header Authorization da requisição, no formato:
+
+Bearer token_jwt
+
+Também é necessário possuir um medicamento cadastrado para o usuário autenticado. O medicamentoId utilizado nos testes deve corresponder ao id real de um medicamento retornado pela rota GET /medicamentos.
+
+## Caso de Teste 01 — Status válido: Tomado
+
+### Body (Request)
+
+```json
+{
+  "medicamentoId": 1,
+  "status": "Tomado"
+}
+```
+
+### Testes (Postman - Tests)
+
+```javascript
+pm.test("Status code deve ser 200", function () {
+    pm.response.to.have.status(200);
+});
+
+pm.test("Mensagem de sucesso", function () {
+    var json = pm.response.json();
+    pm.expect(json.mensagem).to.eql("Status registrado com sucesso");
+});
+
+pm.test("Registro deve conter status Tomado", function () {
+    var json = pm.response.json();
+    pm.expect(json.registro.status).to.eql("Tomado");
+});
+```
+
+## Caso de Teste 02 — Status válido: Pular
+
+### Body (Request)
+
+```json
+{
+  "medicamentoId": 1,
+  "status": "Pular"
+}
+```
+
+### Testes (Postman - Tests)
+
+```javascript
+pm.test("Status code deve ser 200", function () {
+    pm.response.to.have.status(200);
+});
+
+pm.test("Mensagem de sucesso", function () {
+    var json = pm.response.json();
+    pm.expect(json.mensagem).to.eql("Status registrado com sucesso");
+});
+
+pm.test("Registro deve conter status Pular", function () {
+    var json = pm.response.json();
+    pm.expect(json.registro.status).to.eql("Pular");
+});
+```
+
+## Caso de Teste 03 — Status inválido
+
+### Body (Request)
+
+```json
+{
+  "medicamentoId": 1,
+  "status": "Atrasado"
+}
+```
+
+### Testes (Postman - Tests)
+
+```javascript
+pm.test("Status code deve ser 400", function () {
+    pm.response.to.have.status(400);
+});
+
+pm.test("Mensagem de erro para status inválido", function () {
+    var json = pm.response.json();
+    pm.expect(json.mensagem).to.eql("Status deve ser Tomado ou Pular");
+});
+```
+
+## Caso de Teste 04 — Campo obrigatório ausente
+
+### Body (Request)
+
+```json
+{
+  "medicamentoId": 1
+}
+```
+
+### Testes (Postman - Tests)
+
+```javascript
+pm.test("Status code deve ser 400", function () {
+    pm.response.to.have.status(400);
+});
+
+pm.test("Mensagem de campos obrigatórios", function () {
+    var json = pm.response.json();
+    pm.expect(json.mensagem).to.eql("medicamentoId e status são obrigatórios");
+});
+```
+
+## Caso de Teste 05 — Medicamento inexistente
+
+### Body (Request)
+
+```json
+{
+  "medicamentoId": 9999,
+  "status": "Tomado"
+}
+```
+
+### Testes (Postman - Tests)
+
+```javascript
+pm.test("Status code deve ser 404", function () {
+    pm.response.to.have.status(404);
+});
+
+pm.test("Mensagem de medicamento não encontrado ou não autorizado", function () {
+    var json = pm.response.json();
+    pm.expect(json.mensagem).to.eql("Medicamento não encontrado ou acesso não autorizado");
+});
+```
