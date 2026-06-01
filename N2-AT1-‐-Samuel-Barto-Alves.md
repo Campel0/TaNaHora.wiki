@@ -224,3 +224,89 @@ POST /usuarios
 ```
 POST
 ```
+
+#### Descrição
+Cria um novo usuário no sistema TaNaHora. Este endpoint permite o cadastro de novos usuários fornecendo nome, email e senha. O email deve ser único no sistema. A senha será armazenada de forma criptografada.
+
+#### Autenticação
+🔓 **Não requer autenticação** - Este endpoint é público e acessível para permitir o registro de novos usuários.
+
+#### Respostas de Sucesso
+
+**Status 201 - Criado com Sucesso**
+
+```json
+{
+    "mensagem": "Cadastro realizado com sucesso",
+    "usuario": {
+        "id": 4,
+        "nome": "Samuel Barto",
+        "email": "barto@gmail.com"
+    }
+}
+```
+
+**Descrição:**
+- O usuário foi cadastrado com sucesso
+- Um ID único foi gerado
+- A senha não é retornada por questões de segurança
+
+---
+
+#### Respostas de Erro
+
+**Status 400 - Requisição Inválida (Campos Obrigatórios Vazios)**
+
+```json
+{
+  "mensagem": "Todos os campos obrigatórios devem ser preenchidos"
+}
+```
+
+**Causas Possíveis:**
+- Campo `nome` está vazio ou nulo
+- Campo `email` está vazio ou nulo
+- Campo `senha` está vazio ou nulo
+- Algum campo está ausente da requisição
+
+---
+
+**Status 409 - Conflito (Email Já Cadastrado)**
+
+```json
+{
+  "mensagem": "Este e-mail já está cadastrado"
+}
+```
+
+**Causas Possíveis:**
+- O email fornecido já existe em outro usuário
+- Tentativa de registrar email duplicado
+
+---
+
+**Status 500 - Erro Interno do Servidor**
+
+```json
+{
+  "mensagem": "Erro interno ao cadastrar usuário"
+}
+```
+
+**Causas Possíveis:**
+- Falha na conexão com o banco de dados
+- Erro ao criptografar a senha
+- Erro não previsto no processamento
+
+---
+
+### 1.5 Implementação no Postman - Cadastro de Usuário
+
+#### Configuração da Requisição
+
+**URL:**
+```
+http://localhost:3000/usuarios
+```
+
+**Método:** `POST`
