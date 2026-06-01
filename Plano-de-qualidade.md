@@ -88,7 +88,7 @@ GET /historico<br>
 Após isso, o servidor backend será interrompido e iniciado novamente. As mesmas consultas serão repetidas para verificar se os dados continuam persistidos e acessíveis no banco de dados.<br>
 Também pode ser utilizado o Robot Framework para automatizar esse fluxo e registrar se os dados permaneceram disponíveis após a reinicialização.<br>
 
-## Segurança (Security)
+# Segurança (Security)
 A segurança é um atributo essencial para o TaNaHora, pois o sistema armazena dados pessoais dos usuários, credenciais de acesso e informações relacionadas ao acompanhamento de medicamentos. Como o sistema utiliza autenticação para liberar funcionalidades restritas, é necessário garantir que apenas usuários autorizados consigam acessar, alterar ou consultar os dados cadastrados.<br>
 <br>
 Consideram-se as seguintes subcaracterísticas da ISO 25010:<br>
@@ -171,7 +171,7 @@ GET /historico<br>
 GET /historico/:medicamentoId<br>
 O teste será considerado aprovado quando cada usuário visualizar apenas os próprios medicamentos e registros de histórico, sem acesso aos dados cadastrados pelo outro usuário.<br>
 
-## Compatibilidade(Compatibility)
+# Compatibilidade(Compatibility)
 A compatibilidade é um atributo relevante para o TaNaHora porque o sistema foi desenvolvido como uma aplicação web que depende da comunicação correta entre frontend, backend e banco de dados. Além disso, o sistema deve ser acessível em diferentes dispositivos e navegadores, incluindo ambiente Android, conforme previsto nos requisitos não funcionais do projeto. Dessa forma, a compatibilidade garante que o usuário consiga utilizar a plataforma sem falhas de integração ou de acesso em contextos de uso distintos.<br>
 
 Consideram-se as seguintes subcaracterísticas da ISO 25010:<br>
@@ -215,7 +215,7 @@ Será utilizado o Robot Framework com SeleniumLibrary para abrir as páginas pri
 O procedimento consiste em acessar index.html, cadastro.html, medicamentos.html, notificacoes.html e historico.html em cada navegador, validando o carregamento da página, a presença dos campos, botões e menus principais, além da ausência de erros que impeçam o uso da aplicação.<br>
 O Katalon Recorder pode ser utilizado como apoio para gravar os fluxos de navegação no navegador e auxiliar na criação dos testes com Robot Framework e SeleniumLibrary.<br>
 
-## Eficiência de Desempenho (Performance Efficiency)
+# Eficiência de Desempenho (Performance Efficiency)
 A eficiência de desempenho é um atributo relevante para o TaNaHora porque o sistema precisa responder rapidamente às ações do usuário, especialmente nas operações mais frequentes, como login, cadastro de medicamentos, consulta ao histórico e carregamento das notificações. Como o sistema é usado para acompanhamento de medicamentos, atrasos excessivos podem comprometer a experiência do usuário e reduzir a confiabilidade da aplicação no uso diário.<br>
 <br>
 Consideram-se as seguintes subcaracterísticas da ISO 25010:<br>
@@ -271,7 +271,7 @@ GET /medicamentos<br>
 GET /historico<br>
 Durante o teste, serão observados o total de requisições executadas, a quantidade de erros retornados, o tempo médio de resposta e a estabilidade do backend durante o período de 5 minutos.<br>
 
-## Adequação Funcional (Functional Suitability)
+# Adequação Funcional (Functional Suitability)
 A adequação funcional é um atributo essencial para o TaNaHora, pois representa a capacidade do sistema de fornecer funcionalidades que atendam às necessidades dos usuários e aos objetivos do projeto. Como o sistema foi desenvolvido para auxiliar no gerenciamento e acompanhamento da administração de medicamentos, é fundamental que suas funcionalidades operem corretamente e forneçam resultados consistentes aos usuários.<br>
 
 Consideram-se as seguintes subcaracterísticas da ISO 25010:<br>
@@ -334,7 +334,7 @@ Consulta de histórico em historico.html<br>
 Cada fluxo será considerado aprovado se puder ser concluído com sucesso e se a funcionalidade principal estiver acessível com no máximo 2 interações de navegação a partir da tela correspondente.<br>
 O Katalon Recorder pode ser utilizado como apoio para gravar os passos realizados na interface e auxiliar na criação dos testes automatizados com Robot Framework e SeleniumLibrary.<br>
 
-## Capacidade de Interação (Interaction Capability)
+# Capacidade de Interação (Interaction Capability)
 A capacidade de interação é um atributo relevante para o TaNaHora porque o sistema foi pensado para ser utilizado por pacientes, cuidadores e familiares, incluindo usuários que podem ter diferentes níveis de familiaridade com tecnologia. Dessa forma, a interface precisa ser clara, fácil de compreender e simples de operar, reduzindo erros durante o uso e facilitando a realização das tarefas principais do sistema.<br>
 <br>
 Consideram-se as seguintes subcaracterísticas da ISO 25010:<br>
