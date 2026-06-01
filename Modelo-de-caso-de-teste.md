@@ -62,3 +62,25 @@ Registrar o resultado observado após a execução do teste.
 ### Observações
 
 Registrar informações adicionais, erros encontrados ou evidências relevantes.
+
+## Instruções para criação dos casos de teste
+
+Cada caso de teste deve possuir um identificador único, seguindo o padrão CT-01, CT-02, CT-03 e assim por diante.
+
+O título deve ser objetivo e indicar claramente o comportamento testado.
+
+O campo “Tipo de teste” deve informar se o caso é um teste de aceite, relacionado aos requisitos funcionais do sistema, ou um teste de controle de falha, relacionado aos riscos identificados na FMEA.
+
+O campo “Técnica utilizada” deve indicar uma das técnicas de caixa preta solicitadas no trabalho: partição de equivalência, análise de valor de borda ou tabela de decisão.
+
+Sempre que possível, o caso de teste deve estar vinculado a um requisito funcional, regra de negócio, requisito não funcional, atributo do plano de qualidade ou modo de falha da FMEA.
+
+Os dados de entrada devem ser claros e suficientes para permitir a repetição do teste por qualquer integrante do grupo.
+
+O resultado esperado deve ser definido antes da execução do teste, com base no comportamento especificado nos requisitos ou no comportamento esperado do sistema.
+
+Quando o teste envolver API, devem ser registradas a rota utilizada, o método HTTP e o status esperado.
+
+Quando o teste envolver interface, devem ser registradas a tela acessada, os campos preenchidos, os botões acionados e a mensagem esperada.
+
+O campo “Resultado obtido” e o “Status do teste” devem ser preenchidos somente após a execução do teste.
