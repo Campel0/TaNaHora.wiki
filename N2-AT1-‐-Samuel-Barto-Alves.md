@@ -713,3 +713,104 @@ POST /auth/login
 ```
 POST
 ```
+
+#### Descrição
+Autentica um usuário no sistema TaNaHora fornecendo suas credenciais (email e senha). Se bem-sucedido, retorna um token JWT que deve ser usado nas requisições subsequentes a endpoints protegidos. O token tem validade de 2 horas.
+
+#### Autenticação
+🔓 **Não requer autenticação** - Este endpoint é público e acessível para que novos usuários façam login.
+
+#### Parâmetros de Entrada (Body - JSON)
+
+| Campo | Tipo | Obrigatório | Validação | Descrição |
+|-------|------|-------------|-----------|-----------|
+| email | String | Sim | Formato válido, não vazio | Email do usuário cadastrado |
+| senha | String | Sim | Não vazio | Senha do usuário em texto plano (será comparada com hash) |
+
+#### Respostas de Sucesso
+
+**Status 200 - Login Realizado com Sucesso**
+
+```json
+{
+    "mensagem": "Login realizado com sucesso",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+    "usuario": {
+        "id": 4,
+        "nome": "Samuel Barto",
+        "email": "barto@gmail.com"
+    }
+}
+```
+
+**Descrição:**
+- Login foi validado com sucesso
+- Token JWT é gerado com validade de 2 horas
+- Dados do usuário são retornados para confirmação
+- Token deve ser incluído em requisições futuras no header `Authorization: Bearer <token>`
+
+#### Uso do Token em Requisições Subsequentes
+
+```bash
+curl -X GET http://localhost:3000/medicamentos \
+  -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+```
+
+---
+
+#### Respostas de Erro
+
+**Status 400 - Requisição Inválida (Campos Obrigatórios Vazios)**
+
+```json
+{
+  "mensagem": "E-mail e senha são obrigatórios"
+}
+```
+
+**Causas Possíveis:**
+- Campo `email` está vazio ou nulo
+- Campo `senha` está vazio ou nulo
+- Algum campo está ausente da requisição
+
+---
+
+**Status 401 - Não Autorizado (Credenciais Inválidas)**
+
+```json
+{
+  "mensagem": "Usuário ou senha inválidos"
+}
+```
+
+**Causas Possíveis:**
+- Email não está cadastrado no sistema
+- Senha não corresponde à senha do usuário
+- Conta do usuário foi deletada
+
+**Status 500 - Erro Interno do Servidor**
+
+```json
+{
+  "mensagem": "Erro ao fazer login"
+}
+```
+
+**Causas Possíveis:**
+- Falha na conexão com o banco de dados
+- Erro ao comparar senhas
+- Erro ao gerar token JWT
+- Erro não previsto no processamento
+
+---
+
+### 2.5 Implementação no Postman - Login de Usuário
+
+#### Configuração da Requisição
+
+**URL:**
+```
+http://localhost:3000/auth/login
+```
+
+**Método:** `POST`
