@@ -310,3 +310,155 @@ http://localhost:3000/usuarios
 ```
 
 **Método:** `POST`
+
+#### Body - Raw JSON
+
+```json
+{
+  "nome": "Samuel Barto",
+  "email": "barto@gmail.com",
+  "senha": "123456"
+}
+```
+
+#### Scripts de Teste (Tests Tab - JavaScript)
+
+```javascript
+// Validação 1: Verificar status da resposta
+pm.test("Status da resposta deve ser 201", function () {
+    pm.response.to.have.status(201);
+});
+
+// Validação 2: Verificar se response é JSON
+pm.test("Response deve ser JSON válido", function () {
+    pm.response.to.be.json;
+});
+
+// Validação 3: Validar estrutura da resposta
+pm.test("Response contém campos obrigatórios", function () {
+    var jsonData = pm.response.json();
+    pm.expect(jsonData).to.have.property('mensagem');
+    pm.expect(jsonData).to.have.property('usuario');
+});
+
+// Validação 4: Validar mensagem de sucesso
+pm.test("Mensagem deve indicar sucesso", function () {
+    var jsonData = pm.response.json();
+    pm.expect(jsonData.mensagem).to.eql("Cadastro realizado com sucesso");
+});
+
+// Validação 5: Validar dados do usuário retornado
+pm.test("Usuário retornado deve ter id, nome e email", function () {
+    var jsonData = pm.response.json();
+    pm.expect(jsonData.usuario).to.have.property('id');
+    pm.expect(jsonData.usuario).to.have.property('nome');
+    pm.expect(jsonData.usuario).to.have.property('email');
+    pm.expect(jsonData.usuario).to.not.have.property('senha');
+});
+
+// Validação 6: Validar valores dos dados
+pm.test("Email retornado deve corresponder ao enviado", function () {
+    var jsonData = pm.response.json();
+    pm.expect(jsonData.usuario.email).to.eql(pm.environment.get("usuario_email") || "mariana.costa@email.com");
+});
+
+// Validação 7: Validar tipo de dados
+pm.test("ID do usuário deve ser um número", function () {
+    var jsonData = pm.response.json();
+    pm.expect(jsonData.usuario.id).to.be.a('number');
+});
+
+// Validação 8: Armazenar token/dados para próximos testes
+pm.environment.set("usuario_id", pm.response.json().usuario.id);
+pm.environment.set("usuario_email", pm.response.json().usuario.email);
+
+// Resumo dos testes
+console.log("✓ Todos os testes de validação foram executados com sucesso");
+```
+
+***
+
+#### Exemplos de Teste - Caso de Erro (Email Vazio)
+
+**URL:**
+```
+http://localhost:3000/usuarios
+```
+
+**Body:**
+```json
+{
+  "nome": "Barto",
+  "email": "",
+  "senha": "123456"
+}
+```
+
+**Scripts de Teste para Erro:**
+```javascript
+// Validação: Deve retornar 400
+pm.test("Status deve ser 400 para email vazio", function () {
+    pm.response.to.have.status(400);
+});
+
+// Validação: Mensagem de erro apropriada
+pm.test("Deve retornar mensagem de campos obrigatórios", function () {
+    var jsonData = pm.response.json();
+    pm.expect(jsonData.mensagem).to.include("campos obrigatórios");
+});
+
+// Validação: Não deve retornar usuário
+pm.test("Não deve retornar dados do usuário em caso de erro", function () {
+    var jsonData = pm.response.json();
+    pm.expect(jsonData).to.not.have.property('usuario');
+});
+```
+
+***
+
+#### Exemplos de Teste - Caso de Erro (Email Duplicado)
+
+**URL:**
+```
+http://localhost:3000/usuarios
+```
+
+**Body:**
+```json
+{
+  "nome": "barto",
+  "email": "barto@gmail.com",
+  "senha": "123456"
+}
+```
+
+**Scripts de Teste para Email Duplicado:**
+```javascript
+// Validação: Deve retornar 409 Conflict
+pm.test("Status deve ser 409 para email duplicado", function () {
+    pm.response.to.have.status(409);
+});
+
+// Validação: Mensagem apropriada
+pm.test("Deve informar que email já está cadastrado", function () {
+    var jsonData = pm.response.json();
+    pm.expect(jsonData.mensagem).to.include("já está cadastrado");
+});
+
+// Validação: Não deve criar novo usuário
+pm.test("Não deve retornar novo usuário", function () {
+    var jsonData = pm.response.json();
+    pm.expect(jsonData).to.not.have.property('usuario');
+});
+```
+
+---
+
+## TESTE API 2: Autenticação de Usuário
+
+### 2.1 Modelagem do Teste
+
+**Técnica Utilizada:** Particionamento de Equivalência + Tabela de Decisão
+
+#### Descrição
+O teste de autenticação (login) valida o comportamento da API ao autenticar usuários no sistema. A modelagem identifica partições para credenciais válidas e inválidas, e usa tabela de decisão para combinar cenários de email e senha.
