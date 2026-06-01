@@ -108,7 +108,8 @@ O teste de cadastro de usuário valida o comportamento da API ao registrar novos
 **Resultado Esperado:**
 ```json
 {
-    "mensagem": "Todos os campos obrigatórios devem ser preenchidos"
+  "status": 400,
+  "mensagem": "Todos os campos obrigatórios devem ser preenchidos"
 }
 ```
 
@@ -138,7 +139,8 @@ O teste de cadastro de usuário valida o comportamento da API ao registrar novos
 **Resultado Esperado:**
 ```json
 {
-    "mensagem": "Todos os campos obrigatórios devem ser preenchidos"
+  "status": 400,
+  "mensagem": "Todos os campos obrigatórios devem ser preenchidos"
 }
 ```
 
@@ -168,7 +170,8 @@ O teste de cadastro de usuário valida o comportamento da API ao registrar novos
 **Resultado Esperado:**
 ```json
 {
-    "mensagem": "Todos os campos obrigatórios devem ser preenchidos"
+  "status": 400,
+  "mensagem": "Todos os campos obrigatórios devem ser preenchidos"
 }
 ```
 
@@ -201,7 +204,8 @@ O teste de cadastro de usuário valida o comportamento da API ao registrar novos
 **Resultado Esperado:**
 ```json
 {
-    "mensagem": "Este e-mail já está cadastrado"
+  "status": 409,
+  "mensagem": "Este e-mail já está cadastrado"
 }
 ```
 
@@ -462,3 +466,250 @@ pm.test("Não deve retornar novo usuário", function () {
 
 #### Descrição
 O teste de autenticação (login) valida o comportamento da API ao autenticar usuários no sistema. A modelagem identifica partições para credenciais válidas e inválidas, e usa tabela de decisão para combinar cenários de email e senha.
+
+#### Partições de Equivalência Identificadas
+
+| ID | Partição | Tipo | Descrição |
+|----|----------|------|-----------|
+| P1 | Email Válido Existente | Válido | Email em formato correto e já cadastrado |
+| P2 | Email Inválido ou Inexistente | Inválido | Email vazio, nulo ou não cadastrado |
+| P3 | Senha Correta | Válido | Senha que corresponde à do usuário |
+| P4 | Senha Incorreta | Inválido | Senha que não corresponde à do usuário |
+| P5 | Senha Vazia | Inválido | Senha nula ou string vazia |
+| P6 | Email Vazio | Inválido | Email nulo ou string vazia |
+| P7 | Ambos Válidos | Válido | Email e senha corretos |
+| P8 | Email Válido, Senha Inválida | Inválido | Email existe mas senha está errada |
+
+#### Análise de Valores Limite
+
+| Campo | Limite Mínimo | Valor Teste Mínimo | Limite Máximo | Teste Inválido |
+|-------|---------------|-------------------|---------------|----------------|
+| Email | Válido | "a@b.co" | 254 caracteres | "" (vazio) |
+| Senha | 6 caracteres | "Abc123" | Sem limite | "" (vazio) |
+
+---
+
+### 2.2 Tabela de Decisão - Login de Usuário
+
+| # | Email Válido | Senha Correta | Email Existe | Resultado Esperado | Status HTTP |
+|---|--------------|---------------|--------------|-------------------|-------------|
+| 1 | Sim | Sim | Sim | Login bem-sucedido com token | 200 |
+| 2 | Não | - | Não | Email ou senha inválidos | 401 |
+| 3 | Sim | Não | Sim | Email ou senha inválidos | 401 |
+| 4 | Vazio | - | Não | Campos obrigatórios não preenchidos | 400 |
+| 5 | - | Vazio | - | Campos obrigatórios não preenchidos | 400 |
+| 6 | Vazio | Vazio | Não | Campos obrigatórios não preenchidos | 400 |
+
+---
+
+### 2.3 Casos de Teste - Login de Usuário
+
+#### Caso de Teste CT-LOG-001
+**Identificador:** CT-LOG-001  
+**Objetivo:** Validar login bem-sucedido com credenciais válidas  
+**Prioridade:** Alta  
+**Tipo:** Teste Positivo  
+
+**Precondições:**
+- Usuário "barto@gmail.com" com senha "123456" deve estar cadastrado no sistema
+- Senha está criptografada no banco de dados
+
+**Dados de Entrada:**
+```json
+{
+  "email": "barto@gmail.com",
+  "senha": "123456"
+}
+```
+
+**Resultado Esperado:**
+```json
+{
+    "mensagem": "Login realizado com sucesso",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+    "usuario": {
+        "id": 4,
+        "nome": "Samuel Barto",
+        "email": "barto@gmail.com"
+    }
+}
+```
+
+**Critérios de Aceite:**
+- Status HTTP deve ser 200 (OK)
+- Campo `mensagem` deve conter "Login realizado com sucesso"
+- Token JWT deve ser gerado e retornado
+- Token deve ter expiração de 2 horas
+- Dados do usuário devem ser retornados (id, nome, email)
+- Senha não deve ser retornada
+- Token deve ser válido para requisições autenticadas
+
+---
+
+#### Caso de Teste CT-LOG-002
+**Identificador:** CT-LOG-002  
+**Objetivo:** Validar rejeição de login com campo email vazio  
+**Prioridade:** Alta  
+**Tipo:** Teste Negativo  
+
+**Dados de Entrada:**
+```json
+{
+  "email": "",
+  "senha": "123456"
+}
+```
+
+**Resultado Esperado:**
+```json
+{
+  "status": 400,
+  "mensagem": "E-mail e senha são obrigatórios"
+}
+```
+
+**Critérios de Aceite:**
+- Status HTTP deve ser 400 (Bad Request)
+- Campo `mensagem` deve informar que email é obrigatório
+- Nenhum token deve ser gerado
+- Campo token não deve estar presente na resposta
+
+---
+
+#### Caso de Teste CT-LOG-003
+**Identificador:** CT-LOG-003  
+**Objetivo:** Validar rejeição de login com campo senha vazio  
+**Prioridade:** Alta  
+**Tipo:** Teste Negativo  
+
+**Dados de Entrada:**
+```json
+{
+  "email": "alves@gmail.com",
+  "senha": ""
+}
+```
+
+**Resultado Esperado:**
+```json
+{
+  "status": 400,
+  "mensagem": "E-mail e senha são obrigatórios"
+}
+```
+
+**Critérios de Aceite:**
+- Status HTTP deve ser 400 (Bad Request)
+- Campo `mensagem` deve informar que senha é obrigatória
+- Nenhum token deve ser gerado
+- Campo token não deve estar presente na resposta
+
+---
+
+#### Caso de Teste CT-LOG-004
+**Identificador:** CT-LOG-004  
+**Objetivo:** Validar rejeição de login com email e senha vazios  
+**Prioridade:** Média  
+**Tipo:** Teste Negativo  
+
+**Dados de Entrada:**
+```json
+{
+  "email": "",
+  "senha": ""
+}
+```
+
+**Resultado Esperado:**
+```json
+{
+  "status": 400,
+  "mensagem": "E-mail e senha são obrigatórios"
+}
+```
+
+**Critérios de Aceite:**
+- Status HTTP deve ser 400 (Bad Request)
+- Ambos os campos são validados
+- Mensagem deve indicar que ambos são obrigatórios
+- Nenhum token deve ser gerado
+
+---
+
+#### Caso de Teste CT-LOG-005
+**Identificador:** CT-LOG-005  
+**Objetivo:** Validar rejeição de login com credenciais inválidas (email não existe)  
+**Prioridade:** Alta  
+**Tipo:** Teste Negativo  
+
+**Dados de Entrada:**
+```json
+{
+  "email": "inexistente@gmail.com",
+  "senha": "123456"
+}
+```
+
+**Resultado Esperado:**
+```json
+{
+  "status": 401,
+  "mensagem": "Usuário ou senha inválidos"
+}
+```
+
+**Critérios de Aceite:**
+- Status HTTP deve ser 401 (Unauthorized)
+- Campo `mensagem` deve indicar credenciais inválidas
+- Mensagem não deve revelar se email existe ou não (segurança)
+- Nenhum token deve ser gerado
+- Nenhuma informação do usuário deve ser retornada
+
+---
+
+#### Caso de Teste CT-LOG-006
+**Identificador:** CT-LOG-006  
+**Objetivo:** Validar rejeição de login com email válido mas senha incorreta  
+**Prioridade:** Alta  
+**Tipo:** Teste Negativo  
+
+**Precondições:**
+- Usuário "barto@gmail.com" existe no sistema com senha "123456"
+
+**Dados de Entrada:**
+```json
+{
+  "email": "barto@gmail.com",
+  "senha": "Senha123"
+}
+```
+
+**Resultado Esperado:**
+```json
+{
+  "status": 401,
+  "mensagem": "Usuário ou senha inválidos"
+}
+```
+
+**Critérios de Aceite:**
+- Status HTTP deve ser 401 (Unauthorized)
+- Campo `mensagem` deve indicar credenciais inválidas
+- Não deve revelar que o email existe (segurança)
+- Nenhum token deve ser gerado
+- Nenhuma informação do usuário deve ser retornada
+- Tentativa de login falho não deve ser registrada como suspeita (ainda)
+
+---
+
+### 2.4 Documentação do Endpoint - POST /auth/login
+
+#### Endpoint
+```
+POST /auth/login
+```
+
+#### Método HTTP
+```
+POST
+```
