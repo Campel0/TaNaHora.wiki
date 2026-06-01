@@ -80,7 +80,7 @@ medicamentoId e status são obrigatórios
 
 Medicamento não encontrado ou acesso não autorizado.
 
-# Documentação da API01 — Registro de Status da Notificação
+# Documentação do teste API01 — Registro de Status da Notificação
 
 ## Endpoint
 
@@ -198,7 +198,7 @@ Esta rota é protegida por autenticação. Para utilizá-la, é necessário envi
 
 Os exemplos de resposta representam o formato esperado conforme o comportamento atual da API. Como o projeto ainda está em desenvolvimento, os valores de `id`, `usuario_id`, `medicamento_id`, `data`, `hora` e `medicamento` podem variar conforme os dados cadastrados no banco de testes.
 
-# Implementação no Postman
+# Implementação no Postman (TESTE API01)
 
 ## POST http://localhost:3000/notificacoes/status
 
@@ -353,3 +353,27 @@ pm.test("Mensagem de medicamento não encontrado ou não autorizado", function (
     pm.expect(json.mensagem).to.eql("Medicamento não encontrado ou acesso não autorizado");
 });
 ```
+
+# Relatório de Execução de Testes — API01 de Registro de Status da Notificação
+
+# TESTE DE API02 - Consulta de Histórico (Matheus Alves Abreu)
+
+# Modelagem do teste API02 — Consulta de Histórico
+
+# Documentação do teste API02 — Consulta de Histórico
+
+# Implementação no Postman (TESTE API02)
+
+# Relatório de Execução de Testes — API02 de Consulta de Histórico
+
+# Modelagem de Teste Web 01 — Registro de Status pela Tela de Notificações (Matheus Alves Abreu)
+
+# Implementação Teste Web 01 — Registro de Status pela Tela de Notificações
+
+# Resultado Teste Web 01 — Registro de Status pela Tela de Notificações
+
+# Modelagem de Teste Web 02 — Consulta de Histórico pela Interface (Matheus Alves Abreu)
+
+# Implementação Teste Web 02 — Consulta de Histórico pela Interface
+
+# Resultado Teste Web 02 — Consulta de Histórico pela Interface
