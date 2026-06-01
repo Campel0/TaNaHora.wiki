@@ -5,3 +5,222 @@
 **Disciplina:** Teste de Software  
 
 ---
+
+## TESTE API 1: Cadastro de Usuário
+
+### 1.1 Modelagem do Teste
+
+**Técnica Utilizada:** Particionamento de Equivalência + Análise de Valor Limite
+
+#### Descrição
+O teste de cadastro de usuário valida o comportamento da API ao registrar novos usuários no sistema. A modelagem identifica partições de equivalência para entradas válidas e inválidas, além de analisar valores limites para campos críticos.
+
+#### Partições de Equivalência Identificadas
+
+| ID | Partição | Tipo | Descrição |
+|----|----------|------|-----------|
+| P1 | Campo Nome Válido | Válido | Nome contém 2-100 caracteres alfabéticos e espaços |
+| P2 | Campo Nome Inválido | Inválido | Nome vazio ou nulo |
+| P3 | Campo Email Válido | Válido | Email com formato padrão (usuario@dominio.extensão) |
+| P4 | Campo Email Inválido | Inválido | Email vazio, nulo ou mal formatado |
+| P5 | Campo Senha Válida | Válido | Senha com 6+ caracteres alfanuméricos |
+| P6 | Campo Senha Inválida | Inválido | Senha vazia, nula ou < 6 caracteres |
+| P7 | Email Único | Válido | Email não existe na base de dados |
+| P8 | Email Duplicado | Inválido | Email já cadastrado na base de dados |
+| P9 | Dados Completos | Válido | Todos os campos obrigatórios preenchidos corretamente |
+| P10 | Dados Incompletos | Inválido | Um ou mais campos obrigatórios não preenchidos |
+
+#### Análise de Valores Limite
+
+| Campo | Limite Mínimo | Valor Teste Mínimo | Limite Máximo | Valor Teste Máximo | Teste Inválido |
+|-------|---------------|-------------------|---------------|-------------------|----------------|
+| Nome | 2 caracteres | "Jo" | 100 caracteres | "A" * 100 | "" (vazio) |
+| Email | Válido RFC 5322 | "a@b.c" | 254 caracteres | email_muito_longo@dominio.com | "" (vazio) |
+| Senha | 6 caracteres | "Abc123" | Sem limite definido | "AbcdefghijklmnopqrstuvwxyzABCDEFG..." | "" (vazio) |
+
+---
+
+### 1.2 Tabela de Partições - Cadastro de Usuário
+
+| Partição | Classificação | Representante | Esperado |
+|----------|---------------|---------------|----------|
+| P1 ∩ P3 ∩ P5 ∩ P7 ∩ P9 | Válida | { nome: "Samuel Barto", email: "barto@gmail.com", senha: "123456``" } | Sucesso (201) |
+| P2 ∩ P3 ∩ P5 ∩ P7 ∩ P10 | Inválida | { nome: "", email: "barto@gmail.com", senha: "123456" } | Erro - Campos obrigatórios (400) |
+| P1 ∩ P4 ∩ P5 ∩ P7 ∩ P10 | Inválida | { nome: "Samuel Barto", email: "", senha: "123456" } | Erro - Campos obrigatórios (400) |
+| P1 ∩ P3 ∩ P6 ∩ P7 ∩ P10 | Inválida | { nome: "Samuel Barto", email: "barto@gmail.com", senha: "" } | Erro - Campos obrigatórios (400) |
+| P1 ∩ P3 ∩ P5 ∩ P8 ∩ P9 | Inválida | { nome: "Samuel Barto", email: "existente@email.com", senha: "123456" } | Erro - Email duplicado (409) |
+
+---
+
+### 1.3 Casos de Teste - Cadastro de Usuário
+
+#### Caso de Teste CT-CAD-001
+**Identificador:** CT-CAD-001  
+**Objetivo:** Validar cadastro bem-sucedido com dados completos e válidos  
+**Prioridade:** Alta  
+**Tipo:** Teste Positivo  
+
+**Dados de Entrada:**
+```json
+{
+  "nome": "Samuel Barto",
+  "email": "barto@gmail.com",
+  "senha": "123456"
+}
+```
+
+**Resultado Esperado:**
+```json
+{
+    "mensagem": "Cadastro realizado com sucesso",
+    "usuario": {
+        "id": 4,
+        "nome": "Samuel Barto",
+        "email": "barto@gmail.com"
+    }
+}
+```
+
+**Critérios de Aceite:**
+- Status HTTP deve ser 201 (Created)
+- Campo `mensagem` deve conter "Cadastro realizado com sucesso"
+- Usuário deve ser retornado com id, nome e email
+- Senha não deve ser retornada
+- Usuário deve ser persistido no banco de dados
+
+---
+
+#### Caso de Teste CT-CAD-002
+**Identificador:** CT-CAD-002  
+**Objetivo:** Validar rejeição de cadastro com campo nome vazio  
+**Prioridade:** Alta  
+**Tipo:** Teste Negativo  
+
+**Dados de Entrada:**
+```json
+{
+  "nome": "",
+  "email": "alves@gmail.com",
+  "senha": "123456"
+}
+```
+
+**Resultado Esperado:**
+```json
+{
+    "mensagem": "Todos os campos obrigatórios devem ser preenchidos"
+}
+```
+
+**Critérios de Aceite:**
+- Status HTTP deve ser 400 (Bad Request)
+- Campo `mensagem` deve informar sobre campos obrigatórios
+- Nenhum usuário deve ser criado no banco de dados
+- Campo nome é obrigatório
+
+---
+
+#### Caso de Teste CT-CAD-003
+**Identificador:** CT-CAD-003  
+**Objetivo:** Validar rejeição de cadastro com campo email vazio  
+**Prioridade:** Alta  
+**Tipo:** Teste Negativo  
+
+**Dados de Entrada:**
+```json
+{
+  "nome": "Barto",
+  "email": "",
+  "senha": "123456"
+}
+```
+
+**Resultado Esperado:**
+```json
+{
+    "mensagem": "Todos os campos obrigatórios devem ser preenchidos"
+}
+```
+
+**Critérios de Aceite:**
+- Status HTTP deve ser 400 (Bad Request)
+- Campo `mensagem` deve informar sobre campos obrigatórios
+- Nenhum usuário deve ser criado
+- Email é obrigatório
+
+---
+
+#### Caso de Teste CT-CAD-004
+**Identificador:** CT-CAD-004  
+**Objetivo:** Validar rejeição de cadastro com campo senha vazio  
+**Prioridade:** Alta  
+**Tipo:** Teste Negativo  
+
+**Dados de Entrada:**
+```json
+{
+  "nome": "Alves",
+  "email": "alves@gmail.com",
+  "senha": ""
+}
+```
+
+**Resultado Esperado:**
+```json
+{
+    "mensagem": "Todos os campos obrigatórios devem ser preenchidos"
+}
+```
+
+**Critérios de Aceite:**
+- Status HTTP deve ser 400 (Bad Request)
+- Campo `mensagem` deve informar sobre campos obrigatórios
+- Nenhum usuário deve ser criado
+- Senha é obrigatória
+
+---
+
+#### Caso de Teste CT-CAD-005
+**Identificador:** CT-CAD-005  
+**Objetivo:** Validar rejeição de cadastro com email já existente  
+**Prioridade:** Alta  
+**Tipo:** Teste Negativo  
+
+**Precondições:**
+- Usuário com email "barto@gmail.com" já existe no banco de dados
+
+**Dados de Entrada:**
+```json
+{
+  "nome": "barto",
+  "email": "barto@gmail.com",
+  "senha": "123456"
+}
+```
+
+**Resultado Esperado:**
+```json
+{
+    "mensagem": "Este e-mail já está cadastrado"
+}
+```
+
+**Critérios de Aceite:**
+- Status HTTP deve ser 409 (Conflict)
+- Campo `mensagem` deve informar sobre email duplicado
+- Nenhum novo usuário deve ser criado
+- Dados do usuário existente não devem ser alterados
+
+---
+
+### 1.4 Documentação do Endpoint - POST /usuarios
+
+#### Endpoint
+```
+POST /usuarios
+```
+
+#### Método HTTP
+```
+POST
+```
