@@ -74,6 +74,19 @@ Também pode ser utilizado o Robot Framework para automatizar esses cenários de
 Grau em que o sistema consegue recuperar seu estado após uma falha ou interrupção.<br>
 **Meta**: Garantir a recuperação adequada dos dados e da operação após falhas.<br>
 **Critério mensurável**: Após reiniciar o backend, 100% dos registros criados antes da parada devem continuar acessíveis nas consultas GET /usuarios, GET /medicamentos e GET /historico.<br>
+<strong>Descrição das métricas utilizadas:</strong><br>
+A métrica utilizada será a taxa de recuperação dos dados após reinicialização do backend.<br>
+Será calculada da seguinte forma:<br>
+Taxa de recuperação = (registros acessíveis após reinicialização / total de registros criados antes da reinicialização) × 100<br>
+O sistema será considerado satisfatório nesse atributo se, após interromper e reiniciar o backend, 100% dos registros criados anteriormente continuarem acessíveis nas consultas GET /usuarios, GET /medicamentos e GET /historico.<br>
+<strong>Ferramentas ou procedimentos de medição:</strong><br>
+Será utilizado o Postman para criar registros no sistema e validar se eles continuam disponíveis após a reinicialização do backend.<br>
+O procedimento consiste em cadastrar um usuário, realizar login, cadastrar um medicamento, registrar uma administração e consultar os dados pelas rotas:<br>
+GET /usuarios<br>
+GET /medicamentos<br>
+GET /historico<br>
+Após isso, o servidor backend será interrompido e iniciado novamente. As mesmas consultas serão repetidas para verificar se os dados continuam persistidos e acessíveis no banco de dados.<br>
+Também pode ser utilizado o Robot Framework para automatizar esse fluxo e registrar se os dados permaneceram disponíveis após a reinicialização.<br>
 
 ## Segurança (Security)
 A segurança é um atributo essencial para o TaNaHora, pois o sistema armazena dados pessoais dos usuários, credenciais de acesso e informações relacionadas ao acompanhamento de medicamentos. Como o sistema utiliza autenticação para liberar funcionalidades restritas, é necessário garantir que apenas usuários autorizados consigam acessar, alterar ou consultar os dados cadastrados.<br>
