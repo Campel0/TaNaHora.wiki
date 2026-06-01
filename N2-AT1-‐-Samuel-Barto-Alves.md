@@ -1145,3 +1145,195 @@ O endpoint POST /usuarios está funcionando corretamente. Todos os 5 casos de te
 3. ✅ Proteção contra duplicação de email
 4. ✅ Segurança da senha (criptografia e não retorno)
 5. ✅ Tratamento adequado de erros com status HTTP corretos
+
+---
+
+### 3.2 Relatório de Execução - Teste de Autenticação
+
+#### Informações Gerais
+
+| Informação | Valor |
+|------------|-------|
+| **Projeto** | TaNaHora - Sistema de Gerenciamento de Horários de Medicamentos |
+| **Endpoint Testado** | POST /auth/login |
+| **Objetivo do Teste** | Validar funcionalidade de autenticação de usuário |
+| **Data de Execução** | 31 de Maio de 2026 |
+| **Ambiente** | Desenvolvimento Local (localhost:3000) |
+| **Versão do Node.js** | v16.0.0 ou superior |
+
+---
+
+#### Casos de Teste Executados
+
+| CT ID | Descrição | Status | Duração | Observações |
+|-------|-----------|--------|---------|-------------|
+| CT-LOG-001 | Login bem-sucedido com credenciais válidas | ✅ APROVADO | 257ms | Token JWT gerado com sucesso |
+| CT-LOG-002 | Rejeição com email vazio | ✅ APROVADO | 4ms | Erro 400 retornado corretamente |
+| CT-LOG-003 | Rejeição com senha vazia | ✅ APROVADO | 5ms | Erro 400 retornado corretamente |
+| CT-LOG-004 | Rejeição com email e senha vazios | ✅ APROVADO | 4ms | Erro 400 retornado corretamente |
+| CT-LOG-005 | Rejeição com email inexistente | ✅ APROVADO | 211ms | Erro 401 retornado corretamente |
+| CT-LOG-006 | Rejeição com senha incorreta | ✅ APROVADO | 272ms | Erro 401 retornado corretamente |
+
+---
+
+#### Resultados Detalhados
+
+##### CT-LOG-001: Login bem-sucedido com credenciais válidas
+
+**Status:** ✅ APROVADO
+
+**Dados Enviados:**
+```json
+{
+  "email": "barto@gmail.com",
+  "senha": "123456"
+}
+```
+
+**Resultado Obtido:**
+```json
+{
+    "mensagem": "Login realizado com sucesso",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+    "usuario": {
+        "id": 4,
+        "nome": "Samuel Barto",
+        "email": "barto@gmail.com"
+    }
+}
+```
+
+---
+
+##### CT-LOG-002: Rejeição com email vazio
+
+**Status:** ✅ APROVADO
+
+**Dados Enviados:**
+```json
+{
+  "email": "",
+  "senha": "123456"
+}
+```
+
+**Resultado Obtido:**
+```json
+{
+  "mensagem": "E-mail e senha são obrigatórios"
+}
+```
+
+---
+
+##### CT-LOG-003: Rejeição com senha vazia
+
+**Status:** ✅ APROVADO
+
+**Dados Enviados:**
+```json
+{
+  "email": "alves@gmail.com",
+  "senha": ""
+}
+```
+
+**Resultado Obtido:**
+```json
+{
+  "mensagem": "E-mail e senha são obrigatórios"
+}
+```
+
+---
+
+##### CT-LOG-004: Rejeição com email e senha vazios
+
+**Status:** ✅ APROVADO
+
+**Dados Enviados:**
+```json
+{
+  "email": "",
+  "senha": ""
+}
+```
+
+**Resultado Obtido:**
+```json
+{
+  "mensagem": "E-mail e senha são obrigatórios"
+}
+```
+
+---
+
+##### CT-LOG-005: Rejeição com email inexistente
+
+**Status:** ✅ APROVADO
+
+**Dados Enviados:**
+```json
+{
+  "email": "inexistente@gmail.com",
+  "senha": "123456"
+}
+```
+
+**Resultado Obtido:**
+```json
+{
+  "mensagem": "Usuário ou senha inválidos"
+}
+```
+
+---
+
+##### CT-LOG-006: Rejeição com senha incorreta
+
+**Status:** ✅ APROVADO
+
+**Dados Enviados:**
+```json
+{
+  "email": "barto@gmail.com",
+  "senha": "Senha123"
+}
+```
+
+**Resultado Obtido:**
+```json
+{
+  "mensagem": "Usuário ou senha inválidos"
+}
+```
+
+---
+
+#### Resumo dos Resultados - Login
+
+| Métrica | Valor |
+|---------|-------|
+| **Total de Casos Testados** | 6 |
+| **Casos Aprovados** | 6 |
+| **Casos Reprovados** | 0 |
+| **Taxa de Sucesso** | 100% |
+| **Tempo Total de Execução** | 753ms |
+| **Tempo Médio por Teste** | 125,5ms |
+
+---
+
+#### Conclusão - Teste de Autenticação
+
+✅ **TESTE APROVADO**
+
+O endpoint POST /auth/login está funcionando corretamente. Todos os 6 casos de teste foram executados com sucesso, validando:
+
+1. ✅ Login bem-sucedido com credenciais válidas
+2. ✅ Geração correta de token JWT com expiração
+3. ✅ Validação de campos obrigatórios
+4. ✅ Tratamento seguro de credenciais inválidas
+5. ✅ Proteção contra descoberta de contas válidas
+6. ✅ Comparação segura de senhas com bcrypt
+
+---
