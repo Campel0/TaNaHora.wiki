@@ -16,6 +16,7 @@ Validar o funcionamento do cadastro de medicamentos, verificando o comportamento
 
 ## Partições de Equivalência
 
+
 | Índice | Partição | Descrição | Resultado Esperado |
 |----------|----------|----------|----------|
 | P1 | Dados válidos | Todos os campos preenchidos corretamente | Cadastro realizado |
@@ -396,3 +397,10 @@ Os testes executados demonstraram que a API realiza corretamente a validação d
 
 
 # Teste 02
+
+# Documentação da API
+
+
+# Implementação do Teste no Postman
+
+# Relatório de Execução de Testes — API de Cadastro de Usuário
