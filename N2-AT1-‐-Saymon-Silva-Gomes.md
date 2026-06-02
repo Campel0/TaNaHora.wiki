@@ -396,11 +396,387 @@ Evidência (Response Body - Postman)
 Os testes executados demonstraram que a API realiza corretamente a validação dos campos obrigatórios do cadastro de medicamentos. As entradas válidas resultaram em cadastro bem-sucedido, enquanto as entradas inválidas foram rejeitadas conforme esperado.
 
 
-# Teste 02
+# Teste de API — Cadastro de Usuário
 
+
+## Modelagem de Teste — Particionamento de Equivalência
+
+### Endpoint
+
+```http
+POST /usuarios
+```
+
+### Partições de Equivalência — Cadastro de Usuário
+
+| Índice | Partição | Descrição | Resultado Esperado |
+|---------|---------|---------|---------|
+| P1 | Dados incompletos | Nome, e-mail ou senha ausentes | Cadastro rejeitado |
+| P2 | E-mail já cadastrado | Usuário tenta cadastrar um e-mail existente | Cadastro rejeitado |
+| P3 | Dados válidos | Nome, e-mail e senha preenchidos corretamente | Usuário cadastrado com sucesso |
+
+---
+
+## Casos de Teste
+
+### CT01 — Dados incompletos
+
+#### Requisição
+
+```json
+{
+  "nome": "Saymon",
+  "email": "",
+  "senha": "123456"
+}
+```
+
+#### Resultado Esperado
+
+```json
+{
+  "mensagem": "Todos os campos são obrigatórios"
+}
+```
+
+**Status HTTP esperado:**
+
+```http
+400 Bad Request
+```
+
+---
+
+### CT02 — E-mail já cadastrado
+
+#### Requisição
+
+```json
+{
+  "nome": "Saymon",
+  "email": "saymong714@gmail.com",
+  "senha": "123456"
+}
+```
+
+#### Resultado Esperado
+
+```json
+{
+  "mensagem": "Usuário já cadastrado"
+}
+```
+
+**Status HTTP esperado:**
+
+```http
+409 Conflict
+```
+
+---
+
+### CT03 — Cadastro válido
+
+#### Requisição
+
+```json
+{
+  "nome": "Novo Usuário",
+  "email": "novo.usuario@email.com",
+  "senha": "123456"
+}
+```
+
+#### Resultado Esperado
+
+```json
+{
+  "mensagem": "Usuário cadastrado com sucesso"
+}
+```
+
+**Status HTTP esperado:**
+
+```http
+201 Created
+```
+
+---
 # Documentação da API
 
 
 # Implementação do Teste no Postman
 
 # Relatório de Execução de Testes — API de Cadastro de Usuário
+
+
+
+
+
+# Documentação da API — Cadastro de Usuário
+
+## Endpoint
+
+```http
+POST /usuarios
+```
+
+## Descrição
+
+Responsável pelo cadastro de novos usuários no sistema TaNaHora.
+
+---
+
+## Requisição
+
+### Headers
+
+| Chave | Valor |
+|---------|---------|
+| Content-Type | application/json |
+
+### Body
+
+```json
+{
+  "nome": "string",
+  "email": "string",
+  "senha": "string"
+}
+```
+
+---
+
+## Exemplo de Requisição
+
+```http
+POST http://localhost:3000/usuarios
+```
+
+```json
+{
+  "nome": "Saymon",
+  "email": "saymong714@gmail.com",
+  "senha": "123456"
+}
+```
+
+---
+
+## Respostas
+
+### 201 — Usuário cadastrado com sucesso
+
+```json
+{
+  "mensagem": "Usuário cadastrado com sucesso"
+}
+```
+
+### 400 — Campos obrigatórios ausentes
+
+```json
+{
+  "mensagem": "Todos os campos são obrigatórios"
+}
+```
+
+### 409 — Usuário já cadastrado
+
+```json
+{
+  "mensagem": "Usuário já cadastrado"
+}
+```
+
+### 500 — Erro interno do servidor
+
+```json
+{
+  "mensagem": "Erro interno do servidor"
+}
+```
+
+---
+
+# Implementação do Teste no Postman
+
+## Configuração da Requisição
+
+### Método
+
+```http
+POST
+```
+
+### URL
+
+```http
+http://localhost:3000/usuarios
+```
+
+### Headers
+
+| Key | Value |
+|---------|---------|
+| Content-Type | application/json |
+
+---
+
+## Caso de Teste 01 — Cadastro com sucesso
+
+### Body
+
+```json
+{
+  "nome": "Novo Usuário",
+  "email": "novo.usuario@email.com",
+  "senha": "123456"
+}
+```
+
+### Aba Tests
+
+```javascript
+pm.test("Status deve ser 201", function () {
+    pm.response.to.have.status(201);
+});
+
+pm.test("Mensagem de sucesso", function () {
+    var json = pm.response.json();
+    pm.expect(json.mensagem).to.include("sucesso");
+});
+```
+
+---
+
+## Caso de Teste 02 — Campos obrigatórios não preenchidos
+
+### Body
+
+```json
+{
+  "nome": "Novo Usuário",
+  "email": "",
+  "senha": "123456"
+}
+```
+
+### Aba Tests
+
+```javascript
+pm.test("Status deve ser 400", function () {
+    pm.response.to.have.status(400);
+});
+```
+
+---
+
+## Caso de Teste 03 — Usuário já cadastrado
+
+### Body
+
+```json
+{
+  "nome": "Saymon",
+  "email": "saymong714@gmail.com",
+  "senha": "123456"
+}
+```
+
+### Aba Tests
+
+```javascript
+pm.test("Status deve ser 409", function () {
+    pm.response.to.have.status(409);
+});
+```
+
+---
+
+# Relatório de Execução dos Testes
+
+## Endpoint Testado
+
+```http
+POST /usuarios
+```
+
+## Ambiente de Testes
+
+| Item | Valor |
+|---------|---------|
+| Ferramenta | Postman |
+| Ambiente | Local |
+| URL Base | http://localhost:3000 |
+| Data da Execução | 01/06/2026 |
+
+---
+
+## Casos de Teste e Evidências
+
+### CT01 — Cadastro com dados válidos
+
+**Resultado esperado:**
+
+```http
+201 Created
+```
+
+**Resultado obtido:**
+
+```http
+201 Created
+```
+
+**Status:** ✅ Aprovado
+
+---
+
+### CT02 — Campos obrigatórios não preenchidos
+
+**Resultado esperado:**
+
+```http
+400 Bad Request
+```
+
+**Resultado obtido:**
+
+```http
+400 Bad Request
+```
+
+**Status:** ✅ Aprovado
+
+---
+
+### CT03 — Usuário já cadastrado
+
+**Resultado esperado:**
+
+```http
+409 Conflict
+```
+
+**Resultado obtido:**
+
+```http
+409 Conflict
+```
+
+**Status:** ✅ Aprovado
+
+---
+
+# Resumo dos Resultados
+
+| Total de Testes | Aprovados | Reprovados |
+|----------------|------------|------------|
+| 3 | 3 | 0 |
+
+---
+
+# Conclusão
+
+Os testes realizados no endpoint **POST /usuarios** demonstraram que o sistema valida corretamente os dados obrigatórios para cadastro, impede registros duplicados e permite o cadastro de novos usuários quando todas as informações são fornecidas corretamente. Os resultados obtidos estão de acordo com os requisitos funcionais definidos para o sistema TaNaHora.
