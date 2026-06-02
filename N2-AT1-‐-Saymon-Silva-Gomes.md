@@ -296,6 +296,87 @@ pm.test("Successful POST request", function () {
 });
 
 
+# Relatório de Execução de Testes — API de Cadastro de Usuário
+
+### Endpoint testado
+
+```http
+POST /medicamentos
+```
+
+Ambiente de testes
+Ferramenta: Postman
+Ambiente: Local (localhost)
+Base URL: http://localhost:3000
+Data de execução: 30/05/2026
+
+### Casos de Teste e Evidências
+
+* CT01 — CT01 – Cadastro válido
+* Resultado esperado: 201 — Cadastrado com sucesso
+* Resultado obtido: 201 — Cadastrado com sucesso
+* Status: Aprovado
+
+Evidência (Response Body - Postman)
+
+```json
+{
+    "mensagem": "Medicamento cadastrado com sucesso",
+    "medicamento": {
+        "id": 22,
+        "usuario_id": 5,
+        "nome": "Paracetamol",
+        "dosagem": "50mg",
+        "intervalo": "6",
+        "hora_inicio": "08:00",
+        "horarios": []
+    }
+}
+```
+* CT02 — Nome vazio
+* Resultado esperado: 400 — Nome, dosagem, intervalo e horário inicial são obrigatórios.
+* Resultado obtido: 400 — Nome, dosagem, intervalo e horário inicial são obrigatórios.
+* Status: Aprovado
+
+Evidência (Response Body - Postman)
+```json
+{
+    "mensagem": "Nome, dosagem, intervalo e horário inicial são obrigatórios"
+}
+```
+* CT03 — Dosagem vazia
+* Resultado esperado: 400 — Nome, dosagem, intervalo e horário inicial são obrigatórios.
+* Resultado obtido: 400 — Nome, dosagem, intervalo e horário inicial são obrigatórios.
+* Status: Aprovado
+
+Evidência (Response Body - Postman)
+```json
+{
+    "mensagem": "Nome, dosagem, intervalo e horário inicial são obrigatórios"
+}
+```
+* CT04 — Intervalo vazio
+* Resultado esperado: 400 — Nome, dosagem, intervalo e horário inicial são obrigatórios.
+* Resultado obtido: 400 — Nome, dosagem, intervalo e horário inicial são obrigatórios.
+* Status: Aprovado
+
+Evidência (Response Body - Postman)
+```json
+{
+    "mensagem": "Nome, dosagem, intervalo e horário inicial são obrigatórios"
+}
+```
+* CT05 — Hora de início vazia
+* Resultado esperado: 400 — Nome, dosagem, intervalo e horário inicial são obrigatórios.
+* Resultado obtido: 400 — INome, dosagem, intervalo e horário inicial são obrigatórios.
+* Status: Aprovado
+
+Evidência (Response Body - Postman)
+```json
+{
+    "mensagem": "Nome, dosagem, intervalo e horário inicial são obrigatórios"
+}
+```
 ---
 
 # Resultados
