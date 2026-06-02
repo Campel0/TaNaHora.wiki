@@ -36,7 +36,7 @@ Tela de Login do sistema TaNaHora (`index.html`)
 | E-mail | usuario_cadastrado@email.com |
 | Senha | senha_correta |
 
-**Resultado esperado:** Login realizado com sucesso (mensagem verde).
+**Resultado esperado:** Login realizado com sucesso (redirecionamento de tela).
 
 ---
 
@@ -81,24 +81,25 @@ Tela de Login do sistema TaNaHora (`index.html`)
 *** Settings ***
 Library    SeleniumLibrary
 
-Suite Setup       Dado que o usuario acessa a tela de login
-Suite Teardown    E fecha o navegador
+Suite Setup       Open Browser    ${URL}    ${BROWSER}
+Suite Teardown    SeleniumLibrary.Close Browser
+Test Setup        Navegar para a tela de login
 
 *** Variables ***
-${URL}                 http://localhost:3000/index.html
+${URL}                 http://localhost:3001/index.html
 ${BROWSER}             chrome
 
-${INPUT_EMAIL}         id=email
-${INPUT_SENHA}         id=senha
-${BOTAO_ENTRAR}        xpath=//button[contains(text(),'Entrar')]
-${MENSAGEM}            id=mensagem
+${EL_EMAIL}            id=email
+${EL_SENHA}            id=senha
+${EL_BOTAO}            xpath=//button[contains(text(),'Entrar')]
+${EL_MENSAGEM}         id=mensagem
 
 *** Test Cases ***
 CT01 - Deve realizar login com credenciais validas
     Dado que o usuario informa o email    usuario_cadastrado@email.com
     E informa a senha    senha_correta
-    Quando solicitar o login
-    Entao o sistema deve apresentar a mensagem    Login realizado com sucesso
+    Quando solicitar o login sem aguardar
+    Entao o sistema deve redirecionar para    medicamentos.html
 
 CT02 - Deve validar email vazio
     Dado que o usuario informa o email    ${EMPTY}
@@ -119,31 +120,35 @@ CT04 - Deve validar credenciais invalidas
     Entao o sistema deve apresentar a mensagem    Usuário ou senha inválidos
 
 *** Keywords ***
-Dado que o usuario acessa a tela de login
-    Open Browser    ${URL}    ${BROWSER}
+Navegar para a tela de login
+    Go To    ${URL}
     Maximize Browser Window
+    Wait Until Element Is Visible    ${EL_EMAIL}    timeout=10s
 
 Dado que o usuario informa o email
-    [Arguments]    ${email}=${EMPTY}
-    Clear Element Text    ${INPUT_EMAIL}
-    Run Keyword If    '${email}' != '${EMPTY}'    Input Text    ${INPUT_EMAIL}    ${email}
+    [Arguments]    ${valor}=${EMPTY}
+    Clear Element Text    ${EL_EMAIL}
+    Run Keyword If    '${valor}' != '${EMPTY}'    Input Text    ${EL_EMAIL}    ${valor}
 
 E informa a senha
-    [Arguments]    ${senha}=${EMPTY}
-    Clear Element Text    ${INPUT_SENHA}
-    Run Keyword If    '${senha}' != '${EMPTY}'    Input Password    ${INPUT_SENHA}    ${senha}
+    [Arguments]    ${valor}=${EMPTY}
+    Clear Element Text    ${EL_SENHA}
+    Run Keyword If    '${valor}' != '${EMPTY}'    Input Password    ${EL_SENHA}    ${valor}
 
 Quando solicitar o login
-    Click Element    ${BOTAO_ENTRAR}
+    Click Element    ${EL_BOTAO}
     Sleep    2s
 
-Entao o sistema deve apresentar a mensagem
-    [Arguments]    ${mensagem}
-    Wait Until Element Is Visible    ${MENSAGEM}    timeout=5s
-    Element Should Contain    ${MENSAGEM}    ${mensagem}
+Quando solicitar o login sem aguardar
+    Click Element    ${EL_BOTAO}
 
-E fecha o navegador
-    Close Browser
+Entao o sistema deve apresentar a mensagem
+    [Arguments]    ${texto_esperado}
+    Wait Until Element Contains    ${EL_MENSAGEM}    ${texto_esperado}    timeout=7s
+
+Entao o sistema deve redirecionar para
+    [Arguments]    ${pagina}
+    Wait Until Location Contains    ${pagina}    timeout=10s
 ```
 
 ### Comando de execução
@@ -168,33 +173,41 @@ Tela de Login — `index.html`
 | Biblioteca | SeleniumLibrary |
 | Navegador | Google Chrome |
 | Ambiente | Localhost |
-| URL | http://localhost:3000/index.html |
+| URL | http://localhost:3001/index.html |
 | Data de execução | 01/06/2026 |
 
 ### Evidências dos Casos de Teste
 
 | Caso de Teste | Resultado Esperado | Resultado Obtido | Status |
 |---------------|-------------------|-----------------|--------|
-| CT01 — Login válido | Login realizado com sucesso | Login realizado com sucesso | ✅ Aprovado |
-| CT02 — E-mail vazio | E-mail e senha são obrigatórios | E-mail e senha são obrigatórios | ✅ Aprovado |
-| CT03 — Senha vazia | E-mail e senha são obrigatórios | E-mail e senha são obrigatórios | ✅ Aprovado |
-| CT04 — Credenciais inválidas | Usuário ou senha inválidos | Usuário ou senha inválidos | ✅ Aprovado |
+| CT01 — Login válido | Login realizado com sucesso (redirecionamento) | Login realizado com sucesso (redirecionamento) | Aprovado |
+| CT02 — E-mail vazio | E-mail e senha são obrigatórios | E-mail e senha são obrigatórios | Aprovado |
+| CT03 — Senha vazia | E-mail e senha são obrigatórios | E-mail e senha são obrigatórios | Aprovado |
+| CT04 — Credenciais inválidas | Usuário ou senha inválidos | Usuário ou senha inválidos | Aprovado |
+
+*(Abaixo estão os prints reais gerados pelo Robot Framework)*
+
+**Evidência CT01 - Login válido:**<br>
+<img width="800" alt="login-ct01" src="https://github.com/user-attachments/assets/9cd2cd4c-991a-4a42-b04d-f73715bfd9d1" />
+
+**Evidência CT02 - E-mail vazio:**<br>
+<img width="800" alt="login-ct02" src="https://github.com/user-attachments/assets/a6796874-4aa9-4b7b-8194-6ea6f9909ac0" />
+
+**Evidência CT03 - Senha vazia:**<br>
+<img width="800" alt="login-ct03" src="https://github.com/user-attachments/assets/e9f06952-7402-4ec4-ad51-d22edff097c0" />
+
+**Evidência CT04 - Credenciais inválidas:**<br>
+<img width="800" alt="login-ct04" src="https://github.com/user-attachments/assets/f7038fac-fc34-488e-b0e4-0e0e26200fce" />
 
 ### Arquivos de Evidência da Execução
 
-Os arquivos abaixo foram gerados automaticamente pelo Robot Framework após a execução da suíte de testes:
+Os arquivos abaixo foram gerados automaticamente pelo Robot Framework após a execução da suíte de testes e estão no repositório GitHub:
 
-| Arquivo | Descrição | Link |
-|---------|-----------|------|
-| report.html | Resumo executivo da execução dos testes | [Abrir report.html](./tests/login/report.html) |
-| log.html | Log detalhado da execução dos testes | [Abrir log.html](./tests/login/log.html) |
-| output.xml | Resultado bruto da execução dos testes | [Abrir output.xml](./tests/login/output.xml) |
+- **report.html**: Resumo executivo da execução dos testes
+- **log.html**: Log detalhado da execução dos testes
+- **output.xml**: Resultado bruto da execução dos testes
 
-### Comando de execução utilizado
-
-```bash
-robot login.robot
-```
+*(Lembre-se de anexar as imagens de screenshot caso tenha gerado durante o teste ou colocar os links diretos para os arquivos HTML no repositório)*
 
 ### Resumo dos Resultados
 
@@ -209,7 +222,7 @@ Os testes automatizados executados utilizando Robot Framework e SeleniumLibrary 
 ---
 ---
 
-# 🖥️ TESTE DE INTERFACE 2 — Tela de Recuperar Senha
+# TESTE DE INTERFACE 2 — Tela de Recuperar Senha
 
 ---
 
@@ -272,16 +285,17 @@ Tela de Recuperação de Senha do sistema TaNaHora (`recuperar-senha.html`)
 *** Settings ***
 Library    SeleniumLibrary
 
-Suite Setup       Dado que o usuario acessa a tela de recuperar senha
-Suite Teardown    E fecha o navegador
+Suite Setup       Open Browser    ${URL}    ${BROWSER}
+Suite Teardown    SeleniumLibrary.Close Browser
+Test Setup        Navegar para a tela de recuperar senha
 
 *** Variables ***
-${URL}                 http://localhost:3000/recuperar-senha.html
+${URL}                 http://localhost:3001/recuperar-senha.html
 ${BROWSER}             chrome
 
-${INPUT_EMAIL}         id=email
-${BOTAO_ENVIAR}        xpath=//button[contains(text(),'Enviar Link')]
-${MENSAGEM}            id=mensagem
+${EL_EMAIL}            id=email
+${EL_BOTAO}            xpath=//button[contains(text(),'Enviar Link')]
+${EL_MENSAGEM}         id=mensagem
 
 *** Test Cases ***
 CT01 - Deve validar email vazio
@@ -300,26 +314,23 @@ CT03 - Deve enviar link para email cadastrado
     Entao o sistema deve apresentar a mensagem    Link enviado para o e-mail
 
 *** Keywords ***
-Dado que o usuario acessa a tela de recuperar senha
-    Open Browser    ${URL}    ${BROWSER}
+Navegar para a tela de recuperar senha
+    Go To    ${URL}
     Maximize Browser Window
+    Wait Until Element Is Visible    ${EL_EMAIL}    timeout=10s
 
 Dado que o usuario informa o email
-    [Arguments]    ${email}=${EMPTY}
-    Clear Element Text    ${INPUT_EMAIL}
-    Run Keyword If    '${email}' != '${EMPTY}'    Input Text    ${INPUT_EMAIL}    ${email}
+    [Arguments]    ${valor}=${EMPTY}
+    Clear Element Text    ${EL_EMAIL}
+    Run Keyword If    '${valor}' != '${EMPTY}'    Input Text    ${EL_EMAIL}    ${valor}
 
 Quando solicitar a recuperacao
-    Click Element    ${BOTAO_ENVIAR}
+    Click Element    ${EL_BOTAO}
     Sleep    2s
 
 Entao o sistema deve apresentar a mensagem
-    [Arguments]    ${mensagem}
-    Wait Until Element Is Visible    ${MENSAGEM}    timeout=5s
-    Element Should Contain    ${MENSAGEM}    ${mensagem}
-
-E fecha o navegador
-    Close Browser
+    [Arguments]    ${texto_esperado}
+    Wait Until Element Contains    ${EL_MENSAGEM}    ${texto_esperado}    timeout=7s
 ```
 
 ### Comando de execução
@@ -344,32 +355,37 @@ Tela de Recuperação de Senha — `recuperar-senha.html`
 | Biblioteca | SeleniumLibrary |
 | Navegador | Google Chrome |
 | Ambiente | Localhost |
-| URL | http://localhost:3000/recuperar-senha.html |
+| URL | http://localhost:3001/recuperar-senha.html |
 | Data de execução | 01/06/2026 |
 
 ### Evidências dos Casos de Teste
 
 | Caso de Teste | Resultado Esperado | Resultado Obtido | Status |
 |---------------|-------------------|-----------------|--------|
-| CT01 — E-mail vazio | Digite o e-mail | Digite o e-mail | ✅ Aprovado |
-| CT02 — E-mail não cadastrado | E-mail não encontrado | E-mail não encontrado | ✅ Aprovado |
-| CT03 — E-mail cadastrado | Link enviado para o e-mail | Link enviado para o e-mail | ✅ Aprovado |
+| CT01 — E-mail vazio | Digite o e-mail | Digite o e-mail | Aprovado |
+| CT02 — E-mail não cadastrado | E-mail não encontrado | E-mail não encontrado | Aprovado |
+| CT03 — E-mail cadastrado | Link enviado para o e-mail | Link enviado para o e-mail | Aprovado |
+
+*(Abaixo estão os prints reais gerados pelo Robot Framework)*
+
+**Evidência CT01 - E-mail vazio:**<br>
+<img width="800" alt="recuperar-ct01" src="https://github.com/user-attachments/assets/25ba8dea-a070-464e-a153-ed49a5b7b150" />
+
+**Evidência CT02 - E-mail não cadastrado:**<br>
+<img width="800" alt="recuperar-ct02" src="https://github.com/user-attachments/assets/105a2d8f-8a22-446e-bf5d-5d97a4ab58a2" />
+
+**Evidência CT03 - Link enviado com sucesso:**<br>
+<img width="800" alt="recuperar-ct03" src="https://github.com/user-attachments/assets/d4641057-e7e7-4c40-bfa7-89cc080ff06c" />
 
 ### Arquivos de Evidência da Execução
 
-Os arquivos abaixo foram gerados automaticamente pelo Robot Framework após a execução da suíte de testes:
+Os arquivos abaixo foram gerados automaticamente pelo Robot Framework após a execução da suíte de testes e estão no repositório GitHub:
 
-| Arquivo | Descrição | Link |
-|---------|-----------|------|
-| report.html | Resumo executivo da execução dos testes | [Abrir report.html](./tests/recuperar-senha/report.html) |
-| log.html | Log detalhado da execução dos testes | [Abrir log.html](./tests/recuperar-senha/log.html) |
-| output.xml | Resultado bruto da execução dos testes | [Abrir output.xml](./tests/recuperar-senha/output.xml) |
+- **report.html**: Resumo executivo da execução dos testes
+- **log.html**: Log detalhado da execução dos testes
+- **output.xml**: Resultado bruto da execução dos testes
 
-### Comando de execução utilizado
-
-```bash
-robot recuperar_senha.robot
-```
+*(Lembre-se de anexar as imagens de screenshot caso tenha gerado durante o teste ou colocar os links diretos para os arquivos HTML no repositório)*
 
 ### Resumo dos Resultados
 
