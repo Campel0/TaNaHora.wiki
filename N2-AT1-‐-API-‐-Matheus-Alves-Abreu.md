@@ -20,7 +20,7 @@ POST /notificacoes/status
 
 ```json
 {
-  "medicamentoId": 1,
+  "medicamentoId": 16,
   "status": "Tomado"
 }
 ```
@@ -33,7 +33,7 @@ Status registrado com sucesso
 
 ```json
 {
-  "medicamentoId": 1,
+  "medicamentoId": 16,
   "status": "Pular"
 }
 ```
@@ -46,7 +46,7 @@ Status registrado com sucesso
 
 ```json
 {
-  "medicamentoId": 1,
+  "medicamentoId": 16,
   "status": "Atrasado"
 }
 ```
@@ -59,7 +59,7 @@ Status deve ser Tomado ou Pular
 
 ```json
 {
-  "medicamentoId": 1
+  "medicamentoId": 16
 }
 ```
 
@@ -114,7 +114,7 @@ Esta rota é protegida por autenticação. Para utilizá-la, é necessário envi
 
 ```json
 {
-  "medicamentoId": 1,
+  "medicamentoId": 16,
   "status": "Tomado"
 }
 ```
@@ -231,7 +231,7 @@ Também é necessário possuir um medicamento cadastrado para o usuário autenti
 
 ```json
 {
-  "medicamentoId": 1,
+  "medicamentoId": 16,
   "status": "Tomado"
 }
 ```
@@ -252,6 +252,11 @@ pm.test("Registro deve conter status Tomado", function () {
     var json = pm.response.json();
     pm.expect(json.registro.status).to.eql("Tomado");
 });
+
+pm.test("Registro deve conter medicamentoId informado", function () {
+    var json = pm.response.json();
+    pm.expect(json.registro.medicamento_id).to.eql(16);
+});
 ```
 
 ## Caso de Teste 02 — Status válido: Pular
@@ -260,7 +265,7 @@ pm.test("Registro deve conter status Tomado", function () {
 
 ```json
 {
-  "medicamentoId": 1,
+  "medicamentoId": 16,
   "status": "Pular"
 }
 ```
@@ -289,7 +294,7 @@ pm.test("Registro deve conter status Pular", function () {
 
 ```json
 {
-  "medicamentoId": 1,
+  "medicamentoId": 16,
   "status": "Atrasado"
 }
 ```
@@ -313,7 +318,7 @@ pm.test("Mensagem de erro para status inválido", function () {
 
 ```json
 {
-  "medicamentoId": 1
+  "medicamentoId": 16
 }
 ```
 
@@ -355,6 +360,48 @@ pm.test("Mensagem de medicamento não encontrado ou não autorizado", function (
 ```
 
 # Relatório de Execução de Testes — API01 de Registro de Status da Notificação
+
+## Endpoint testado
+
+POST /notificacoes/status
+
+## Ambiente de testes
+
+Ferramenta: Postman  
+Ambiente: Local (localhost)  
+Base URL: http://localhost:3000  
+Autenticação: Bearer Token  
+Data de execução: 02/06/2026  
+
+## Casos de Teste e Evidências
+
+### CT01 — Status válido: Tomado
+
+Resultado esperado: 200 — Status registrado com sucesso  
+Resultado obtido: 200 — Status registrado com sucesso  
+Status: Aprovado  
+
+Evidência da execução no Postman:
+
+![Evidência CT01 - Status válido Tomado](
+<img width="1438" height="907" alt="image" src="https://github.com/user-attachments/assets/dca1519c-48fa-4b06-8b5e-7de322f0b496" />
+)
+
+Evidência (Response Body - Postman)
+
+```json
+{
+  "mensagem": "Status registrado com sucesso",
+  "registro": {
+    "id": 6,
+    "usuario_id": 6,
+    "medicamento_id": 16,
+    "medicamento": "teste",
+    "data": "02/06/2026",
+    "hora": "15:09:33",
+    "status": "Tomado"
+  }
+}
 
 # TESTE DE API02 - Consulta de Histórico (Matheus Alves Abreu)
 
