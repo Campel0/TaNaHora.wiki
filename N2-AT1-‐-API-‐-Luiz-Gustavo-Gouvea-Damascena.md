@@ -237,7 +237,7 @@ pm.test("Mensagem de link enviado", function () {
 
 **Resultado esperado:** 400 — E-mail é obrigatório  
 **Resultado obtido:** 400 — E-mail é obrigatório  
-**Status:** ✅ Aprovado
+**Status:** Aprovado
 
 **Evidência (Response Body — Postman)**
 
@@ -247,13 +247,15 @@ pm.test("Mensagem de link enviado", function () {
 }
 ```
 
+![Evidência CT01 - E-mail vazio](https://github.com/user-attachments/assets/4d18c748-f634-4d4e-9e3b-f012400c3117)
+
 ---
 
 #### CT02 — E-mail não cadastrado
 
 **Resultado esperado:** 404 — E-mail não encontrado  
 **Resultado obtido:** 404 — E-mail não encontrado  
-**Status:** ✅ Aprovado
+**Status:** Aprovado
 
 **Evidência (Response Body — Postman)**
 
@@ -263,13 +265,15 @@ pm.test("Mensagem de link enviado", function () {
 }
 ```
 
+![Evidência CT02 - E-mail não cadastrado](https://github.com/user-attachments/assets/a7823979-4b1b-40a3-ae7e-4198e341542e)
+
 ---
 
 #### CT03 — E-mail válido e cadastrado
 
 **Resultado esperado:** 200 — Link enviado para o e-mail  
 **Resultado obtido:** 200 — Link enviado para o e-mail  
-**Status:** ✅ Aprovado
+**Status:** Aprovado
 
 **Evidência (Response Body — Postman)**
 
@@ -278,6 +282,8 @@ pm.test("Mensagem de link enviado", function () {
   "mensagem": "Link enviado para o e-mail"
 }
 ```
+
+![Evidência CT03 - E-mail válido e cadastrado](https://github.com/user-attachments/assets/7a2302f5-7d06-4ba3-80db-c4affea23cf1)
 
 ---
 
@@ -292,9 +298,8 @@ pm.test("Mensagem de link enviado", function () {
 Os testes executados apresentaram conformidade com o comportamento esperado do endpoint `POST /recuperar-senha`, sem divergências entre resultado obtido e resultado esperado. A API valida corretamente cenários de campo vazio, e-mail inexistente e e-mail cadastrado.
 
 ---
----
 
-# 📋 TESTE DE API 2 — Histórico por Medicamento
+# TESTE DE API 2 — Histórico por Medicamento
 
 ---
 
@@ -427,7 +432,7 @@ Responsável por buscar o histórico de administração de um medicamento espec�
 
 ### Autenticação
 
-**Obrigatória.** Utilizar o header `Authorization` com o padrão `Bearer {token_jwt}`.  
+Obrigatória. Utilizar o header `Authorization` com o padrão `Bearer {token_jwt}`.  
 O token é obtido através do endpoint `POST /login`.
 
 ---
@@ -449,7 +454,7 @@ Antes de executar os testes deste endpoint, é necessário fazer login para obte
 ```
 
 Copie o valor do campo `token` da resposta e configure no Postman:
-- Aba **Authorization** → Type: **Bearer Token** → Cole o token obtido
+- Aba **Authorization** > Type: **Bearer Token** > Cole o token obtido
 
 ---
 
@@ -575,7 +580,7 @@ pm.test("Mensagem de erro ao buscar histórico", function () {
 
 **Resultado esperado:** 404 — Nenhum registro encontrado para este medicamento  
 **Resultado obtido:** 404 — Nenhum registro encontrado para este medicamento  
-**Status:** ✅ Aprovado
+**Status:** Aprovado
 
 **Evidência (Response Body — Postman)**
 
@@ -585,13 +590,15 @@ pm.test("Mensagem de erro ao buscar histórico", function () {
 }
 ```
 
+![Evidência CT01 - ID = 0](https://github.com/user-attachments/assets/c71af807-9ecc-45ea-bee6-d843e0acf223)
+
 ---
 
 #### CT02 — ID = 1 (menor ID válido)
 
 **Resultado esperado:** 200 — Array com registros do histórico  
 **Resultado obtido:** 200 — Array com registros do histórico  
-**Status:** ✅ Aprovado
+**Status:** Aprovado
 
 **Evidência (Response Body — Postman)**
 
@@ -609,13 +616,15 @@ pm.test("Mensagem de erro ao buscar histórico", function () {
 ]
 ```
 
+![Evidência CT02 - ID = 1](https://github.com/user-attachments/assets/63eb8a85-57ed-4e7e-8c6a-6ae13e186af3)
+
 ---
 
 #### CT03 — ID = 999999 (ID inexistente)
 
 **Resultado esperado:** 404 — Nenhum registro encontrado para este medicamento  
 **Resultado obtido:** 404 — Nenhum registro encontrado para este medicamento  
-**Status:** ✅ Aprovado
+**Status:** Aprovado
 
 **Evidência (Response Body — Postman)**
 
@@ -625,13 +634,15 @@ pm.test("Mensagem de erro ao buscar histórico", function () {
 }
 ```
 
+![Evidência CT03 - ID = 999999](https://github.com/user-attachments/assets/4556ab36-cad8-41d2-b7b1-18af8c800e27)
+
 ---
 
 #### CT04 — ID = "abc" (formato inválido)
 
 **Resultado esperado:** 500 — Erro ao buscar histórico por medicamento  
 **Resultado obtido:** 500 — Erro ao buscar histórico por medicamento  
-**Status:** ✅ Aprovado
+**Status:** Aprovado
 
 **Evidência (Response Body — Postman)**
 
@@ -640,6 +651,8 @@ pm.test("Mensagem de erro ao buscar histórico", function () {
   "mensagem": "Erro ao buscar histórico por medicamento"
 }
 ```
+
+![Evidência CT04 - ID = "abc"](https://github.com/user-attachments/assets/121f2da9-dc09-4d9e-94bb-476123cbf83b)
 
 ---
 
