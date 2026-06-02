@@ -297,7 +297,7 @@ pm.test("Successful POST request", function () {
 });
 
 
-# Relatório de Execução de Testes — API de Cadastro de Usuário
+# Relatório de Execução de Testes — API de Cadastro de medicamento
 
 ### Endpoint testado
 
@@ -663,17 +663,6 @@ pm.test("Status deve ser 409", function () {
 
 # Relatório de Execução de Testes — API de Cadastro de Usuário
 
-
-
-
-
-
-
-# Implementação do Teste no Postman
-
-
-# Relatório de Execução dos Testes
-
 ## Endpoint Testado
 
 ```http
@@ -687,65 +676,51 @@ POST /usuarios
 | Ferramenta | Postman |
 | Ambiente | Local |
 | URL Base | http://localhost:3000 |
-| Data da Execução | 01/06/2026 |
+| Data da Execução | 31/05/2026 |
 
 ---
 
-## Casos de Teste e Evidências
+### Casos de Teste e Evidências
 
-### CT01 — Cadastro com dados válidos
+* CT01 – Dados Incompletos
+* Resultado esperado: Todos os campos obrigatórios devem ser preenchidos
+* Resultado obtido: Todos os campos obrigatórios devem ser preenchidos
+* Status: Aprovado
 
-**Resultado esperado:**
+Evidência (Response Body - Postman)
 
-```http
-201 Created
+```json
+Todos os campos obrigatórios devem ser preenchidos
 ```
 
-**Resultado obtido:**
+* CT02 — Email já cadastrado
+* Resultado esperado: Este e-mail já está cadastrado
+* Resultado obtido: Este e-mail já está cadastrado
+* Status: Aprovado
 
-```http
-201 Created
+Evidência (Response Body - Postman)
+```json
+{
+    "mensagem": "Este e-mail já está cadastrado"
+}
 ```
 
-**Status:** ✅ Aprovado
+* CT03 — Cadastro válido
+* Resultado esperado: Cadastro realizado com sucesso
+* Resultado obtido: Cadastro realizado com sucesso
+* Status: Aprovado
 
----
-
-### CT02 — Campos obrigatórios não preenchidos
-
-**Resultado esperado:**
-
-```http
-400 Bad Request
+Evidência (Response Body - Postman)
+```json
+{
+    "mensagem": "Cadastro realizado com sucesso",
+    "usuario": {
+        "id": 15,
+        "nome": "Novo Usuário",
+        "email": "novoo.usuario@email.com"
+    }
+}
 ```
-
-**Resultado obtido:**
-
-```http
-400 Bad Request
-```
-
-**Status:** ✅ Aprovado
-
----
-
-### CT03 — Usuário já cadastrado
-
-**Resultado esperado:**
-
-```http
-409 Conflict
-```
-
-**Resultado obtido:**
-
-```http
-409 Conflict
-```
-
-**Status:** ✅ Aprovado
-
----
 
 # Resumo dos Resultados
 
@@ -758,3 +733,6 @@ POST /usuarios
 # Conclusão
 
 Os testes realizados no endpoint **POST /usuarios** demonstraram que o sistema valida corretamente os dados obrigatórios para cadastro, impede registros duplicados e permite o cadastro de novos usuários quando todas as informações são fornecidas corretamente. Os resultados obtidos estão de acordo com os requisitos funcionais definidos para o sistema TaNaHora.
+
+
+
