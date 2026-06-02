@@ -1,8 +1,3 @@
-# Documentação, Modelagem e Relatório de Execução de Testes da API (TaNaHora)
-
-Este documento reúne a **Documentação de Referência da API**, a **Modelagem de Testes por Particionamento de Equivalência**, a **Implementação no Postman** e o **Relatório de Execução de Testes** para todos os endpoints do projeto **TaNaHora**.
-
----
 
 ## 👥 1. Cadastro de Usuário (`POST /usuarios`)
 
