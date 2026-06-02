@@ -4,7 +4,7 @@ Registro de Status pela Tela de Notificações
 
 ## Interface
 
-![alt](.testes-matheus\imagem\notificacoepg.png)
+![alt](./testes-matheus/imagem/notificacoepg.png)
 
 ## Tabela de Decisão
 
