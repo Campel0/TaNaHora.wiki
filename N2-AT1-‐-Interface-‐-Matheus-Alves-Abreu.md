@@ -20,7 +20,7 @@ Registro de Status pela Tela de Notificações
 
 ### CT01 — Registrar medicamento como Tomado
 
-| Campo / Ação | Valor |
+| Campo / Condição | Valor |
 |---|---|
 | Usuário autenticado | Sim |
 | Página acessada | notificacoes.html |
@@ -33,7 +33,7 @@ Status registrado com sucesso.
 
 ### CT02 — Registrar medicamento como Pular
 
-| Campo / Ação | Valor |
+| Campo / Condição | Valor |
 |---|---|
 | Usuário autenticado | Sim |
 | Página acessada | notificacoes.html |
@@ -46,7 +46,7 @@ Status registrado com sucesso.
 
 ### CT03 — Acessar notificações sem medicamento cadastrado
 
-| Campo / Ação | Valor |
+| Campo / Condição | Valor |
 |---|---|
 | Usuário autenticado | Sim |
 | Página acessada | notificacoes.html |
@@ -59,7 +59,7 @@ Nenhum medicamento cadastrado.
 
 ### CT04 — Acessar notificações sem autenticação
 
-| Campo / Ação | Valor |
+| Campo / Condição | Valor |
 |---|---|
 | Usuário autenticado | Não |
 | Página acessada | notificacoes.html |
@@ -68,7 +68,7 @@ Nenhum medicamento cadastrado.
 
 **Resultado esperado:**
 
-Usuário redirecionado para a tela de login ou acesso bloqueado.
+Usuário redirecionado para login ou acesso bloqueado.
 
 # Implementação Teste Web 01
 
