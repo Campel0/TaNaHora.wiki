@@ -1,4 +1,4 @@
-# Modelagem de Teste Web - Login - Cadastro de medicamento
+# Modelagem de Teste Web - Cadastro de medicamento
 
 ## Interface
 
@@ -240,8 +240,87 @@ Report:  C:\Teste de software\testerobot\report.html
 # Conclusão:
 
 Apenas o primeiro teste apresentou divergência na mensagem esperada, os demais testes foram aprovados.
-# Modelagem de Teste Web 02 
+
+# Modelagem de Teste Web 02 - Login 
+
+## Interface
+
+<img width="470" height="533" alt="image" src="https://github.com/user-attachments/assets/32bd9bc9-370c-45bc-aec8-22b4a365c4c8" />
+
+## Tabela de Decisão
+
+| Condição / Regra | CT01 | CT02 | CT03 | CT04 |
+|------------------|------|------|------|------|
+| R1 – Email preenchido | S | N | S | S |
+| R2 – Senha preenchida | S | S | N | S |
+| R3 – Credenciais válidas | S | N | N | N |
+| **Resultado esperado** | **Login realizado** | **Credenciais inválidas** | **Credenciais inválidas** | **Credenciais inválidas** |
+
+## Casos de Teste Derivados da Tabela de Decisão
+
+### CT01 — Login com Credenciais Válidas
+
+| Campo | Valor |
+|---------|---------|
+| Email | usuario@email.com |
+| Senha | 123456 |
+
+**Resultado Esperado:**
+
+Login realizado com sucesso e redirecionamento para a página de medicamentos.
+
+---
+
+### CT02 — Email Não Informado
+
+| Campo | Valor |
+|---------|---------|
+| Email | *(vazio)* |
+| Senha | 123456 |
+
+**Resultado Esperado:**
+
+Sistema deve impedir a autenticação e apresentar mensagem de erro.
+
+---
+
+### CT03 — Senha Não Informada
+
+| Campo | Valor |
+|---------|---------|
+| Email | usuario@email.com |
+| Senha | *(vazio)* |
+
+**Resultado Esperado:**
+
+Sistema deve impedir a autenticação e apresentar mensagem de erro.
+
+---
+
+### CT04 — Credenciais Inválidas
+
+| Campo | Valor |
+|---------|---------|
+| Email | usuario@email.com |
+| Senha | senhaIncorreta |
+
+**Resultado Esperado:**
+
+Sistema deve exibir mensagem informando que as credenciais são inválidas.
 
 # Implementação Teste Web 02
 
 # Resultado Teste Web 02
+
+## Ambiente de Testes
+
+| Item | Valor |
+| :--- | :--- |
+| **Ferramenta** | Robot Framework |
+| **Biblioteca** | SeleniumLibrary |
+| **Navegador** | Google Chrome |
+| **Ambiente** | Localhost |
+| **URL** | http://localhost:3000/login|
+| **Data de execução** | 31/05/2026 |
+
+```bash
