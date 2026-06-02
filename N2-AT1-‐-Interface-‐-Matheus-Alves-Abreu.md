@@ -11,9 +11,9 @@ Registro de Status pela Tela de Notificações
 | Condição / Regra | CT01 | CT02 | CT03 | CT04 |
 |---|---|---|---|---|
 | R1 — Usuário autenticado | S | S | S | N |
-| R2 — Existe medicamento/notificação disponível | S | S | N | N |
-| R3 — Usuário seleciona a opção Tomado | S | N | N | N |
-| R4 — Usuário seleciona a opção Pular | N | S | N | N |
+| R2 — Existe medicamento/notificação disponível | S | S | N | - |
+| R3 — Usuário seleciona a opção Tomado | S | N | - | - |
+| R4 — Usuário seleciona a opção Pular | N | S | - | - |
 | Resultado esperado | Status registrado com sucesso | Status registrado com sucesso | Nenhum medicamento cadastrado | Usuário redirecionado para login ou acesso bloqueado |
 
 ## Casos de Teste Derivados da Tabela de Decisão
