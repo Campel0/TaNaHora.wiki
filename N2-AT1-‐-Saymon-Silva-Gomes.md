@@ -393,3 +393,6 @@ Evidência (Response Body - Postman)
 # Conclusão
 
 Os testes executados demonstraram que a API realiza corretamente a validação dos campos obrigatórios do cadastro de medicamentos. As entradas válidas resultaram em cadastro bem-sucedido, enquanto as entradas inválidas foram rejeitadas conforme esperado.
+
+
+# Teste 02
