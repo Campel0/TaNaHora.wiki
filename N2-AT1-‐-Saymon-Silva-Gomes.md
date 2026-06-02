@@ -388,6 +388,7 @@ Evidência (Response Body - Postman)
 | CT02 | Erro de validação | Erro de validação | Aprovado |
 | CT03 | Erro de validação | Erro de validação | Aprovado |
 | CT04 | Erro de validação | Erro de validação | Aprovado |
+| CT05 | Erro de validação | Erro de validação | Aprovado |
 
 ---
 
@@ -433,19 +434,10 @@ POST /usuarios
 
 #### Resultado Esperado
 
-```json
-{
+```text
   "mensagem": "Todos os campos são obrigatórios"
-}
 ```
 
-**Status HTTP esperado:**
-
-```http
-400 Bad Request
-```
-
----
 
 ### CT02 — E-mail já cadastrado
 
@@ -461,17 +453,10 @@ POST /usuarios
 
 #### Resultado Esperado
 
-```json
-{
+```text
   "mensagem": "Usuário já cadastrado"
-}
 ```
 
-**Status HTTP esperado:**
-
-```http
-409 Conflict
-```
 
 ---
 
@@ -489,30 +474,11 @@ POST /usuarios
 
 #### Resultado Esperado
 
-```json
-{
+```text
   "mensagem": "Usuário cadastrado com sucesso"
-}
-```
-
-**Status HTTP esperado:**
-
-```http
-201 Created
 ```
 
 ---
-# Documentação da API
-
-
-# Implementação do Teste no Postman
-
-# Relatório de Execução de Testes — API de Cadastro de Usuário
-
-
-
-
-
 # Documentação da API — Cadastro de Usuário
 
 ## Endpoint
@@ -599,6 +565,7 @@ POST http://localhost:3000/usuarios
 
 ---
 
+
 # Implementação do Teste no Postman
 
 ## Configuração da Requisição
@@ -625,7 +592,7 @@ http://localhost:3000/usuarios
 
 ## Caso de Teste 01 — Cadastro com sucesso
 
-### Body
+### Body Request
 
 ```json
 {
@@ -635,7 +602,7 @@ http://localhost:3000/usuarios
 }
 ```
 
-### Aba Tests
+### Testes (Postman - Tests)
 
 ```javascript
 pm.test("Status deve ser 201", function () {
@@ -652,7 +619,7 @@ pm.test("Mensagem de sucesso", function () {
 
 ## Caso de Teste 02 — Campos obrigatórios não preenchidos
 
-### Body
+### Body Request
 
 ```json
 {
@@ -662,7 +629,7 @@ pm.test("Mensagem de sucesso", function () {
 }
 ```
 
-### Aba Tests
+### Testes (Postman - Tests)
 
 ```javascript
 pm.test("Status deve ser 400", function () {
@@ -674,7 +641,7 @@ pm.test("Status deve ser 400", function () {
 
 ## Caso de Teste 03 — Usuário já cadastrado
 
-### Body
+### Body Request
 
 ```json
 {
@@ -684,7 +651,7 @@ pm.test("Status deve ser 400", function () {
 }
 ```
 
-### Aba Tests
+### Testes (Postman - Tests)
 
 ```javascript
 pm.test("Status deve ser 409", function () {
@@ -693,6 +660,17 @@ pm.test("Status deve ser 409", function () {
 ```
 
 ---
+
+# Relatório de Execução de Testes — API de Cadastro de Usuário
+
+
+
+
+
+
+
+# Implementação do Teste no Postman
+
 
 # Relatório de Execução dos Testes
 
