@@ -484,7 +484,7 @@ GET /historico
 
 ## Casos de teste
 
-### CT01 — Partição P1: Consulta válida com histórico existente
+### CT06 — Partição P1: Consulta válida com histórico existente
 
 ```http
 GET /historico
@@ -495,7 +495,7 @@ Authorization: Bearer token_valido
 
 Lista de registros de histórico retornada com sucesso.
 
-### CT02 — Partição P2: Consulta válida sem histórico existente
+### CT07 — Partição P2: Consulta válida sem histórico existente
 
 ```http
 GET /historico
@@ -506,7 +506,7 @@ Authorization: Bearer token_valido_de_usuario_sem_historico
 
 Nenhum registro de administração encontrado.
 
-### CT03 — Partição P3: Token não fornecido
+### CT08 — Partição P3: Token não fornecido
 
 ```http
 GET /historico
@@ -516,7 +516,7 @@ GET /historico
 
 Acesso negado. Token não fornecido.
 
-### CT04 — Partição P4: Token inválido ou expirado
+### CT09 — Partição P4: Token inválido ou expirado
 
 ```http
 GET /historico
@@ -645,7 +645,7 @@ Bearer token_jwt
 
 Por se tratar de uma requisição GET, não é necessário enviar Body na requisição.
 
-## Caso de Teste 01 — Consulta com histórico existente
+## Caso de Teste 06 — Consulta com histórico existente
 
 ### Body (Request)
 
@@ -679,7 +679,7 @@ pm.test("Registro deve conter campos do histórico", function () {
 });
 ```
 
-## Caso de Teste 02 — Consulta sem histórico existente
+## Caso de Teste 07 — Consulta sem histórico existente
 
 ### Body (Request)
 
@@ -702,7 +702,7 @@ pm.test("Mensagem de histórico não encontrado", function () {
 });
 ```
 
-## Caso de Teste 03 — Token não fornecido
+## Caso de Teste 08 — Token não fornecido
 
 ### Body (Request)
 
@@ -725,7 +725,7 @@ pm.test("Mensagem de token não fornecido", function () {
 });
 ```
 
-## Caso de Teste 04 — Token inválido
+## Caso de Teste 09 — Token inválido
 
 ### Body (Request)
 
@@ -755,3 +755,124 @@ pm.test("Mensagem de token inválido ou expirado", function () {
 ```
 
 # Relatório de Execução de Testes — API02 de Consulta de Histórico
+
+## Endpoint testado
+
+GET /historico
+
+## Ambiente de testes
+
+Ferramenta: Postman  
+Ambiente: Local (localhost)  
+Base URL: http://localhost:3000  
+Autenticação: Bearer Token  
+Data de execução: 02/06/2026  
+
+## Casos de Teste e Evidências
+
+### CT06 — Consulta com histórico existente
+
+Resultado esperado: 200 — Lista de registros de histórico retornada com sucesso  
+Resultado obtido: 200 — Lista de registros de histórico retornada com sucesso  
+Status: Aprovado  
+
+Evidência (Response Body - Postman)
+
+```json
+[
+    {
+        "id": 2,
+        "usuario_id": 6,
+        "medicamento_id": 16,
+        "medicamento": "teste",
+        "data": "01/06/2026",
+        "hora": "14:09:23",
+        "status": "Tomado"
+    },
+    {
+        "id": 3,
+        "usuario_id": 6,
+        "medicamento_id": 17,
+        "medicamento": "teste 2",
+        "data": "01/06/2026",
+        "hora": "14:12:23",
+        "status": "Pular"
+    },
+    {
+        "id": 4,
+        "usuario_id": 6,
+        "medicamento_id": 16,
+        "medicamento": "teste",
+        "data": "01/06/2026",
+        "hora": "15:04:11",
+        "status": "Tomado"
+    },
+    {
+        "id": 5,
+        "usuario_id": 6,
+        "medicamento_id": 16,
+        "medicamento": "teste",
+        "data": "01/06/2026",
+        "hora": "15:14:40",
+        "status": "Tomado"
+    },
+    {
+        "id": 6,
+        "usuario_id": 6,
+        "medicamento_id": 16,
+        "medicamento": "teste",
+        "data": "02/06/2026",
+        "hora": "15:09:33",
+        "status": "Tomado"
+    },
+    {
+        "id": 7,
+        "usuario_id": 6,
+        "medicamento_id": 16,
+        "medicamento": "teste",
+        "data": "02/06/2026",
+        "hora": "15:19:49",
+        "status": "Pular"
+    }
+]
+```
+### CT07 — Consulta sem histórico existente
+
+Resultado esperado: 404 — Nenhum registro de administração encontrado  
+Resultado obtido: 404 — Nenhum registro de administração encontrado  
+Status: Aprovado  
+
+Evidência (Response Body - Postman)
+
+```json
+{
+  "mensagem": "Nenhum registro de administração encontrado"
+}
+```
+
+### CT08 — Token não fornecido
+
+Resultado esperado: 401 — Acesso negado. Token não fornecido.  
+Resultado obtido: 401 — Acesso negado. Token não fornecido.  
+Status: Aprovado  
+
+Evidência (Response Body - Postman)
+
+```json
+{
+  "mensagem": "Acesso negado. Token não fornecido."
+}
+```
+### CT09 — Token inválido
+
+Resultado esperado: 401 — Token inválido ou expirado.  
+Resultado obtido: 401 — Token inválido ou expirado.  
+Status: Aprovado  
+
+Evidência (Response Body - Postman)
+
+```json
+{
+  "mensagem": "Token inválido ou expirado."
+}
+```
