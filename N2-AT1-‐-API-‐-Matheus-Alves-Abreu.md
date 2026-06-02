@@ -365,15 +365,3 @@ pm.test("Mensagem de medicamento não encontrado ou não autorizado", function (
 # Implementação no Postman (TESTE API02)
 
 # Relatório de Execução de Testes — API02 de Consulta de Histórico
-
-# Modelagem de Teste Web 01 — Registro de Status pela Tela de Notificações (Matheus Alves Abreu)
-
-# Implementação Teste Web 01 — Registro de Status pela Tela de Notificações
-
-# Resultado Teste Web 01 — Registro de Status pela Tela de Notificações
-
-# Modelagem de Teste Web 02 — Consulta de Histórico pela Interface (Matheus Alves Abreu)
-
-# Implementação Teste Web 02 — Consulta de Histórico pela Interface
-
-# Resultado Teste Web 02 — Consulta de Histórico pela Interface
