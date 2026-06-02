@@ -10,7 +10,7 @@ A técnica mapeia combinações de condições (entradas da tela) a ações ou r
 
 ### Interface
 
-![Mockup da Interface de Cadastro](C:/Users/Welli/.gemini/antigravity-ide/brain/7b3008f2-72ca-4164-b82a-40305530ca4d/media__1780361203192.png)
+<img width="596" height="660" alt="Interface de Cadastro" src="https://github.com/user-attachments/assets/2f846692-fa87-44ea-9bb4-4e0b232e6933" />
 
 ### Tabela de Decisão
 
