@@ -381,12 +381,6 @@ Resultado esperado: 200 — Status registrado com sucesso
 Resultado obtido: 200 — Status registrado com sucesso  
 Status: Aprovado  
 
-Evidência da execução no Postman:
-
-![Evidência CT01 - Status válido Tomado](
-<img width="1438" height="907" alt="image" src="https://github.com/user-attachments/assets/dca1519c-48fa-4b06-8b5e-7de322f0b496" />
-)
-
 Evidência (Response Body - Postman)
 
 ```json
@@ -402,13 +396,362 @@ Evidência (Response Body - Postman)
     "status": "Tomado"
   }
 }
+```
+
+### CT02 — Status válido — Pular
+
+Resultado esperado: 200 — Status registrado com sucesso  
+Resultado obtido: 200 — Status registrado com sucesso  
+Status: Aprovado  
+
+Evidência (Response Body - Postman)
+
+```json
+{
+    "mensagem": "Status registrado com sucesso",
+    "registro": {
+        "id": 7,
+        "usuario_id": 6,
+        "medicamento_id": 16,
+        "medicamento": "teste",
+        "data": "02/06/2026",
+        "hora": "15:19:49",
+        "status": "Pular"
+    }
+}
+```
+
+### CT03 — Status inválido
+
+Resultado esperado: 400 — Status deve ser Tomado ou Pular  
+Resultado obtido: 400 — Status deve ser Tomado ou Pular  
+Status: Aprovado  
+
+Evidência (Response Body - Postman)
+
+```json
+{
+  "mensagem": "Status deve ser Tomado ou Pular"
+}
+```
+
+### CT04 — Campo obrigatório ausente
+
+Resultado esperado: 400 — medicamentoId e status são obrigatórios  
+Resultado obtido: 400 — medicamentoId e status são obrigatórios  
+Status: Aprovado  
+
+Evidência (Response Body - Postman)
+
+```json
+{
+  "mensagem": "medicamentoId e status são obrigatórios"
+}
+```
+
+### CT05 — Medicamento inexistente
+
+Resultado esperado: 404 — Medicamento não encontrado ou acesso não autorizado  
+Resultado obtido: 404 — Medicamento não encontrado ou acesso não autorizado  
+Status: Aprovado  
+
+Evidência (Response Body - Postman)
+
+```json
+{
+  "mensagem": "Medicamento não encontrado ou acesso não autorizado"
+}
+```
 
 # TESTE DE API02 - Consulta de Histórico (Matheus Alves Abreu)
 
 # Modelagem do teste API02 — Consulta de Histórico
 
+## Modelagem de Teste de API — Particionamento de Equivalência
+
+## Endpoint
+
+GET /historico
+
+## Partições de Equivalência — Consulta de Histórico
+
+| Índice | Partição | Descrição | Resultado Esperado |
+|---|---|---|---|
+| P1 | Consulta válida com histórico existente | Requisição com token Bearer válido de um usuário que possui registros no histórico | Lista de registros de histórico retornada com sucesso |
+| P2 | Consulta válida sem histórico existente | Requisição com token Bearer válido de um usuário que não possui registros no histórico | Nenhum registro de administração encontrado |
+| P3 | Token não fornecido | Requisição enviada sem o cabeçalho Authorization | Acesso negado. Token não fornecido. |
+| P4 | Token inválido ou expirado | Requisição enviada com Authorization no formato Bearer, porém com token inválido ou expirado | Token inválido ou expirado. |
+
+## Casos de teste
+
+### CT01 — Partição P1: Consulta válida com histórico existente
+
+```http
+GET /historico
+Authorization: Bearer token_valido
+```
+
+**Resultado esperado**
+
+Lista de registros de histórico retornada com sucesso.
+
+### CT02 — Partição P2: Consulta válida sem histórico existente
+
+```http
+GET /historico
+Authorization: Bearer token_valido_de_usuario_sem_historico
+```
+
+**Resultado esperado**
+
+Nenhum registro de administração encontrado.
+
+### CT03 — Partição P3: Token não fornecido
+
+```http
+GET /historico
+```
+
+**Resultado esperado**
+
+Acesso negado. Token não fornecido.
+
+### CT04 — Partição P4: Token inválido ou expirado
+
+```http
+GET /historico
+Authorization: Bearer token_invalido
+```
+
+**Resultado esperado**
+
+Token inválido ou expirado.
+
 # Documentação do teste API02 — Consulta de Histórico
+## Endpoint
+
+GET /historico
+
+## Descrição
+
+Responsável por consultar os registros de administração de medicamentos do usuário autenticado.
+
+Esta rota retorna o histórico vinculado ao usuário logado, incluindo informações como medicamento, data, hora e status da administração. A rota é protegida por autenticação, portanto é necessário enviar um token Bearer válido no cabeçalho Authorization.
+
+## Requisição
+
+### Headers
+
+| Chave | Valor |
+|---|---|
+| Content-Type | application/json |
+| Authorization | Bearer token_jwt |
+
+### Body
+
+Não aplicável.
+
+Por se tratar de uma requisição GET, os dados são enviados apenas pelo cabeçalho da requisição, utilizando o token de autenticação do usuário.
+
+## Exemplo de requisição
+
+```http
+GET /historico
+Authorization: Bearer token_jwt
+```
+
+## Respostas previstas
+
+### 200 — Histórico retornado com sucesso
+
+```json
+[
+  {
+    "id": 1,
+    "usuario_id": 1,
+    "medicamento_id": 1,
+    "medicamento": "Nome do medicamento",
+    "data": "data registrada pelo sistema",
+    "hora": "hora registrada pelo sistema",
+    "status": "Tomado"
+  }
+]
+```
+
+### 404 — Nenhum registro de administração encontrado
+
+```json
+{
+  "mensagem": "Nenhum registro de administração encontrado"
+}
+```
+
+### 401 — Token não fornecido
+
+```json
+{
+  "mensagem": "Acesso negado. Token não fornecido."
+}
+```
+
+### 401 — Formato de token inválido
+
+```json
+{
+  "mensagem": "Formato de token inválido."
+}
+```
+
+### 401 — Token inválido ou expirado
+
+```json
+{
+  "mensagem": "Token inválido ou expirado."
+}
+```
+
+### 500 — Erro ao listar histórico
+
+```json
+{
+  "mensagem": "Erro ao listar histórico"
+}
+```
 
 # Implementação no Postman (TESTE API02)
+
+## GET http://localhost:3000/historico
+
+## Configuração padrão da requisição
+
+### Headers
+
+| Key | Value |
+|---|---|
+| Content-Type | application/json |
+| Authorization | Bearer token_jwt |
+
+## Autenticação
+
+Aplicável. Esta rota exige autenticação por Bearer Token.
+
+Para obter o token, deve ser realizada uma requisição prévia para:
+
+POST http://localhost:3000/login
+
+Após o login, o token retornado deve ser copiado e informado no header Authorization da requisição, no formato:
+
+Bearer token_jwt
+
+Por se tratar de uma requisição GET, não é necessário enviar Body na requisição.
+
+## Caso de Teste 01 — Consulta com histórico existente
+
+### Body (Request)
+
+Não aplicável.
+
+### Configuração específica
+
+Utilizar um token Bearer válido de um usuário que possui registros no histórico.
+
+### Testes (Postman - Tests)
+
+```javascript
+pm.test("Status code deve ser 200", function () {
+    pm.response.to.have.status(200);
+});
+
+pm.test("Resposta deve ser uma lista de registros", function () {
+    var json = pm.response.json();
+    pm.expect(json).to.be.an("array");
+});
+
+pm.test("Registro deve conter campos do histórico", function () {
+    var json = pm.response.json();
+    pm.expect(json[0]).to.have.property("id");
+    pm.expect(json[0]).to.have.property("usuario_id");
+    pm.expect(json[0]).to.have.property("medicamento_id");
+    pm.expect(json[0]).to.have.property("medicamento");
+    pm.expect(json[0]).to.have.property("data");
+    pm.expect(json[0]).to.have.property("hora");
+    pm.expect(json[0]).to.have.property("status");
+});
+```
+
+## Caso de Teste 02 — Consulta sem histórico existente
+
+### Body (Request)
+
+Não aplicável.
+
+### Configuração específica
+
+Utilizar um token Bearer válido de um usuário que não possui registros no histórico.
+
+### Testes (Postman - Tests)
+
+```javascript
+pm.test("Status code deve ser 404", function () {
+    pm.response.to.have.status(404);
+});
+
+pm.test("Mensagem de histórico não encontrado", function () {
+    var json = pm.response.json();
+    pm.expect(json.mensagem).to.eql("Nenhum registro de administração encontrado");
+});
+```
+
+## Caso de Teste 03 — Token não fornecido
+
+### Body (Request)
+
+Não aplicável.
+
+### Configuração específica
+
+Remover o header Authorization da requisição.
+
+### Testes (Postman - Tests)
+
+```javascript
+pm.test("Status code deve ser 401", function () {
+    pm.response.to.have.status(401);
+});
+
+pm.test("Mensagem de token não fornecido", function () {
+    var json = pm.response.json();
+    pm.expect(json.mensagem).to.eql("Acesso negado. Token não fornecido.");
+});
+```
+
+## Caso de Teste 04 — Token inválido
+
+### Body (Request)
+
+Não aplicável.
+
+### Configuração específica
+
+Utilizar o header Authorization com um token inválido, mantendo o formato Bearer.
+
+Exemplo:
+
+```text
+Authorization: Bearer token_invalido
+```
+
+### Testes (Postman - Tests)
+
+```javascript
+pm.test("Status code deve ser 401", function () {
+    pm.response.to.have.status(401);
+});
+
+pm.test("Mensagem de token inválido ou expirado", function () {
+    var json = pm.response.json();
+    pm.expect(json.mensagem).to.eql("Token inválido ou expirado.");
+});
+```
 
 # Relatório de Execução de Testes — API02 de Consulta de Histórico
