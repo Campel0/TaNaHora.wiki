@@ -80,6 +80,57 @@ O arquivo `.robot` com a suíte de testes está disponível no repositório do p
 [notificacoes.robot](https://github.com/Campel0/TaNaHora/blob/main/testes-matheus/robotselenium/notificacoes.robot)
 # Resultado Teste Web 01
 
+# Resultado Teste Web 01 — Registro de Status pela Tela de Notificações
+
+## Resultados da Execução
+
+## Ambiente de Testes
+
+| Item | Valor |
+|---|---|
+| Ferramenta | Robot Framework |
+| Biblioteca | SeleniumLibrary |
+| Navegador | Google Chrome |
+| Ambiente | Localhost |
+| URL | http://127.0.0.1:8080/notificacoes.html |
+| Data de execução | 23/06/2026 |
+
+## Evidências dos Casos de Teste
+
+| Caso de Teste | Resultado Esperado | Resultado Obtido | Status |
+|---|---|---|---|
+| CT01 — Registrar medicamento como Tomado | Status registrado com sucesso | Status registrado com sucesso | Aprovado |
+| CT02 — Registrar medicamento como Pular | Status registrado com sucesso | Status registrado com sucesso | Aprovado |
+| CT03 — Acessar notificações sem medicamento cadastrado | Nenhum medicamento cadastrado | Nenhum medicamento cadastrado | Aprovado |
+| CT04 — Acessar notificações sem autenticação | Usuário redirecionado para login ou acesso bloqueado | Usuário redirecionado para login | Aprovado |
+
+## Arquivos de Evidência da Execução
+
+Os arquivos abaixo foram gerados automaticamente pelo Robot Framework após a execução da suíte de testes:
+
+| Arquivo | Descrição | Link |
+|---|---|---|
+| report.html | Resumo executivo da execução dos testes | [Abrir report.html](https://github.com/Campel0/TaNaHora/blob/main/testes-matheus/robotselenium/report.html) |
+| log.html | Log detalhado da execução dos testes | [Abrir log.html](https://github.com/Campel0/TaNaHora/blob/main/testes-matheus/robotselenium/log.html) |
+| output.xml | Resultado bruto da execução dos testes | [Abrir output.xml](https://github.com/Campel0/TaNaHora/blob/main/testes-matheus/robotselenium/output.xml) |
+| notificacoes.robot | Arquivo de implementação da suíte de teste | [Abrir notificacoes.robot](https://github.com/Campel0/TaNaHora/blob/main/testes-matheus/robotselenium/notificacoes.robot) |
+
+## Comando de execução utilizado
+
+```bash
+robot notificacoes.robot
+```
+
+## Resumo dos Resultados
+
+| Total de testes | Aprovados | Reprovados |
+|---|---|---|
+| 4 | 4 | 0 |
+
+## Conclusão
+
+Os testes automatizados executados utilizando Robot Framework e SeleniumLibrary apresentaram conformidade com o comportamento esperado da tela de notificações. Os cenários de registro de status como “Tomado” e “Pular” foram aprovados, assim como os cenários de ausência de medicamento cadastrado e acesso sem autenticação.
+
 # Modelagem de Teste Web 02 — (Matheus Alves Abreu)
 
 # Implementação Teste Web 02
