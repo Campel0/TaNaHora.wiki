@@ -132,6 +132,61 @@ robot notificacoes.robot
 Os testes automatizados executados utilizando Robot Framework e SeleniumLibrary apresentaram conformidade com o comportamento esperado da tela de notificações. Os cenários de registro de status como “Tomado” e “Pular” foram aprovados, assim como os cenários de ausência de medicamento cadastrado e acesso sem autenticação.
 
 # Modelagem de Teste Web 02 — (Matheus Alves Abreu)
+Consulta de Histórico pela Interface
+## Modelagem de Teste Web — Particionamento de Equivalência
+
+## Interface
+
+historico.html
+
+## Partições de Equivalência
+
+| Índice | Partição | Descrição | Resultado Esperado |
+|---|---|---|---|
+| P1 | Usuário autenticado com histórico existente | O usuário está logado e possui registros de administração de medicamentos no histórico | Os registros do histórico são exibidos na interface |
+| P2 | Usuário autenticado sem histórico existente | O usuário está logado, mas não possui registros de administração de medicamentos no histórico | A interface informa que nenhum registro foi encontrado |
+| P3 | Usuário não autenticado | O usuário tenta acessar diretamente a tela de histórico sem estar logado | Usuário redirecionado para login ou acesso bloqueado |
+
+## Casos de Teste Derivados do Particionamento de Equivalência
+
+### CT01 — Consultar histórico com registros existentes
+
+| Campo / Condição | Valor |
+|---|---|
+| Usuário autenticado | Sim |
+| Página acessada | historico.html |
+| Histórico existente | Sim |
+| Ação executada | Aguardar carregamento da tela de histórico |
+
+**Resultado esperado:**
+
+Os registros do histórico são exibidos na interface.
+
+### CT02 — Consultar histórico sem registros existentes
+
+| Campo / Condição | Valor |
+|---|---|
+| Usuário autenticado | Sim |
+| Página acessada | historico.html |
+| Histórico existente | Não |
+| Ação executada | Aguardar carregamento da tela de histórico |
+
+**Resultado esperado:**
+
+A interface informa que nenhum registro foi encontrado.
+
+### CT03 — Acessar histórico sem autenticação
+
+| Campo / Condição | Valor |
+|---|---|
+| Usuário autenticado | Não |
+| Página acessada | historico.html |
+| Histórico existente | Não aplicável |
+| Ação executada | Acessar diretamente a tela de histórico |
+
+**Resultado esperado:**
+
+Usuário redirecionado para login ou acesso bloqueado.
 
 # Implementação Teste Web 02
 
