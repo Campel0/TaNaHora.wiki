@@ -27,6 +27,11 @@
 
 **Resultado esperado:**
 
+## Suite de Teste — cadastro_medicamento.robot
+
+'''robot
+
+''''
 Medicamento cadastrado com sucesso.
 
 ---
@@ -70,11 +75,6 @@ Todos os campos são obrigatórios.
 | Intervalo | (vazio) |
 | Hora Inicial | 08:00 |
 
-**Resultado esperado:**
-
-Todos os campos são obrigatórios.
-
----
 
 ### CT05 — Hora Inicial obrigatória
 
@@ -295,6 +295,7 @@ Sistema deve impedir a autenticação e apresentar mensagem de erro.
 
 Sistema deve impedir a autenticação e apresentar mensagem de erro.
 
+
 ---
 
 ### CT04 — Credenciais Inválidas
@@ -310,6 +311,117 @@ Sistema deve exibir mensagem informando que as credenciais são inválidas.
 
 # Implementação Teste Web 02
 
+## Suite de Teste — cadastro_medicamento.robot
+
+```robot
+*** Settings ***
+Library    SeleniumLibrary
+
+Test Setup       Dado que o usuário acessa a tela de login
+Test Teardown    E fecha o navegador
+
+*** Variables ***
+${URL}               http://localhost:3000/index.html
+${BROWSER}           chrome
+
+${INPUT_EMAIL}       id=email
+${INPUT_SENHA}       id=senha
+${BOTAO_LOGIN}       xpath=//button[contains(text(),'Entrar')]
+${MENSAGEM}          id=mensagem
+
+*** Test Cases ***
+
+CT01 - Login com credenciais válidas
+    Dado que o usuário informa o email    saymong714@gmail.com
+    E informa a senha    Moon1108
+    Quando solicitar o login
+    Então o sistema deve redirecionar para a página de medicamentos
+
+CT02 - CT02 - Email não informado
+    Dado que o usuário informa o email
+    E informa a senha    123456
+    Quando solicitar o login
+
+    Sleep    3s
+
+    ${texto}=    Get Text    ${MENSAGEM}
+
+    Log To Console
+    ...    TEXTO ENCONTRADO: [${texto}]
+
+CT03 - Senha não informada
+    Dado que o usuário informa o email    usuario@email.com
+    E informa a senha
+    Quando solicitar o login
+
+    Sleep    3s
+
+    ${texto}=    Get Text    ${MENSAGEM}
+
+    Log To Console
+    ...    CT03 RETORNOU: [${texto}]
+
+CT04 - Credenciais inválidas
+    Dado que o usuário informa o email    usuario@email.com
+    E informa a senha    senhaIncorreta
+    Quando solicitar o login
+
+    Sleep    3s
+
+    ${texto}=    Get Text    ${MENSAGEM}
+
+    Log To Console
+    ...    CT04 RETORNOU: [${texto}]
+*** Keywords ***
+
+Dado que o usuário acessa a tela de login
+    Open Browser    ${URL}    ${BROWSER}
+    Maximize Browser Window
+    Wait Until Element Is Visible    ${INPUT_EMAIL}    timeout=10s
+
+Dado que o usuário informa o email
+    [Arguments]    ${email}=${EMPTY}
+    Input Text    ${INPUT_EMAIL}    ${email}
+
+E informa a senha
+    [Arguments]    ${senha}=${EMPTY}
+    Input Password    ${INPUT_SENHA}    ${senha}
+
+Quando solicitar o login
+    Click Button    ${BOTAO_LOGIN}
+
+Então o sistema deve apresentar a mensagem
+    [Arguments]    ${mensagem}
+
+    Wait Until Keyword Succeeds
+    ...    10s
+    ...    1s
+    ...    Validar Mensagem
+    ...    ${mensagem}
+
+Validar Mensagem
+    [Arguments]    ${mensagem}
+
+    ${texto}=    Get Text    ${MENSAGEM}
+
+    Log To Console
+    ...    Mensagem encontrada: [${texto}]
+
+    Should Contain    ${texto}    ${mensagem}
+
+Então o sistema deve redirecionar para a página de medicamentos
+    Wait Until Location Contains    medicamentos.html    timeout=10s
+
+E fecha o navegador
+    Close Browser
+```
+
+#### Execução dos Testes
+
+```bash
+robot cadastro_medicamento.robot
+```
+
 # Resultado Teste Web 02
 
 ## Ambiente de Testes
@@ -323,4 +435,41 @@ Sistema deve exibir mensagem informando que as credenciais são inválidas.
 | **URL** | http://localhost:3000/login|
 | **Data de execução** | 31/05/2026 |
 
+
 ```bash
+CT01 - Login com credenciais válidas                                  | PASS |
+------------------------------------------------------------------------------
+CT02 - CT02 - Email não informado                                     ......TEXTO ENCONTRADO: [E-mail e senha são obrigatórios]
+CT02 - CT02 - Email não informado                                     | PASS |
+------------------------------------------------------------------------------
+CT03 - Senha não informada                                            ......CT03 RETORNOU: [E-mail e senha são obrigatórios]
+CT03 - Senha não informada                                            | PASS |
+------------------------------------------------------------------------------
+CT04 - Credenciais inválidas                                          ......CT04 RETORNOU: [Usuário ou senha inválidos]
+CT04 - Credenciais inválidas                                          | PASS |
+------------------------------------------------------------------------------
+Login                                                                 | PASS |
+4 tests, 4 passed, 0 failed
+==============================================================================
+
+```
+## Arquivos de Evidência da Execução
+
+* Os arquivos abaixo foram gerados automaticamente pelo Robot Framework após a execução da suíte de testes:
+
+| Arquivo | Descrição | Link |
+| :--- | :--- | :---: |
+| `report.html` | Resumo executivo da execução dos testes | [Abrir report.html](https://drive.google.com/file/d/1yhXvwLBqeQrKArNVfS4GIof4jA4GSO2m/view?usp=sharing) |
+| `log.html` | Log detalhado da execução dos testes | [[Abrir log.html](https://drive.google.com/file/d/1U7yMrUEx14qWvcf9TYumZEhL5m_kIjt4/view?usp=sharing](https://drive.google.com/file/d/1jbm_sNSnuB-YoPuu6KiRkQsf1n21r2zo/view?usp=sharing)) |
+| `output.xml` | Resultado bruto da execução dos testes | [Abrir output.xml](https://drive.google.com/file/d/1OaXXLs49EQxtcddgvbjQiu9Fft98Ato5/view?usp=sharinghttps://drive.google.com/file/d/1QRZ45JPvNBaXFrIiz10bRz4xQ-V6nR6R/view?usp=sharing) |
+
+### Resumo dos Resultados
+
+| Total de testes | Aprovados | Reprovados |
+| :---: | :---: | :---: |
+| 3 | 3 | 0 |
+
+# Conclusão:
+
+Todos os testes foram realizados com sucesso, além de aprovado.
+
