@@ -190,4 +190,66 @@ Usuário redirecionado para login ou acesso bloqueado.
 
 # Implementação Teste Web 02
 
+## Arquivo de implementação
+
+A implementação do Teste Web 02 foi realizada utilizando Robot Framework com SeleniumLibrary.
+
+O arquivo `.robot` com a suíte de testes está disponível no repositório do projeto:
+
+[historico.robot](https://github.com/Campel0/TaNaHora/blob/main/testes-matheus/robotselenium2/historico.robot)
+
 # Resultado Teste Web 02
+
+## Resultados da Execução
+
+## Ambiente de Testes
+
+| Item | Valor |
+|---|---|
+| Ferramenta | Robot Framework |
+| Biblioteca | SeleniumLibrary |
+| Navegador | Google Chrome |
+| Ambiente | Localhost |
+| URL | http://127.0.0.1:8080/historico.html |
+| Data de execução | 03/06/2026 |
+
+## Evidências dos Casos de Teste
+
+| Caso de Teste | Resultado Esperado | Resultado Obtido | Status |
+|---|---|---|---|
+| CT01 — Consultar histórico com registros existentes | O sistema deve exibir pelo menos um item no histórico | O sistema exibiu pelo menos um item no histórico | Aprovado |
+| CT02 — Consultar histórico sem registros existentes | O sistema não deve exibir itens de histórico | O sistema exibiu um elemento com o seletor `xpath=//ul[@id='lista']/li` | Reprovado |
+| CT03 — Acessar histórico sem autenticação | Usuário redirecionado para login ou acesso bloqueado | Usuário redirecionado para login | Aprovado |
+
+## Arquivos de Evidência da Execução
+
+Os arquivos abaixo foram gerados automaticamente pelo Robot Framework após a execução da suíte de testes:
+
+| Arquivo | Descrição | Link |
+|---|---|---|
+| report.html | Resumo executivo da execução dos testes | [Abrir report.html](https://github.com/Campel0/TaNaHora/blob/main/testes-matheus/robotselenium2/report.html) |
+| log.html | Log detalhado da execução dos testes | [Abrir log.html](https://github.com/Campel0/TaNaHora/blob/main/testes-matheus/robotselenium2/log.html) |
+| output.xml | Resultado bruto da execução dos testes | [Abrir output.xml](https://github.com/Campel0/TaNaHora/blob/main/testes-matheus/robotselenium2/output.xml) |
+| historico.robot | Arquivo de implementação da suíte de teste | [Abrir historico.robot](https://github.com/Campel0/TaNaHora/blob/main/testes-matheus/robotselenium2/historico.robot) |
+
+## Comando de execução utilizado
+
+```bash
+robot historico.robot
+```
+
+## Resumo dos Resultados
+
+| Total de testes | Aprovados | Reprovados |
+|---|---|---|
+| 3 | 2 | 1 |
+
+## Conclusão
+
+Os testes automatizados executados utilizando Robot Framework e SeleniumLibrary validaram parcialmente o comportamento esperado da tela de histórico.
+
+O CT01 foi aprovado, pois a interface exibiu pelo menos um item no histórico para um usuário com registros existentes. O CT03 também foi aprovado, pois o sistema bloqueou o acesso sem autenticação, redirecionando o usuário para a tela de login.
+
+O CT02 foi reprovado porque a interface utiliza o mesmo seletor `xpath=//ul[@id='lista']/li` tanto para exibir registros reais do histórico quanto para exibir a mensagem de ausência de registros. Dessa forma, mesmo quando o usuário não possui histórico, ainda existe um elemento `<li>` na lista, fazendo com que o teste automatizado identifique a presença de um item.
+
+A reprovação indica uma limitação na estrutura da interface, pois a mensagem de “nenhum registro encontrado” não possui um identificador específico diferente dos itens reais de histórico. Para melhorar a testabilidade da tela, seria recomendável utilizar identificadores distintos para registros de histórico e mensagens informativas.
