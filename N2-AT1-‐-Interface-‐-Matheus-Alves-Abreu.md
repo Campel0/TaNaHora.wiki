@@ -71,7 +71,13 @@ Nenhum medicamento cadastrado.
 Usuário redirecionado para login ou acesso bloqueado.
 
 # Implementação Teste Web 01
+## Arquivo de implementação
 
+A implementação do Teste Web 01 foi realizada utilizando Robot Framework com SeleniumLibrary.
+
+O arquivo `.robot` com a suíte de testes está disponível no repositório do projeto:
+
+[notificacoes.robot](https://github.com/Campel0/TaNaHora/blob/main/testes-matheus/robotselenium/notificacoes.robot)
 # Resultado Teste Web 01
 
 # Modelagem de Teste Web 02 — (Matheus Alves Abreu)
