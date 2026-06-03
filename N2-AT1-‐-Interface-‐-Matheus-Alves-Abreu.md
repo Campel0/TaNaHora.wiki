@@ -4,7 +4,7 @@ Registro de Status pela Tela de Notificações
 
 ## Interface
 
-![alt](./testes-matheus/imagem/notificacoepg.png)
+![Tela de notificações](https://github.com/Campel0/TaNaHora/blob/main/testes-matheus/imagem/notificacoepg.png)
 
 ## Tabela de Decisão
 
@@ -137,7 +137,7 @@ Consulta de Histórico pela Interface
 
 ## Interface
 
-historico.html
+![Tela de histórico](https://github.com/Campel0/TaNaHora/blob/main/testes-matheus/robotselenium2/selenium-screenshot-1.png)
 
 ## Partições de Equivalência
 
