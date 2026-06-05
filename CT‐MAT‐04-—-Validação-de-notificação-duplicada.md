@@ -1,9 +1,9 @@
-# CT-MAT-04 — Verificação de aviso duplicado ou persistente
+# CT-MAT-04 — Verificação de aviso único na tela de notificações
 
 ## Identificação
 
 **ID do caso de teste:** CT-MAT-04  
-**Título:** Validação de aviso duplicado ou persistente na tela de notificações  
+**Título:** Validação da exibição única do aviso de medicamento  
 **Tipo de teste:** Teste de controle de falha  
 **Técnica utilizada:** Tabela de decisão  
 **Requisito relacionado:** R4 — Notificar usuário em relação à ingestão do medicamento  
@@ -14,7 +14,7 @@
 
 ## Objetivo
 
-Validar se o sistema controla corretamente a exibição dos avisos de medicamentos na tela de notificações, verificando se o aviso aparece somente quando há medicamento cadastrado, se respeita o horário configurado e se deixa de aparecer após o usuário selecionar **Tomado** ou **Pular**.
+Validar se o sistema controla corretamente a exibição dos avisos de medicamentos na tela de notificações, verificando se o aviso é exibido de forma única, se respeita o horário configurado e se deixa de aparecer após o usuário selecionar **Tomado** ou **Pular**.
 
 Este caso cobre o teste:
 
@@ -57,9 +57,8 @@ A técnica de tabela de decisão foi aplicada considerando as condições que in
 |---|---|---|---|---|
 | C1 | Não | Não | Não | Nenhum aviso deve ser exibido |
 | C2 | Sim | Não | Não | O aviso não deve ser exibido antes do horário configurado |
-| C3 | Sim | Sim | Não | O aviso deve ser exibido no horário configurado |
-| C4 | Sim | Sim | Sim | Após selecionar **Tomado** ou **Pular**, o aviso deve deixar de aparecer |
-| C5 | Sim | Sim | Sim, repetindo a verificação | O aviso não deve aparecer duplicado nem permanecer ativo após a ação do usuário |
+| C3 | Sim | Sim | Não | O aviso deve ser exibido no horário configurado, de forma única |
+| C4 | Sim | Sim | Sim | Após selecionar **Tomado** ou **Pular**, o aviso deve deixar de aparecer e não deve ser exibido novamente como notificação ativa |
 
 ---
 
@@ -85,18 +84,14 @@ A técnica de tabela de decisão foi aplicada considerando as condições que in
 2. Aguardar até o horário configurado.
 3. Acessar a tela de avisos/notificações.
 4. Verificar se o aviso é exibido no horário configurado.
+5. Verificar se o aviso aparece apenas uma vez na tela.
 
 ### Cenário C4 — Após selecionar Tomado ou Pular
 
 1. Com o aviso visível na tela de notificações, selecionar a opção **Tomado** ou **Pular**.
 2. Recarregar a tela de notificações.
 3. Verificar se o aviso deixou de aparecer.
-
-### Cenário C5 — Verificação de duplicidade ou persistência
-
-1. Após selecionar **Tomado** ou **Pular**, acessar novamente a tela de notificações.
-2. Verificar se o mesmo aviso aparece mais de uma vez.
-3. Verificar se o aviso continua ativo mesmo após a ação do usuário.
+4. Verificar se o aviso não foi exibido novamente como notificação ativa.
 
 ---
 
@@ -104,13 +99,11 @@ A técnica de tabela de decisão foi aplicada considerando as condições que in
 
 O sistema não deve exibir avisos quando não houver medicamento registrado.
 
-O sistema não deve exibir o aviso antes do horário configurado.
+Antes do horário configurado, o aviso não deve aparecer na tela de notificações.
 
-No horário configurado, o sistema deve exibir apenas um aviso correspondente ao medicamento.
+No horário configurado, o sistema deve exibir **apenas um aviso** correspondente ao medicamento, evitando notificações duplicadas.
 
-Após o usuário selecionar **Tomado** ou **Pular**, o aviso deve deixar de aparecer.
-
-O sistema não deve exibir notificações duplicadas nem manter avisos ativos após a ação do usuário.
+Após o usuário selecionar **Tomado** ou **Pular**, o aviso deve deixar de aparecer e não deve voltar a ser exibido como notificação ativa para o mesmo horário.
 
 ---
 
@@ -130,9 +123,8 @@ Não foi identificado controle adequado para impedir a persistência do aviso ap
 |---|---|---|---|
 | C1 | Nenhum aviso deve ser exibido sem medicamento registrado | Não executado | Não executado |
 | C2 | Aviso não deve aparecer antes do horário configurado | O aviso apareceu antes do horário configurado | Reprovado |
-| C3 | Aviso deve aparecer no horário configurado | O aviso aparece, mas sem controle claro do horário | Reprovado |
+| C3 | Aviso deve aparecer no horário configurado, de forma única | O aviso aparece, mas sem controle claro do horário | Reprovado |
 | C4 | Aviso deve deixar de aparecer após Tomado/Pular | O aviso continuou aparecendo após a ação | Reprovado |
-| C5 | Aviso não deve aparecer duplicado ou persistente | O aviso permaneceu ativo após a ação | Reprovado |
 
 **Status geral do caso de teste:** Reprovado.
 
@@ -144,4 +136,4 @@ O teste foi considerado reprovado porque o sistema não controla corretamente a 
 
 O aviso aparece independentemente do horário configurado e permanece visível mesmo após o usuário selecionar **Tomado** ou **Pular**.
 
-Esse comportamento indica falha no controle de estado da notificação e pode causar a impressão de aviso duplicado ou persistente para o usuário.
+Esse comportamento indica falha no controle de estado da notificação. Além disso, o sistema não garante que o aviso seja tratado como uma notificação única associada a um horário específico.
