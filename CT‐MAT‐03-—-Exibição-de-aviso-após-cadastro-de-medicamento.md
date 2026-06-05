@@ -7,8 +7,10 @@
 **Tipo de teste:** Teste de controle de falha  
 **Técnica utilizada:** Partição de equivalência  
 **Requisito relacionado:** R4 — Notificar usuário em relação à ingestão do medicamento  
+**Requisito relacionado:** R8 — Validar campos obrigatórios nos formulários  
+**Requisito relacionado:** R10 — Exibir mensagens de erro orientativas ao usuário  
 **Modo de falha relacionado:** F6 — Alerta não é exibido  
-**Funcionalidade testada:** Tela de avisos/notificações de medicamentos  
+**Funcionalidade testada:** Cadastro de medicamento e tela de avisos/notificações  
 
 ---
 
@@ -16,7 +18,7 @@
 
 Validar se, após o cadastro de um medicamento válido, o sistema exibe um aviso na tela de notificações.
 
-Também é verificado se, ao tentar cadastrar um medicamento com campos obrigatórios ausentes, o sistema impede o cadastro e informa que existem campos não preenchidos.
+Além disso, validar se o sistema impede o cadastro quando há campos obrigatórios ausentes ou quando o campo de intervalo é preenchido com valor inválido.
 
 Este caso cobre o teste:
 
@@ -40,33 +42,29 @@ Este caso cobre o teste:
 
 ## Dados de entrada
 
-| Campo | Valor válido | Valor inválido |
-|---|---|---|
-| E-mail | matheus@email.com | Não se aplica |
-| Senha | 396285a | Não se aplica |
-| Nome do medicamento | medicamento | Em branco |
-| Dosagem | 500mg | 500mg |
-| Intervalo | 1h | 1h |
-| Horário inicial | 22:00 | 22:00 |
+| Partição | Nome do medicamento | Dosagem | Intervalo | Horário inicial | Tipo de entrada |
+|---|---|---|---|---|---|
+| P1 | medicamento | 500mg | 1 | 22:00 | Dados válidos |
+| Pi1 | medicamento | 500mg | vazio | 22:00 | Campo obrigatório ausente |
+| Pi2 | medicamento | 500mg | abc | 22:00 | Intervalo inválido |
 
 ---
 
 ## Partição de equivalência
 
-A técnica de partição de equivalência foi aplicada separando situações em que um aviso deve ou não deve ser exibido após o cadastro de medicamento.
+A técnica de partição de equivalência foi aplicada separando entradas válidas e inválidas para o cadastro de medicamento.
 
 | Partição | Condição | Resultado esperado |
 |---|---|---|
-| Partição válida | Medicamento cadastrado com os campos obrigatórios preenchidos | O aviso deve ser exibido na tela de notificações |
-| Partição inválida | Tentativa de cadastro com campo obrigatório ausente | O sistema deve impedir o cadastro e exibir aviso informando que há campos ausentes |
-
-Neste teste foram utilizadas duas partições: uma válida, para verificar se o aviso aparece após o cadastro correto, e uma inválida, para verificar se o sistema impede o cadastro quando há campos obrigatórios ausentes.
+| P1 — Partição válida | Medicamento cadastrado com nome, dosagem, intervalo numérico e horário inicial preenchidos corretamente | O medicamento deve ser cadastrado e o aviso deve ser exibido na tela de notificações |
+| Pi1 — Partição inválida 1 | Medicamento cadastrado com campo obrigatório ausente | O sistema deve impedir o cadastro e exibir aviso informando que há campos ausentes |
+| Pi2 — Partição inválida 2 | Medicamento cadastrado com o campo intervalo preenchido com letras | O sistema deve impedir o cadastro e exibir aviso informando: “Preencha o campo de intervalo com um número” |
 
 ---
 
 ## Procedimento de execução
 
-### Cenário 1 — Cadastro válido
+### Cenário P1 — Cadastro válido
 
 1. Abrir o sistema TaNaHora no navegador.
 2. Realizar login com um usuário válido.
@@ -74,60 +72,80 @@ Neste teste foram utilizadas duas partições: uma válida, para verificar se o 
 4. Preencher os dados do medicamento:
    - Nome: medicamento
    - Dosagem: 500mg
-   - Intervalo: 1h
+   - Intervalo: 1
    - Horário inicial: 22:00
 5. Salvar o medicamento.
 6. Acessar a tela de avisos/notificações.
 7. Verificar se algum aviso é exibido na tela de notificações após o cadastro.
 
-### Cenário 2 — Cadastro com campo obrigatório ausente
+### Cenário Pi1 — Cadastro com campo obrigatório ausente
 
-1. Acessar a tela de cadastro de medicamentos.
-2. Deixar o campo **Nome** em branco.
-3. Preencher os demais campos:
+1. Abrir o sistema TaNaHora no navegador.
+2. Realizar login com um usuário válido.
+3. Acessar a tela de cadastro de medicamentos.
+4. Preencher parcialmente os dados do medicamento:
+   - Nome: medicamento
    - Dosagem: 500mg
-   - Intervalo: 1h
+   - Intervalo: vazio
    - Horário inicial: 22:00
-4. Tentar salvar o medicamento.
-5. Verificar se o sistema impede o cadastro.
-6. Verificar se o sistema exibe aviso informando que há campos obrigatórios ausentes.
-7. Acessar a tela de avisos/notificações.
-8. Verificar se nenhum aviso referente ao cadastro inválido foi criado.
+5. Tentar salvar o medicamento.
+6. Verificar se o sistema impede o cadastro.
+7. Verificar se o sistema exibe aviso informando que há campos ausentes.
+
+### Cenário Pi2 — Cadastro com intervalo inválido
+
+1. Abrir o sistema TaNaHora no navegador.
+2. Realizar login com um usuário válido.
+3. Acessar a tela de cadastro de medicamentos.
+4. Preencher os dados do medicamento:
+   - Nome: medicamento
+   - Dosagem: 500mg
+   - Intervalo: abc
+   - Horário inicial: 22:00
+5. Tentar salvar o medicamento.
+6. Verificar se o sistema impede o cadastro.
+7. Verificar se o sistema exibe mensagem orientativa informando que o campo intervalo deve ser preenchido com um número.
 
 ---
 
 ## Resultado esperado
 
-No cadastro válido, após salvar o medicamento, o sistema deve exibir um aviso na tela de notificações.
+No cenário **P1**, após o cadastro válido do medicamento, o sistema deve exibir um aviso na tela de notificações.
 
-Esse aviso deve permitir que o usuário registre uma ação relacionada ao medicamento, como **Tomado** ou **Pular**, caso essas opções estejam disponíveis na interface.
+No cenário **Pi1**, o sistema deve impedir o cadastro e exibir aviso informando que há campos obrigatórios ausentes.
 
-No cadastro inválido, o sistema deve impedir o cadastro do medicamento e exibir um aviso informando que há campos obrigatórios ausentes.
-
-Nenhum aviso deve ser criado na tela de notificações para o medicamento com cadastro inválido.
+No cenário **Pi2**, o sistema deve impedir o cadastro e exibir uma mensagem orientativa, como: **“Preencha o campo de intervalo com um número”**.
 
 ---
 
 ## Resultado obtido
 
-No cenário válido, após cadastrar o medicamento, foi exibido um aviso na tela de notificações.
+No cenário **P1**, após cadastrar o medicamento com dados válidos, foi exibido um aviso na tela de notificações.
 
-A interface apresentou opções de ação relacionadas ao aviso, como **Tomado** e **Pular**.
+No cenário **Pi1**, ao tentar cadastrar o medicamento com campo obrigatório ausente, o sistema impediu o cadastro e exibiu aviso informando que havia campos ausentes.
 
-No cenário inválido, ao tentar cadastrar o medicamento com campo obrigatório ausente, o sistema impediu o cadastro e exibiu aviso informando que havia campos ausentes.
+No cenário **Pi2**, ao preencher o campo intervalo com letras, o sistema não impediu o cadastro. O medicamento foi cadastrado mesmo com o intervalo preenchido de forma inválida.
 
 ---
 
 ## Status do teste
 
-**Aprovado.**
+| Partição | Resultado esperado | Resultado obtido | Status |
+|---|---|---|---|
+| P1 | Cadastrar medicamento válido e exibir aviso na tela de notificações | O medicamento foi cadastrado e o aviso foi exibido | Aprovado |
+| Pi1 | Impedir cadastro com campo obrigatório ausente e exibir aviso | O sistema impediu o cadastro e informou que havia campos ausentes | Aprovado |
+| Pi2 | Impedir cadastro com intervalo inválido e exibir mensagem orientativa | O sistema aceitou letras no campo intervalo e cadastrou o medicamento | Reprovado |
+
+**Status geral do caso de teste:** Reprovado parcialmente.
 
 ---
 
 ## Observações
 
-O teste foi considerado aprovado porque o sistema exibiu um aviso após o cadastro válido do medicamento e impediu o cadastro quando havia campo obrigatório ausente.
+O teste confirmou que o sistema exibe um aviso após o cadastro válido do medicamento.
 
-Entretanto, este caso valida apenas a exibição do aviso após o cadastro e a separação entre cadastro válido e inválido. Ele não valida se o aviso respeita corretamente o horário configurado.
+Também foi confirmado que o sistema valida campos obrigatórios ausentes, exibindo aviso ao usuário.
 
-A validação do horário correto da notificação foi tratada em outro caso de teste, no qual foi identificado que o sistema exibe o aviso independentemente do horário configurado.
+Entretanto, foi identificado que o campo **intervalo** aceita valores não numéricos, como letras. O comportamento esperado seria impedir o cadastro e exibir uma mensagem orientativa informando que o campo deve ser preenchido com um número.
+
+Dessa forma, o caso de teste foi considerado parcialmente reprovado, pois duas partições apresentaram o comportamento esperado e uma partição apresentou falha.
