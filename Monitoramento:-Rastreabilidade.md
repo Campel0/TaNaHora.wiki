@@ -63,9 +63,9 @@ Já os testes foram divididos em **Testes de Aceite** e **Testes de Controle de 
 * **T10** - Exclusão de um medicamento da lista e verificação de que ele não aparece mais.
 * **T11** - Tentativa de cadastro de medicamento deixando o campo "Nome" em branco (deve impedir).
 * **T12** - Tentativa de cadastro de medicamento deixando o campo "Horário" em branco (deve impedir).
-* **T13** - Verificação se o layout da tela de login se adapta corretamente em um smartphone (tela vertical).
-* **T14** - Verificação se o layout do dashboard de medicamentos se adapta em tela de tablet.
-* **T15** - Verificação da mensagem de "E-mail já em uso" ao tentar cadastrar usuário repetido.
+* **T13** - Verificação se o layout da tela de login se adapta corretamente em um smartphone (tela vertical). SAY
+* **T14** - Verificação se o layout do dashboard de medicamentos se adapta em tela de tablet. SAY
+* **T15** - Verificação da mensagem de "E-mail já em uso" ao tentar cadastrar usuário repetido. SAY
 * **T16** - Teste de logout (sair da conta) e tentativa de acessar página interna bloqueada.
 * **T17** - Marcar um medicamento como "Tomado" na hora da notificação e checar se vai para o histórico.
 * **T18** - Marcar um medicamento como "Pular/Não tomado" e checar o registro no histórico.
@@ -73,9 +73,9 @@ Já os testes foram divididos em **Testes de Aceite** e **Testes de Controle de 
 * **T20** - Verificação da exibição de mensagem de "Sessão expirada" após muito tempo inativo.
 * **T21** - Cadastro de medicamento com intervalo de dose (ex: a cada 8 horas) verificando se os próximos horários são calculados corretamente.
 * **T22** - Exclusão de um medicamento verificando se a exclusão foi persistida após atualizar a página.
-* **T23** - Teste de responsividade do menu de navegação lateral/inferior em telas pequenas.
+* **T23** - Teste de responsividade do menu de navegação lateral/inferior em telas pequenas. SAY
 * **T24** - Tentar editar um medicamento deixando campos obrigatórios vazios (deve impedir e manter o dado antigo).
-* **T25** - Acesso à tela principal verificando se a lista de medicamentos do dia carrega em menos de 3 segundos.
+* **T25** - Teste para verificar o tempo de requisição do login - SAY
 
 <br>
 
@@ -94,8 +94,8 @@ Já os testes foram divididos em **Testes de Aceite** e **Testes de Controle de 
 * **TF11** - Validação de Formato de Horário
 * **TF12** - Teste de E-mail Duplicado
 * **TF13** - Teste de Complexidade de Senha
-* **TF14** - Teste de Expiração de Sessão
-* **TF15** - Teste de Bloqueio por Tentativas de Login
+* **TF14** - Teste de Expiração de Sessão - SAY 
+* **TF15** - Teste de Bloqueio por Tentativas de Login - SAY
 * **TF16** - Teste de Notificação Duplicada
 * **TF17** - Teste de Notificação em Segundo Plano
 * **TF18** - Teste de Atualização de Notificação Após Edição
@@ -104,7 +104,7 @@ Já os testes foram divididos em **Testes de Aceite** e **Testes de Controle de 
 * **TF21** - Teste de Modal de Confirmação de Exclusão
 * **TF22** - Teste de Formatação de Datas no Histórico
 * **TF23** - Teste de Filtro de Período no Histórico
-* **TF24** - Teste de Responsividade
+* **TF24** - Teste de Responsividade - SAY
 * **TF25** - Teste de Mensagens de Erro Específicas
 
 <br>
