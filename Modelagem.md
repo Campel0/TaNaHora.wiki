@@ -20,3 +20,14 @@ As modelagens foram organizadas a partir dos testes de aceite e dos testes de co
 | Luiz Gustavo — Interface | Interface Web | Tabela de decisão e Partição de equivalência | T3, T6 | TF3, TF25 | [Acessar página](https://github.com/Campel0/TaNaHora/wiki/N2-AT1-%E2%80%90-Interface-%E2%80%90-Luiz-Gustavo-Gouvea-Damascena) |
 | Samuel — API | API | Partição de equivalência, Análise de valor de borda e Tabela de decisão | T2, T3, T6, T7, T15 | TF2, TF3, TF12, TF25 | [Acessar página](https://github.com/Campel0/TaNaHora/wiki/N2-AT1-%E2%80%90-API-%E2%80%90-Samuel-Barto-Alves) |
 | Samuel — Interface | Interface Web | Tabela de decisão e Partição de equivalência | T1, T2, T11, T12, T15, T19 | TF1, TF2, TF9, TF11, TF12, TF13, TF25 | [Acessar página](https://github.com/Campel0/TaNaHora/wiki/N2-AT1-%E2%80%90-Interface-%E2%80%90-Samuel-Barto-Alves) |
+
+## Relação entre Casos de Teste Modelados e Testes Cobertos
+
+| Caso de teste | Técnica utilizada | Testes de aceite cobertos | Testes de falha cobertos | Resultado geral | Link |
+|---|---|---|---|---|---|
+| CT-01 | Análise de valor de borda | T4 | TF5 | Reprovado | [Acessar página](https://github.com/Campel0/TaNaHora/wiki/CT-01) |
+| CT-02 | Análise de valor de borda | - | TF11 | Aprovado | [Acessar página](https://github.com/Campel0/TaNaHora/wiki/CT-02) |
+| CT-03 | Partição de equivalência | - | TF6 | Reprovado parcialmente | [Acessar página](https://github.com/Campel0/TaNaHora/wiki/CT-03) |
+| CT-04 | Tabela de decisão | - | TF16 | Reprovado | [Acessar página](https://github.com/Campel0/TaNaHora/wiki/CT-04) |
+| CT-05 | Partição de equivalência | - | TF17 | Reprovado | [Acessar página](https://github.com/Campel0/TaNaHora/wiki/CT-05) |
+| CT-06 | Tabela de decisão | T21 | - | Reprovado | [Acessar página](https://github.com/Campel0/TaNaHora/wiki/CT-06) |
