@@ -121,7 +121,7 @@ Não foi identificado controle adequado para impedir a persistência do aviso ap
 
 | Caso | Resultado esperado | Resultado obtido | Status |
 |---|---|---|---|
-| C1 | Nenhum aviso deve ser exibido sem medicamento registrado | Não executado | Não executado |
+| C1 | Nenhum aviso deve ser exibido sem medicamento registrado | Nenhum aviso foi exibido | Aprovado |
 | C2 | Aviso não deve aparecer antes do horário configurado | O aviso apareceu antes do horário configurado | Reprovado |
 | C3 | Aviso deve aparecer no horário configurado, de forma única | O aviso aparece, mas sem controle claro do horário | Reprovado |
 | C4 | Aviso deve deixar de aparecer após Tomado/Pular | O aviso continuou aparecendo após a ação | Reprovado |
