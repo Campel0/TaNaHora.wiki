@@ -3,9 +3,9 @@
 ## Identificação
 
 **ID do caso de teste:** CT-MAT-01  
-**Título:** Validação da exibição do aviso de medicamento no horário configurado  
+**Título:** Validação da exibição do aviso de medicamento conforme horário configurado  
 **Tipo de teste:** Teste de aceite e teste de controle de falha  
-**Técnica utilizada:** Tabela de decisão  
+**Técnica utilizada:** Análise de valor de borda — BVA2  
 **Requisito relacionado:** R4 — Notificar usuário em relação à ingestão do medicamento  
 **Modo de falha relacionado:** F5 — Alerta exibido em horário incorreto  
 **Funcionalidade testada:** Tela de avisos/notificações de medicamentos  
@@ -14,7 +14,9 @@
 
 ## Objetivo
 
-Validar se o sistema exibe o aviso do medicamento apenas no horário configurado pelo usuário e se o aviso deixa de aparecer após o usuário registrar a ação como **Tomado**.
+Validar se o sistema exibe o aviso do medicamento conforme o horário configurado pelo usuário, considerando o intervalo de repetição do alarme.
+
+O teste verifica se o aviso aparece no horário inicial configurado, se deixa de aparecer após o período esperado e se volta a aparecer no próximo horário calculado pelo intervalo de dose.
 
 Este caso cobre os testes:
 
@@ -31,10 +33,9 @@ Este caso cobre os testes:
 - Backend em execução.
 - Usuário cadastrado no sistema.
 - Usuário autenticado no sistema.
-- Robot Framework instalado.
-- SeleniumLibrary configurada.
-- Navegador Chrome disponível.
-- Katalon Recorder utilizado como apoio para identificação dos elementos da interface, quando necessário.
+- Medicamento cadastrado com horário inicial configurado.
+- Tela de avisos/notificações disponível para consulta.
+- Teste realizado por observação da interface web.
 
 ---
 
@@ -46,19 +47,36 @@ Este caso cobre os testes:
 | Senha | 396285a |
 | Nome do medicamento | medicamento |
 | Dosagem | 500mg |
-| Intervalo | 8h |
-| Horário inicial | Horário futuro gerado automaticamente pelo teste |
+| Intervalo | 1h |
+| Horário inicial | 22:00 |
 
 ---
 
-## Tabela de decisão
+## Análise de valor de borda — BVA2
 
-| Condição | Cenário 1 | Cenário 2 |
+A técnica BVA2 foi aplicada considerando o horário de exibição do aviso como ponto de mudança de comportamento do sistema.
+
+Para este teste, foi considerado um medicamento configurado para iniciar às **22:00**, com intervalo de repetição de **1 hora**.
+
+Também foi considerada a regra de que o aviso deveria permanecer disponível por alguns minutos após o horário configurado, deixando de aparecer a partir de **22:06** caso não seja mais considerado ativo. O próximo aviso deveria ocorrer às **23:00**, respeitando o intervalo de 1 hora.
+
+| Borda | Valores analisados | Regra esperada |
 |---|---|---|
-| Medicamento cadastrado | Sim | Sim |
-| Horário configurado já chegou | Não | Não se aplica |
-| Usuário selecionou Tomado | Não | Sim |
-| Aviso deve aparecer? | Não | Não |
+| B1 — Horário inicial do aviso | 22:00 | O aviso deve aparecer no horário configurado |
+| B2 — Fim da janela de exibição | 22:05 e 22:06 | Até 22:05 o aviso pode permanecer; a partir de 22:06 o aviso deve deixar de aparecer |
+| B3 — Próximo horário do intervalo | 22:59 e 23:00 | Às 22:59 o próximo aviso ainda não deve aparecer; às 23:00 o próximo aviso deve aparecer |
+
+---
+
+## Casos analisados no BVA2
+
+| Caso BVA2 | Horário observado | Resultado esperado |
+|---|---|---|
+| BVA2-01 | 22:00 | O aviso deve aparecer |
+| BVA2-02 | 22:05 | O aviso ainda pode permanecer visível |
+| BVA2-03 | 22:06 | O aviso deve deixar de aparecer |
+| BVA2-04 | 22:59 | O próximo aviso ainda não deve aparecer |
+| BVA2-05 | 23:00 | O próximo aviso deve aparecer novamente |
 
 ---
 
@@ -67,39 +85,40 @@ Este caso cobre os testes:
 1. Abrir o sistema TaNaHora no navegador.
 2. Realizar login com um usuário válido.
 3. Acessar a tela de cadastro de medicamentos.
-4. Cadastrar um medicamento com horário futuro.
-5. Acessar a tela de avisos/notificações antes do horário configurado.
-6. Verificar se o aviso do medicamento aparece antes do horário.
-7. Acessar novamente a tela de avisos/notificações.
-8. Selecionar a opção **Tomado**.
-9. Recarregar a tela de notificações.
-10. Verificar se o aviso deixou de aparecer.
+4. Cadastrar um medicamento com os seguintes dados:
+   - Nome: medicamento
+   - Dosagem: 500mg
+   - Intervalo: 1h
+   - Horário inicial: 22:00
+5. Salvar o medicamento.
+6. Acessar a tela de avisos/notificações.
+7. Observar se o aviso aparece às 22:00.
+8. Observar se o aviso permanece até 22:05.
+9. Observar se o aviso deixa de aparecer a partir de 22:06.
+10. Observar se o aviso não aparece novamente às 22:59.
+11. Observar se o aviso aparece novamente às 23:00, respeitando o intervalo de 1 hora.
 
 ---
 
 ## Resultado esperado
 
-O sistema deve exibir o aviso somente quando o horário configurado for atingido.
+O sistema deve exibir o aviso do medicamento às **22:00**, horário inicial configurado.
 
-Antes do horário configurado, o aviso não deve aparecer na tela de notificações.
+O aviso pode permanecer visível até **22:05**, permitindo que o usuário registre a ação relacionada ao medicamento.
 
-Após o usuário selecionar a opção **Tomado**, o aviso correspondente deve deixar de ser exibido na lista de notificações ativas.
+A partir de **22:06**, o aviso deve deixar de aparecer como notificação ativa.
+
+Como o intervalo configurado é de **1 hora**, o próximo aviso deve aparecer somente às **23:00**.
 
 ---
 
 ## Resultado obtido
 
-O teste automatizado foi executado com Robot Framework e SeleniumLibrary.
+Durante a observação da interface, foi identificado que o aviso do medicamento permaneceu visível na tela de notificações independentemente do horário configurado.
 
-No primeiro cenário, o medicamento cadastrado com horário futuro apareceu imediatamente na tela de notificações, antes do horário configurado.
+O aviso foi exibido fora da regra esperada de horário, não respeitando corretamente as bordas definidas para exibição e remoção do alerta.
 
-No segundo cenário, após selecionar a opção **Tomado**, o medicamento continuou sendo exibido na tela de notificações.
-
-Mensagem apresentada pelo Robot Framework:
-
-```text
-Element 'id=listaNotificacoes' should not contain text 'medicamento' but it did.
-```
+Também foi observado que a tela de avisos funciona mais como uma listagem de medicamentos cadastrados do que como uma notificação controlada por horário.
 
 ---
 
@@ -111,132 +130,8 @@ Element 'id=listaNotificacoes' should not contain text 'medicamento' but it did.
 
 ## Observações
 
-A falha indica que a tela de notificações está exibindo medicamentos cadastrados independentemente do horário configurado.
+O teste foi considerado reprovado porque o sistema não respeitou corretamente os limites de horário definidos na análise de valor de borda.
 
-Também foi observado que o aviso permanece visível mesmo após o usuário registrar o medicamento como **Tomado**.
+A funcionalidade esperada seria que o aviso aparecesse apenas no horário correspondente ao medicamento e respeitasse o intervalo de repetição configurado.
 
-Dessa forma, o sistema aparenta possuir uma tela de avisos, mas não controla corretamente o horário de exibição do aviso nem remove a notificação após a ação do usuário.
-
----
-
-## Código do teste automatizado — Robot Framework
-
-```robot
-*** Settings ***
-Documentation    CT-MAT-01 - Validação da exibição do aviso de medicamento no horário configurado.
-Library          SeleniumLibrary
-
-Test Teardown    Fechar navegador
-
-
-*** Variables ***
-${URL_LOGIN}             http://127.0.0.1:8080/index.html
-${URL_MEDICAMENTOS}      http://127.0.0.1:8080/medicamentos.html
-${URL_NOTIFICACOES}      http://127.0.0.1:8080/notificacoes.html
-${BROWSER}               chrome
-
-${EMAIL}                 matheus@email.com
-${SENHA}                 396285a
-
-${INPUT_EMAIL}           id=email
-${INPUT_SENHA}           id=senha
-${BOTAO_ENTRAR}          xpath=//button[contains(., "Entrar")]
-
-${INPUT_NOME}            id=nome
-${INPUT_DOSAGEM}         id=dosagem
-${INPUT_INTERVALO}       id=intervalo
-${INPUT_HORA_INICIO}     id=horaInicio
-${BOTAO_CADASTRAR}       xpath=//button[@onclick='cadastrarMedicamento()']
-
-${LISTA_NOTIFICACOES}    id=listaNotificacoes
-
-${BOTAO_TOMADO}          xpath=//button[contains(@onclick, "registrarStatus") and contains(@onclick, "Tomado")]
-${BOTAO_PULAR}           xpath=//button[contains(@onclick, "registrarStatus") and contains(@onclick, "Pular")]
-
-${NOME_MEDICAMENTO}      medicamento
-${DOSAGEM}               500mg
-${INTERVALO}             8h
-
-
-*** Test Cases ***
-CT-MAT-01 - Aviso nao deve aparecer antes do horario configurado
-    [Documentation]    Valida se um medicamento cadastrado com horário futuro aparece indevidamente na tela de avisos antes do horário.
-    Dado que o usuário está autenticado
-    E cadastra um medicamento com horário futuro
-    Quando acessar a tela de notificações antes do horário configurado
-    Então o aviso do medicamento não deve aparecer antes do horário
-
-CT-MAT-01B - Aviso deve sair apos selecionar Tomado
-    [Documentation]    Valida se o aviso deixa de aparecer após o usuário registrar o medicamento como Tomado.
-    Dado que o usuário está autenticado
-    E cadastra um medicamento com horário futuro
-    Quando acessar a tela de notificações
-    E selecionar a opção Tomado
-    Então o aviso do medicamento deve deixar de aparecer
-
-
-*** Keywords ***
-Dado que o usuário está autenticado
-    Open Browser    ${URL_LOGIN}    ${BROWSER}
-    Maximize Browser Window
-    Wait Until Element Is Visible    ${INPUT_EMAIL}    10s
-    Input Text        ${INPUT_EMAIL}    ${EMAIL}
-    Input Password    ${INPUT_SENHA}    ${SENHA}
-    Click Button      ${BOTAO_ENTRAR}
-    Sleep             2s
-
-E cadastra um medicamento com horário futuro
-    ${hora_futura}=    Gerar horario futuro
-    Set Test Variable    ${HORARIO_FUTURO}    ${hora_futura}
-
-    Go To    ${URL_MEDICAMENTOS}
-    Wait Until Element Is Visible    ${INPUT_NOME}    10s
-
-    Clear Element Text    ${INPUT_NOME}
-    Input Text           ${INPUT_NOME}           ${NOME_MEDICAMENTO}
-
-    Clear Element Text    ${INPUT_DOSAGEM}
-    Input Text           ${INPUT_DOSAGEM}        ${DOSAGEM}
-
-    Clear Element Text    ${INPUT_INTERVALO}
-    Input Text           ${INPUT_INTERVALO}      ${INTERVALO}
-
-    Clear Element Text    ${INPUT_HORA_INICIO}
-    Input Text           ${INPUT_HORA_INICIO}    ${HORARIO_FUTURO}
-
-    Click Button    ${BOTAO_CADASTRAR}
-    Sleep           2s
-
-Quando acessar a tela de notificações antes do horário configurado
-    Go To    ${URL_NOTIFICACOES}
-    Wait Until Element Is Visible    ${LISTA_NOTIFICACOES}    10s
-    Sleep    2s
-
-Quando acessar a tela de notificações
-    Go To    ${URL_NOTIFICACOES}
-    Wait Until Element Is Visible    ${LISTA_NOTIFICACOES}    10s
-    Sleep    2s
-
-Então o aviso do medicamento não deve aparecer antes do horário
-    Element Should Not Contain    ${LISTA_NOTIFICACOES}    ${NOME_MEDICAMENTO}
-
-E selecionar a opção Tomado
-    Wait Until Element Is Visible    ${BOTAO_TOMADO}    10s
-    Click Button    ${BOTAO_TOMADO}
-    Sleep    2s
-
-Então o aviso do medicamento deve deixar de aparecer
-    Reload Page
-    Wait Until Element Is Visible    ${LISTA_NOTIFICACOES}    10s
-    Sleep    2s
-    Element Should Not Contain    ${LISTA_NOTIFICACOES}    ${NOME_MEDICAMENTO}
-
-Gerar horario futuro
-    ${agora}=     Get Time    epoch
-    ${futuro}=    Evaluate    int(${agora}) + 600
-    ${hora}=      Evaluate    __import__('datetime').datetime.fromtimestamp(${futuro}).strftime('%H:%M')
-    RETURN        ${hora}
-
-Fechar navegador
-    Close All Browsers
-```
+O comportamento observado indica que o sistema não controla adequadamente o momento de exibição do aviso na tela de notificações.
