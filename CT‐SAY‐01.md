@@ -7,7 +7,7 @@
 * **Tipo de teste:** Teste de desempenho
 * **Técnica utilizada:** Análise de Valor de Borda (BVA2)
 * **Requisito relacionado:** R3 — Entrar na conta
-* **Funcionalidade testada:** Endpoint POST /login
+* **Funcionalidade testada:** desempenho do Endpoint POST /login
 
 ---
 
@@ -21,19 +21,24 @@ O teste verifica se o tempo de resposta da rota POST /login permanece dentro do 
 
 | Código | Descrição |
 |---|---|
-| T25 | Teste para verificar se o tempo de requisição do login |
+| T25 | Teste para verificar o tempo de requisição do login |
 | TF5 | Teste de notificação em horário correto |
 
 ---
 
 ## Pré-condições
 
-- Frontend acessível pelo navegador.
-- Backend em execução.
-- Usuário cadastrado no sistema.
-- Usuário autenticado no sistema.
-- Medicamento cadastrado com horário inicial configurado.
-- Tela de avisos/notificações disponível para consulta.
-- Teste realizado por observação da interface web.
+* Backend do TaNaHora em execução.
+* Banco de dados disponível.
+* Usuário previamente cadastrado.
+* Apache JMeter instalado.
+* Endpoint de login acessível.
 
 ---
+
+## Dados de entrada
+
+| Campo | Valor |
+|---------|---------|
+| Email | 123@gmail.com |
+| Senha | 12345 |
