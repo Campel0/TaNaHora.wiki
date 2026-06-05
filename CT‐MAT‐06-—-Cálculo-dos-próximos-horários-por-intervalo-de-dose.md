@@ -58,7 +58,7 @@ A técnica de tabela de decisão foi aplicada considerando as condições necess
 | C1 | Sim | Sim | Sim | O sistema deve calcular os próximos horários de notificação com base no horário inicial e no intervalo informado, notificando o usuário no momento adequado |
 | C2 | Sim | Sim | Não | O sistema deve impedir o cadastro ou impedir o cálculo dos próximos horários, informando que o intervalo deve ser numérico |
 | C3 | Sim | Não | Sim | O sistema deve impedir o cadastro ou impedir o cálculo dos próximos horários, informando que o horário inicial é inválido |
-| C4 | Não | Não | Não | O sistema não deve calcular próximos horários nem exibir notificação de medicamento |
+| C4 | Não | - | - | O sistema não deve calcular próximos horários nem exibir notificação de medicamento |
 
 ---
 
