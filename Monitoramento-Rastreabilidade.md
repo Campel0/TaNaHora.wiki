@@ -64,7 +64,7 @@ Já os testes foram divididos em **Testes de Aceite** e **Testes de Controle de 
 * **T11** - Tentativa de cadastro de medicamento deixando o campo "Nome" em branco (deve impedir).
 * **T12** - Tentativa de cadastro de medicamento deixando o campo "Horário" em branco (deve impedir).
 * **T13** - Tentativa de cadastro de medicamento deixando o campo "intervalo" em branco (deve impedir). 
-* **T14** - Tentativa de cadastro de medicamento deixando o campo "Horário da Primeira Dose" em branco (deve impedir). SAY
+* **T14** - Tentativa de cadastro de medicamento deixando o campo "Horário da Primeira Dose" em branco (deve impedir). 
 * **T15** - Verificação da mensagem de "E-mail já em uso" ao tentar cadastrar usuário repetido. 
 * **T16** - Teste de logout (sair da conta) e tentativa de acessar página interna bloqueada.
 * **T17** - Marcar um medicamento como "Tomado" na hora da notificação e checar se vai para o histórico.
@@ -73,7 +73,7 @@ Já os testes foram divididos em **Testes de Aceite** e **Testes de Controle de 
 * **T20** - Verificação da exibição de mensagem de "Sessão expirada" após muito tempo inativo.
 * **T21** - Cadastro de medicamento com intervalo de dose (ex: a cada 8 horas) verificando se os próximos horários são calculados corretamente.
 * **T22** - Exclusão de um medicamento verificando se a exclusão foi persistida após atualizar a página.
-* **T23** - Teste de responsividade do menu de navegação lateral/inferior em telas pequenas. SAY
+* **T23** - Teste de responsividade do menu de navegação lateral/inferior em telas pequenas. 
 * **T24** - Tentar editar um medicamento deixando campos obrigatórios vazios (deve impedir e manter o dado antigo).
 * **T25** - Teste para verificar o tempo de requisição do login
 
