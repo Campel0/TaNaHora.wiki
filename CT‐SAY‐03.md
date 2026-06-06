@@ -18,6 +18,11 @@ Validar se o sistema impede o cadastro de medicamentos quando o campo **Interval
 
 O teste verifica se a validação dos campos obrigatórios está funcionando corretamente antes do envio dos dados ao sistema.
 
+
+| Código | Descrição |
+|---|---|
+| T13 | Verificação da mensagem de "E-mail já em uso" ao tentar cadastrar usuário repetido |
+
 ---
 
 ## Pré-condições
