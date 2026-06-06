@@ -21,7 +21,7 @@ O teste verifica se o token JWT deixa de ser aceito após o tempo de validade co
 
 | Código | Descrição |
 |---|---|
-| TF14 | Tentativa de cadastro de medicamento deixando o campo "Horário da Primeira Dose" em branco (deve impedir). |
+| TF14 | Teste de Expiração de Sessão. |
 ---
 
 ## Pré-condições
