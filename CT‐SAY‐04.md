@@ -18,6 +18,11 @@ Validar se o sistema impede o cadastro de medicamentos quando o campo **Horário
 
 O teste verifica se a validação dos campos obrigatórios é realizada corretamente antes do envio das informações para o banco de dados.
 
+
+| Código | Descrição |
+|---|---|
+| T14 | Tentativa de cadastro de medicamento deixando o campo "Horário da Primeira Dose" em branco (deve impedir). |
+
 ---
 
 ## Pré-condições
