@@ -17,6 +17,11 @@ Validar se o menu de navegação do sistema permanece acessível e funcional em 
 
 O teste verifica se os elementos do menu permanecem visíveis, clicáveis e organizados quando a largura da tela se aproxima dos limites mínimos suportados pela aplicação.
 
+| Código | Descrição |
+|---|---|
+| T23 | Validar se o menu de navegação do sistema permanece acessível e funcional em diferentes larguras de tela, especialmente em dispositivos móveis. |
+
+
 ---
 
 ## Pré-condições
