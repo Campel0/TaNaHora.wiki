@@ -20,6 +20,12 @@ O teste verifica se o sistema diferencia corretamente usuários novos de usuári
 
 ---
 
+| Código | Descrição |
+|---|---|
+| T15 | Verificação da mensagem de "E-mail já em uso" ao tentar cadastrar usuário repetido |
+
+
+---
 ## Pré-condições
 
 * Frontend acessível pelo navegador.
