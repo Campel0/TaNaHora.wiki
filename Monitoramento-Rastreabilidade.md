@@ -94,8 +94,8 @@ Já os testes foram divididos em **Testes de Aceite** e **Testes de Controle de 
 * **TF11** - Validação de Formato de Horário
 * **TF12** - Teste de E-mail Duplicado
 * **TF13** - Teste de Complexidade de Senha
-* **TF14** - Teste de Expiração de Sessão - SAY 
-* **TF15** - Teste de Bloqueio por Tentativas de Login - SAY
+* **TF14** - Teste de Expiração de Sessão 
+* **TF15** - Teste de Bloqueio por Tentativas de Login
 * **TF16** - Teste de Notificação Duplicada
 * **TF17** - Teste de Notificação em Segundo Plano
 * **TF18** - Teste de Atualização de Notificação Após Edição
@@ -104,7 +104,7 @@ Já os testes foram divididos em **Testes de Aceite** e **Testes de Controle de 
 * **TF21** - Teste de Modal de Confirmação de Exclusão
 * **TF22** - Teste de Formatação de Datas no Histórico
 * **TF23** - Teste de Filtro de Período no Histórico
-* **TF24** - Teste de Responsividade - SAY
+* **TF24** - Teste de Responsividade 
 * **TF25** - Teste de Mensagens de Erro Específicas
 
 <br>
