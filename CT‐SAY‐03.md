@@ -21,7 +21,7 @@ O teste verifica se a validação dos campos obrigatórios está funcionando cor
 
 | Código | Descrição |
 |---|---|
-| T13 | Verificação da mensagem de "E-mail já em uso" ao tentar cadastrar usuário repetido |
+| T13 | Tentativa de cadastro de medicamento deixando o campo "intervalo" em branco (deve impedir). |
 
 ---
 
