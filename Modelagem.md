@@ -32,9 +32,9 @@ As modelagens foram organizadas a partir dos testes de aceite e dos testes de co
 | CT-05 | Partição de equivalência | - | TF17 | Reprovado | [Acessar página](https://github.com/Campel0/TaNaHora/wiki/CT-05) |
 | CT-06 | Tabela de decisão | T21 | - | Reprovado | [Acessar página](https://github.com/Campel0/TaNaHora/wiki/CT-06) |
 | CT-07 | Partição de equivalência | T8, T9, T24 | TF10, TF18, TF19 | Aprovado | [Acessar página](https://github.com/Campel0/TaNaHora/wiki/CT-07) |
-| CT-08 | Partição de equivalência | T8, T9, T24 | TF10, TF18, TF19 | Aprovado | [Acessar página](https://github.com/Campel0/TaNaHora/wiki/CT-07) |
-| CT-09 | Partição de equivalência | T8, T9, T24 | TF10, TF18, TF19 | Aprovado | [Acessar página](https://github.com/Campel0/TaNaHora/wiki/CT-07) |
-| CT-10 | Partição de equivalência | T8, T9, T24 | TF10, TF18, TF19 | Aprovado | [Acessar página](https://github.com/Campel0/TaNaHora/wiki/CT-07) |
+| CT-08 | Análise de valor de borda | T22 | - | Aprovado | [Acessar página](https://github.com/Campel0/TaNaHora/wiki/CT%E2%80%9008) |
+| CT-09 | Análise de valor de borda | - | TF20 | Aprovado | [Acessar página](https://github.com/Campel0/TaNaHora/wiki/CT%E2%80%9009) |
+| CT-10 | Análise de valor de borda | - | TF21 | Aprovado | [Acessar página](https://github.com/Campel0/TaNaHora/wiki/CT%E2%80%9010) |
 | CT-11 | Partição de equivalência | T8, T9, T24 | TF10, TF18, TF19 | Aprovado | [Acessar página](https://github.com/Campel0/TaNaHora/wiki/CT-07) |
 | CT-12 | Partição de equivalência | T8, T9, T24 | TF10, TF18, TF19 | Aprovado | [Acessar página](https://github.com/Campel0/TaNaHora/wiki/CT-07) |
 | CT-13 | Partição de equivalência | T8, T9, T24 | TF10, TF18, TF19 | Aprovado | [Acessar página](https://github.com/Campel0/TaNaHora/wiki/CT-07) |
