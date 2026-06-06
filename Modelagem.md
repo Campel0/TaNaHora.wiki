@@ -32,3 +32,14 @@ As modelagens foram organizadas a partir dos testes de aceite e dos testes de co
 | CT-05 | Partição de equivalência | - | TF17 | Reprovado | [Acessar página](https://github.com/Campel0/TaNaHora/wiki/CT-05) |
 | CT-06 | Tabela de decisão | T21 | - | Reprovado | [Acessar página](https://github.com/Campel0/TaNaHora/wiki/CT-06) |
 | CT-07 | Partição de equivalência | T8, T9, T24 | TF10, TF18, TF19 | Aprovado | [Acessar página](https://github.com/Campel0/TaNaHora/wiki/CT-07) |
+| CT-08 | Partição de equivalência | T8, T9, T24 | TF10, TF18, TF19 | Aprovado | [Acessar página](https://github.com/Campel0/TaNaHora/wiki/CT-07) |
+| CT-09 | Partição de equivalência | T8, T9, T24 | TF10, TF18, TF19 | Aprovado | [Acessar página](https://github.com/Campel0/TaNaHora/wiki/CT-07) |
+| CT-10 | Partição de equivalência | T8, T9, T24 | TF10, TF18, TF19 | Aprovado | [Acessar página](https://github.com/Campel0/TaNaHora/wiki/CT-07) |
+| CT-11 | Partição de equivalência | T8, T9, T24 | TF10, TF18, TF19 | Aprovado | [Acessar página](https://github.com/Campel0/TaNaHora/wiki/CT-07) |
+| CT-12 | Partição de equivalência | T8, T9, T24 | TF10, TF18, TF19 | Aprovado | [Acessar página](https://github.com/Campel0/TaNaHora/wiki/CT-07) |
+| CT-13 | Partição de equivalência | T8, T9, T24 | TF10, TF18, TF19 | Aprovado | [Acessar página](https://github.com/Campel0/TaNaHora/wiki/CT-07) |
+| CT-14 | Partição de equivalência | T8, T9, T24 | TF10, TF18, TF19 | Aprovado | [Acessar página](https://github.com/Campel0/TaNaHora/wiki/CT-07) |
+| CT-15| Partição de equivalência | T8, T9, T24 | TF10, TF18, TF19 | Aprovado | [Acessar página](https://github.com/Campel0/TaNaHora/wiki/CT-07) |
+| CT-16 | Partição de equivalência | T8, T9, T24 | TF10, TF18, TF19 | Aprovado | [Acessar página](https://github.com/Campel0/TaNaHora/wiki/CT-07) |
+| CT-17 | Partição de equivalência | T8, T9, T24 | TF10, TF18, TF19 | Aprovado | [Acessar página](https://github.com/Campel0/TaNaHora/wiki/CT-07) |
+| CT-18 | Partição de equivalência | T8, T9, T24 | TF10, TF18, TF19 | Aprovado | [Acessar página](https://github.com/Campel0/TaNaHora/wiki/CT-07) |
