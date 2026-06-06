@@ -18,6 +18,10 @@ Validar se o sistema bloqueia o acesso às páginas protegidas quando a sessão 
 
 O teste verifica se o token JWT deixa de ser aceito após o tempo de validade configurado e se o usuário é redirecionado para a tela de login ao tentar acessar funcionalidades protegidas.
 
+
+| Código | Descrição |
+|---|---|
+| TF14 | Tentativa de cadastro de medicamento deixando o campo "Horário da Primeira Dose" em branco (deve impedir). |
 ---
 
 ## Pré-condições
