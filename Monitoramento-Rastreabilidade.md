@@ -63,8 +63,8 @@ Já os testes foram divididos em **Testes de Aceite** e **Testes de Controle de 
 * **T10** - Exclusão de um medicamento da lista e verificação de que ele não aparece mais.
 * **T11** - Tentativa de cadastro de medicamento deixando o campo "Nome" em branco (deve impedir).
 * **T12** - Tentativa de cadastro de medicamento deixando o campo "Horário" em branco (deve impedir).
-* **T13** - Verificação se o layout da tela de login se adapta corretamente em um smartphone (tela vertical). SAY
-* **T14** - Verificação se o layout do dashboard de medicamentos se adapta em tela de tablet. SAY
+* **T13** - Tentativa de cadastro de medicamento deixando o campo "intervalo" em branco (deve impedir). 
+* **T14** - Tentativa de cadastro de medicamento deixando o campo "Horário da Primeira Dose" em branco (deve impedir). SAY
 * **T15** - Verificação da mensagem de "E-mail já em uso" ao tentar cadastrar usuário repetido. 
 * **T16** - Teste de logout (sair da conta) e tentativa de acessar página interna bloqueada.
 * **T17** - Marcar um medicamento como "Tomado" na hora da notificação e checar se vai para o histórico.
