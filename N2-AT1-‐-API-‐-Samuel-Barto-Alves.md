@@ -21,7 +21,7 @@ O teste de cadastro de usuário valida o comportamento da API ao registrar novos
 |----|----------|------|-----------|
 | P1 | Campo Nome Válido | Válido | Nome contém 2-100 caracteres alfabéticos e espaços |
 | P2 | Campo Nome Inválido | Inválido | Nome vazio ou nulo |
-| P3 | Campo Email Válido | Válido | Email com formato padrão (usuario@dominio.extensão) |
+| P3 | Campo Email Válido | Válido | Email com formato padrão |
 | P4 | Campo Email Inválido | Inválido | Email vazio, nulo ou mal formatado |
 | P5 | Campo Senha Válida | Válido | Senha com 6+ caracteres alfanuméricos |
 | P6 | Campo Senha Inválida | Inválido | Senha vazia, nula ou < 6 caracteres |
