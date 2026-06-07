@@ -41,5 +41,5 @@ As modelagens foram organizadas a partir dos testes de aceite e dos testes de co
 | CT-14 | Partição de equivalência | T14 | - | Aprovado | [Acessar página](https://github.com/Campel0/TaNaHora/wiki/CT%E2%80%9014) |
 | CT-15| Partição de equivalência | T23 | TF24 | Aprovado | [Acessar página](https://github.com/Campel0/TaNaHora/wiki/CT%E2%80%9015) |
 | CT-16 | Análise de valor de borda | - |TF14 | Aprovado | [Acessar página](https://github.com/Campel0/TaNaHora/wiki/CT%E2%80%9016) |
-| CT-17 | Análise de valor de borda | - | TF15 | Aprovado | [Acessar página](https://github.com/Campel0/TaNaHora/wiki/CT%E2%80%9017) |
+| CT-17 | Análise de valor de borda | - | TF15 | Reprovado| [Acessar página](https://github.com/Campel0/TaNaHora/wiki/CT%E2%80%9017) |
 | CT-18 | Partição de equivalência | - | TF24 | Aprovado | [Acessar página](https://github.com/Campel0/TaNaHora/wiki/CT%E2%80%9018) |
