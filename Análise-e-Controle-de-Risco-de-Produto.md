@@ -3,7 +3,7 @@ Para a construção da tabela FMEA, será utilizado como referência o livro Ges
 [Tabela FMEA](https://docs.google.com/spreadsheets/d/1FszhE9wWhcVC8gba3GNcg6I1lBQPbRT4/edit?usp=sharing&ouid=102192116528295862604&rtpof=true&sd=true)
 
 
-A tabela foi construída considerando as funcionalidades do sistema TaNaHora e baseado em cada uma das características que compõem o modelo FMEA. No que tange os tópicos severidade, ocorrência e detecção, estes foram avaliados a partir das seguintes critérios:
+A tabela foi construída considerando as funcionalidades do sistema TaNaHora e baseado em cada uma das características que compõem o modelo FMEA. No que tange os tópicos severidade, ocorrência e detecção, estes foram avaliados a partir dos seguintes critérios:
 
 <img width="579" height="292" alt="image" src="https://github.com/user-attachments/assets/6b4d3d93-8e51-4a28-9d63-e277c931c677" /><br>
 
