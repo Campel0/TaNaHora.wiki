@@ -29,7 +29,7 @@ HdU5 – Autenticação.
 **Como** usuário do sistema **quero** cadastrar um usuário no sistema **para** poder acessar e utilizar as funcionalidades de gerenciamento de medicamentos do paciente.
 
 # HdU2 — Cadastro de medicamento
-**Sendo** um usuário do aplicativo	**posso**	cadastrar o remédio informando o intervalo de dosagem	
+**Sendo** um usuário do sistema	**posso**	cadastrar o remédio informando o intervalo de dosagem	
 **para** ser alertado sobre o horário que preciso administrar o medicamento.
 
 # HdU3 — Receber notificação de medicamento
