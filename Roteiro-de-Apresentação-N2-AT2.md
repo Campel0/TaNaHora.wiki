@@ -17,7 +17,7 @@ Para facilitar o estudo, o conteúdo está dividido em 5 partes lógicas. Cada i
 
 ## 📑 ROTEIRO E CONTEÚDO DOS SLIDES
 
-### 🎙️ PARTE 1: Concepção do Projeto & Persona (Membro 1)
+### 🎙️ PARTE 1: Concepção do Projeto & Persona (Wellington)
 *Tempo estimado: 3 minutos*
 
 #### Slide 1: Abertura e Introdução
@@ -51,7 +51,7 @@ Para facilitar o estudo, o conteúdo está dividido em 5 partes lógicas. Cada i
 
 ---
 
-### 🎙️ PARTE 2: Regras de Negócio, Requisitos e Plano de Qualidade (Membro 2)
+### 🎙️ PARTE 2: Regras de Negócio, Requisitos e Plano de Qualidade (Luiz)
 *Tempo estimado: 3 minutos*
 
 #### Slide 4: Regras de Negócio e Requisitos do Sistema
@@ -101,7 +101,7 @@ Para facilitar o estudo, o conteúdo está dividido em 5 partes lógicas. Cada i
 
 ---
 
-### 🎙️ PARTE 4: Técnicas de Modelagem de Testes (Membro 4)
+### 🎙️ PARTE 4: Técnicas de Modelagem de Testes (Saymon)
 *Tempo estimado: 3 minutos*
 
 #### Slide 8: Modelagem 1 - Particionamento de Equivalência (PE)
