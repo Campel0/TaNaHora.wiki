@@ -1,3 +1,30 @@
+## Persona: Maria Usuária
+### Papel
+
+Usuária do Sistema
+
+### Descrição
+
+Maria é uma usuária do sistema de gerenciamento de medicamentos. Ela utiliza o aplicativo para cadastrar medicamentos, receber notificações sobre os horários de administração, consultar o histórico das doses administradas e acessar sua conta de forma segura.
+
+### Objetivos
+Cadastrar medicamentos no sistema.
+Configurar intervalos de dosagem.
+Receber lembretes nos horários corretos.
+Acompanhar o histórico de administração dos medicamentos.
+Acessar o sistema por meio de autenticação.
+Necessidades
+Interface simples e fácil de utilizar.
+Notificações confiáveis para não esquecer os horários.
+Histórico organizado das administrações realizadas.
+Segurança no acesso às informações cadastradas.
+Histórias de Usuário Relacionadas
+HdU1 – Cadastro de usuário.
+HdU2 – Cadastro de medicamento.
+HdU3 – Receber notificação de medicamento.
+HdU4 – Consulta ao histórico de administração.
+HdU5 – Autenticação.
+
 # HdU1 — Cadastro de usuário
 **Como** usuário do sistema **quero** cadastrar um usuário no sistema **para** poder acessar e utilizar as funcionalidades de gerenciamento de medicamentos do paciente.
 
