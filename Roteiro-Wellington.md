@@ -45,3 +45,156 @@ Este documento foi criado para guiar a sua parte na apresentação do projeto **
 1. **Ensaie o tempo:** Tente ler essas falas cronometrando no seu celular. O ideal é que toda a sua fala dure em torno de 4 a 5 minutos (contando a parte de abertura e a parte de testes).
 2. **Entenda o código (se perguntarem):** No Robot Framework, usamos `Input Text` para digitar nos campos, `Click Button` para enviar o formulário e `Wait Until Element Contains` para garantir que a mensagem de sucesso ou erro realmente apareceu na tela. Se o professor perguntar como você validou, mencione esses comandos.
 3. **Mantenha a calma:** O roteiro flui de forma natural (Abertura -> Público Alvo -> Como garantimos que funciona para esse público testando a tela). 
+
+---
+
+## 🛠️ Códigos de Teste e Passo a Passo para Execução
+
+Caso precise demonstrar o código durante a apresentação ou o professor peça para executar ao vivo, aqui estão os arquivos `.robot` e o passo a passo.
+
+### Passo 1: Subir a Aplicação Web
+Antes de rodar os testes, garanta que a aplicação web está no ar:
+1. Abra o terminal na pasta raiz do projeto.
+2. Inicie o servidor frontend e/ou backend. (A url local mapeada nos testes é `http://localhost:3000`).
+
+### Passo 2: Executar o Teste de Cadastro de Usuário
+O arquivo `cadastro.robot` valida as partições e regras da tela de registro de usuários.
+
+**Como rodar no terminal:**
+```bash
+robot cadastro.robot
+```
+
+**Código fonte (`cadastro.robot`):**
+```robot
+*** Settings ***
+Documentation    Testes funcionais do cadastro de usuário utilizando Tabela de Decisão.
+Library          SeleniumLibrary
+Suite Setup      Open Browser    http://localhost:3000/cadastro.html    chrome
+Suite Teardown   Close Browser
+
+*** Variables ***
+${URL}           http://localhost:3000/cadastro.html
+${INPUT_NOME}    id=nome
+${INPUT_EMAIL}   id=email
+${INPUT_SENHA}   id=senha
+${BTN_CADASTRO}  xpath=//button[contains(text(), 'Cadastrar')]
+${TXT_MENSAGEM}  id=mensagem
+
+*** Keywords ***
+Preencher Formulario De Cadastro
+    [Arguments]    ${nome}    ${email}    ${senha}
+    Input Text     ${INPUT_NOME}     ${nome}
+    Input Text     ${INPUT_EMAIL}    ${email}
+    Input Text     ${INPUT_SENHA}    ${senha}
+
+Submeter Cadastro
+    Click Button   ${BTN_CADASTRO}
+
+Validar Mensagem
+    [Arguments]    ${mensagem_esperada}
+    Wait Until Element Contains    ${TXT_MENSAGEM}    ${mensagem_esperada}    timeout=5s
+
+*** Test Cases ***
+CT01 — Cadastro com dados validos
+    [Setup]    Go To    ${URL}
+    Preencher Formulario De Cadastro    João Silva    joao@email.com    12345678
+    Submeter Cadastro
+    Validar Mensagem    Cadastro realizado com sucesso.
+
+CT02 — Nome nao preenchido
+    [Setup]    Go To    ${URL}
+    Preencher Formulario De Cadastro    ${EMPTY}    joao@email.com    12345678
+    Submeter Cadastro
+    Validar Mensagem    Todos os campos obrigatórios devem ser preenchidos
+
+CT03 — Email com formato invalido
+    [Setup]    Go To    ${URL}
+    Preencher Formulario De Cadastro    João Silva    joaoemail.com    12345678
+    Submeter Cadastro
+    Validar Mensagem    Por favor, insira um endereço de e-mail válido.
+
+CT04 — Senha inferior a 8 caracteres
+    [Setup]    Go To    ${URL}
+    Preencher Formulario De Cadastro    João Silva    joao@email.com    12345
+    Submeter Cadastro
+    Validar Mensagem    A senha deve possuir no mínimo 8 caracteres.
+```
+
+### Passo 3: Executar o Teste de Cadastro de Medicamentos
+O arquivo `medicamentos.robot` valida as regras combinadas de Nome, Dosagem, Intervalo e Horário Inicial.
+
+**Como rodar no terminal:**
+```bash
+robot medicamentos.robot
+```
+
+**Código fonte (`medicamentos.robot`):**
+```robot
+*** Settings ***
+Documentation    Testes funcionais do cadastro de medicamentos utilizando Tabela de Decisão.
+Library          SeleniumLibrary
+Suite Setup      Open Browser    http://localhost:3000/medicamentos.html    chrome
+Suite Teardown   Close Browser
+
+*** Variables ***
+${URL}               http://localhost:3000/medicamentos.html
+${INPUT_NOME}        id=nomeMedicamento
+${INPUT_DOSAGEM}     id=dosagem
+${INPUT_INTERVALO}   id=intervalo
+${INPUT_HORA_INICIO} id=horaInicio
+${BTN_CADASTRAR}     xpath=//button[contains(text(), 'Cadastrar')]
+${TXT_MENSAGEM}      id=mensagemMedicamento
+
+*** Keywords ***
+Preencher Formulario De Medicamento
+    [Arguments]    ${nome}    ${dosagem}    ${intervalo}    ${hora_inicio}
+    Input Text     ${INPUT_NOME}        ${nome}
+    Input Text     ${INPUT_DOSAGEM}     ${dosagem}
+    Input Text     ${INPUT_INTERVALO}   ${intervalo}
+    Input Text     ${INPUT_HORA_INICIO} ${hora_inicio}
+
+Submeter Cadastro
+    Click Button   ${BTN_CADASTRAR}
+
+Validar Mensagem
+    [Arguments]    ${mensagem_esperada}
+    Wait Until Element Contains    ${TXT_MENSAGEM}    ${mensagem_esperada}    timeout=5s
+
+*** Test Cases ***
+CT05 — Nome nao preenchido
+    [Setup]    Go To    ${URL}
+    Preencher Formulario De Medicamento    ${EMPTY}    500mg    8 horas    08:00
+    Submeter Cadastro
+    Validar Mensagem    Nome, dosagem, intervalo e horário inicial são obrigatórios.
+
+CT06 — Dosagem nao preenchida
+    [Setup]    Go To    ${URL}
+    Preencher Formulario De Medicamento    Paracetamol    ${EMPTY}    8 horas    08:00
+    Submeter Cadastro
+    Validar Mensagem    Nome, dosagem, intervalo e horário inicial são obrigatórios.
+
+CT07 — Intervalo nao preenchido
+    [Setup]    Go To    ${URL}
+    Preencher Formulario De Medicamento    Paracetamol    500mg    ${EMPTY}    08:00
+    Submeter Cadastro
+    Validar Mensagem    Nome, dosagem, intervalo e horário inicial são obrigatórios.
+
+CT08 — Hora de inicio invalida
+    [Setup]    Go To    ${URL}
+    Preencher Formulario De Medicamento    Paracetamol    500mg    8 horas    25:99
+    Submeter Cadastro
+    Validar Mensagem    Por favor, informe uma hora de início válida no formato HH:MM.
+
+CT09 — Cadastro de medicamento com sucesso
+    [Setup]    Go To    ${URL}
+    Preencher Formulario De Medicamento    Paracetamol    500mg    8 horas    08:00
+    Submeter Cadastro
+    Validar Mensagem    Medicamento cadastrado com sucesso.
+```
+
+### Onde verificar os resultados finais?
+Após rodar qualquer um dos arquivos `robot` acima, o sistema gera instantaneamente 3 relatórios visuais na sua pasta:
+*   `output.xml`: Os logs internos estruturados.
+*   `log.html`: Um arquivo HTML que você pode abrir no Chrome. Ele mostra a execução de cada linha e prints de tela (ótimo para exibir na apresentação).
+*   `report.html`: O relatório executivo com um painel verde gigante atestando o sucesso (100% PASS).
