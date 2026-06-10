@@ -138,7 +138,7 @@ Para facilitar o estudo, o conteúdo está dividido em 5 partes lógicas. Cada i
 
 ---
 
-### 🎙️ PARTE 5: Testes Práticos de API e Interface (Membro 5)
+### 🎙️ PARTE 5: Testes Práticos de API e Interface (Membro 5) (Samuel)
 *Tempo estimado: 3 minutos*
 
 #### Slide 11: Teste Prático 1 - API (Postman)
