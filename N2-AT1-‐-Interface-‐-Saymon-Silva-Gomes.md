@@ -311,7 +311,7 @@ Sistema deve exibir mensagem informando que as credenciais são inválidas.
 
 # Implementação Teste Web 02
 
-## Suite de Teste — cadastro_medicamento.robot
+## Suite de Teste — login.robot
 
 ```robot
 *** Settings ***
@@ -419,7 +419,7 @@ E fecha o navegador
 #### Execução dos Testes
 
 ```bash
-robot cadastro_medicamento.robot
+robot login.robot
 ```
 
 # Resultado Teste Web 02
