@@ -1,1 +1,7 @@
-Os objetivos específicos do sistema consistem em auxiliar cuidadores ou familiares no acompanhamento do tratamento medicamentoso de pessoas idosas. Para isso, o sistema permitirá o cadastro dos medicamentos prescritos ao paciente, incluindo informações como dosagem, horários e frequência de uso. Com base nesses dados, o sistema deverá gerar notificações no momento adequado para a administração do medicamento, auxiliando o cuidador a lembrar o horário correto. Além disso, o sistema permitirá registrar se o medicamento foi administrado ou se a dose foi perdida, possibilitando um acompanhamento mais preciso do tratamento. O software também disponibilizará um histórico de medicamentos administrados, permitindo ao cuidador acompanhar o uso ao longo do tempo e identificar possíveis falhas ou irregularidades na administração dos remédios.
+* Auxiliar cuidadores ou familiares no acompanhamento do tratamento medicamentoso de pessoas idosas.
+* Permitir o cadastro dos medicamentos prescritos ao paciente, incluindo informações como dosagem, horários e frequência de uso.
+* Gerar notificações nos horários adequados para lembrar o cuidador sobre a administração dos medicamentos.
+* Registrar se o medicamento foi administrado corretamente ou se a dose foi perdida.
+* Possibilitar um acompanhamento mais preciso do tratamento medicamentoso.
+* Disponibilizar um histórico dos medicamentos administrados ao longo do tempo.
+* Permitir que o cuidador identifique possíveis falhas ou irregularidades na administração dos remédios.
